@@ -5,8 +5,8 @@
   "description": "Unified AI router with 291 providers, RTK+Caveman compression, auto fallback, MCP/A2A, desktop, PWA, and OpenAI-compatible APIs.",
   "type": "module",
   "bin": {
-    "omniroute": "bin/omniroute.mjs",
-    "omniroute-reset-password": "bin/reset-password.mjs"
+    "router-omniroute": "bin/omniroute.mjs",
+    "router-omniroute-reset-password": "bin/reset-password.mjs"
   },
   "files": [
     "bin/",
