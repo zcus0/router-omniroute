@@ -39,8 +39,8 @@ Variabel-variabel utama untuk pengembangan:
 
 | Variable               | Development Default      | Deskripsi                         |
 | ---------------------- | ------------------------ | --------------------------------- |
-| `PORT`                 | `20128`                  | Port server                       |
-| `NEXT_PUBLIC_BASE_URL` | `http://localhost:20128` | URL dasar untuk frontend          |
+| `PORT`                 | `20133`                  | Port server                       |
+| `NEXT_PUBLIC_BASE_URL` | `http://localhost:20133` | URL dasar untuk frontend          |
 | `JWT_SECRET`           | (generate above)         | Kunci penandatanganan JWT         |
 | `INITIAL_PASSWORD`     | `CHANGEME`               | Kata sandi login pertama          |
 | `APP_LOG_LEVEL`        | `info`                   | Tingkat verbositas log            |
@@ -67,13 +67,13 @@ npm run build
 npm run start
 
 # Common port configuration
-PORT=20128 NEXT_PUBLIC_BASE_URL=http://localhost:20128 npm run dev
+PORT=20133 NEXT_PUBLIC_BASE_URL=http://localhost:20133 npm run dev
 ```
 
 URL default:
 
-- **Dashboard**: `http://localhost:20128/dashboard`
-- **API**: `http://localhost:20128/v1`
+- **Dashboard**: `http://localhost:20133/dashboard`
+- **API**: `http://localhost:20133/v1`
 
 ---
 

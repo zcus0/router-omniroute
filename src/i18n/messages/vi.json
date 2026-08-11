@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "URL cơ sở",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "Khóa API",
@@ -8232,7 +8232,7 @@
     "version": "Phiên bản",
     "versionHint": "Nhập “latest” hoặc một phiên bản cụ thể (ví dụ: 1.2.3).",
     "servicePort": "Cổng",
-    "servicePortHint": "OmniRoute và 9Router phải dùng các cổng khác nhau. Cổng mặc định của 9Router là 20130.",
+    "servicePortHint": "OmniRoute và 9Router phải dùng các cổng khác nhau. Cổng mặc định của 9Router là 20133.",
     "installationFailed": "Cài đặt thất bại (HTTP {status})",
     "installationSucceeded": "Đã cài đặt 9Router thành công. Đang khởi động…",
     "networkInstallFailed": "Lỗi mạng — không thể kết nối tới endpoint cài đặt",

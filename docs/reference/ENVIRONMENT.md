@@ -120,7 +120,7 @@ OmniRoute uses **SQLite** (via `better-sqlite3`) for all persistence. These vari
 
 | Variable                                    | Default                        | Source File                                                              | Description                                                                                                                                                                                                                                                                                                                    |
 | ------------------------------------------- | ------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `PORT`                                      | `20128`                        | `src/lib/runtime/ports.ts`                                               | Primary port for both Dashboard UI and API endpoints (single-port mode).                                                                                                                                                                                                                                                       |
+| `PORT`                                      | `20133`                        | `src/lib/runtime/ports.ts`                                               | Primary port for both Dashboard UI and API endpoints (single-port mode).                                                                                                                                                                                                                                                       |
 | `OMNIROUTE_BASE_PATH`                       | _(empty = root)_               | `next.config.mjs`, `scripts/docker/ensure-docker-base-path.mjs`          | URL subpath for serving OmniRoute behind a reverse proxy (sets Next.js `basePath`; auth redirects are basePath-aware). E.g. `/omniroute`. In Docker the value is baked during `docker build` (`ARG OMNIROUTE_BASE_PATH`); pre-built root images can apply a different runtime value once at container start before Next.js boots. Set `NEXT_PUBLIC_BASE_URL` to the public origin including the same subpath. |
 | `NEXT_PUBLIC_OMNIROUTE_BASE_PATH`           | _(empty = root)_               | `src/shared/hooks/useDisplayBaseUrl.ts`                                  | Browser-visible mirror of `OMNIROUTE_BASE_PATH`, inlined at build time so the dashboard endpoint display shows `https://host/omniroute/v1` instead of `https://host/v1`. Falls back to `OMNIROUTE_BASE_PATH` when unset. Rebuild after changing (Next `basePath` is build-time).                                               |
 | `API_PORT`                                  | _(unset)_                      | `src/lib/runtime/ports.ts`                                               | When set, serves the `/v1/*` proxy API on this separate port.                                                                                                                                                                                                                                                                  |
@@ -130,10 +130,10 @@ OmniRoute uses **SQLite** (via `better-sqlite3`) for all persistence. These vari
 | `OMNIROUTE_INSTANCE_ID`                     | _(unset)_                      | `src/shared/resilience/peerRouting.ts`                                   | Stable, unique ID for this gateway when chaining OmniRoute instances. Enables inbound peer-loop checks. Allowed characters: letters, digits, `.`, `_`, `:`, and `-`; maximum 64 characters.                                                                                                                                       |
 | `OMNIROUTE_PEER_URLS`                       | _(unset)_                      | `src/shared/resilience/peerRouting.ts`, `open-sse/executors/base.ts`     | Comma-separated OmniRoute base URLs that may receive `X-OmniRoute-Peer-Trace`. Only explicitly allowlisted upstream URLs receive peer metadata; all other providers are untouched.                                                                                                                                             |
 | `OMNIROUTE_PEER_MAX_HOPS`                   | `4`                            | `src/shared/resilience/peerRouting.ts`                                   | Maximum number of previously visited OmniRoute instances accepted on a chained request (`1`-`32`). Repeated instances or an exhausted budget return HTTP `508 Loop Detected`.                                                                                                                                                   |
-| `PROD_DASHBOARD_PORT`                       | `20130`                        | `docker-compose.prod.yml`                                                | Host-side published port for the Dashboard in Docker production mode.                                                                                                                                                                                                                                                          |
+| `PROD_DASHBOARD_PORT`                       | `20133`                        | `docker-compose.prod.yml`                                                | Host-side published port for the Dashboard in Docker production mode.                                                                                                                                                                                                                                                          |
 | `PROD_API_PORT`                             | `20131`                        | `docker-compose.prod.yml`                                                | Host-side published port for the API in Docker production mode.                                                                                                                                                                                                                                                                |
 | `OMNIROUTE_PORT`                            | _(unset)_                      | `src/lib/runtime/ports.ts`                                               | Takes precedence over `PORT` when running inside Electron or other wrappers.                                                                                                                                                                                                                                                   |
-| `LIVE_WS_PORT`                              | `20129`                        | `src/server/ws/liveServer.ts`                                            | Port for the real-time WebSocket live monitoring server.                                                                                                                                                                                                                                                                       |
+| `LIVE_WS_PORT`                              | `20133`                        | `src/server/ws/liveServer.ts`                                            | Port for the real-time WebSocket live monitoring server.                                                                                                                                                                                                                                                                       |
 | `LIVE_WS_HOST`                              | `127.0.0.1`                    | `src/server/ws/liveServer.ts`                                            | Bind address for the live WebSocket server. Set to `0.0.0.0` to expose on LAN (also configure `LIVE_WS_ALLOWED_ORIGINS`).                                                                                                                                                                                                      |
 | `LIVE_WS_ALLOWED_ORIGINS`                   | _(unset)_                      | `src/server/ws/liveServer.ts`                                            | Comma-separated extra origins allowed to open a live WebSocket. Loopback dashboard origins are already permitted by default.                                                                                                                                                                                                   |
 | `LIVE_WS_ALLOWED_HOSTS`                     | _(unset)_                      | `src/server/ws/liveServerAllowList.ts`                                   | Comma-separated extra hostnames allowed for live WebSocket origins. Unlike `LIVE_WS_ALLOWED_ORIGINS` (full origin URLs), matches only the host portion — useful for LAN/Tailscale setups.                                                                                                                                      |
@@ -154,17 +154,17 @@ OmniRoute uses **SQLite** (via `better-sqlite3`) for all persistence. These vari
 
 ```
 ┌─────────────────────────── Single Port (default) ──────────────────────────┐
-│  PORT=20128                                                                 │
-│  → Dashboard: http://localhost:20128                                        │
-│  → API:       http://localhost:20128/v1/chat/completions                    │
+│  PORT=20133                                                                 │
+│  → Dashboard: http://localhost:20133                                        │
+│  → API:       http://localhost:20133/v1/chat/completions                    │
 └─────────────────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────── Split Ports ─────────────────────────────────────┐
-│  DASHBOARD_PORT=20128                                                       │
-│  API_PORT=20129                                                             │
+│  DASHBOARD_PORT=20133                                                       │
+│  API_PORT=20133                                                             │
 │  API_HOST=0.0.0.0                                                           │
-│  → Dashboard: http://localhost:20128                                        │
-│  → API:       http://0.0.0.0:20129/v1/chat/completions                     │
+│  → Dashboard: http://localhost:20133                                        │
+│  → API:       http://0.0.0.0:20133/v1/chat/completions                     │
 │  Use case: Expose API to LAN while restricting Dashboard to localhost.      │
 └─────────────────────────────────────────────────────────────────────────────┘
 
@@ -275,14 +275,14 @@ OmniRoute provides a two-layer defense: request-side injection scanning and resp
 
 | Variable                                | Default                                                         | Source File                                 | Description                                                                                                                                                                                                                                                                                       |
 | --------------------------------------- | --------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `BASE_URL`                              | `http://localhost:20128`                                        | `src/lib/cloudSync.ts`                      | Server-side URL for internal sync jobs to call `/api/sync/cloud`. Keep this as a loopback/container URL even when the app is publicly proxied.                                                                                                                                                    |
+| `BASE_URL`                              | `http://localhost:20133`                                        | `src/lib/cloudSync.ts`                      | Server-side URL for internal sync jobs to call `/api/sync/cloud`. Keep this as a loopback/container URL even when the app is publicly proxied.                                                                                                                                                    |
 | `CLOUD_URL`                             | _(empty)_                                                       | `src/lib/cloudSync.ts`                      | Cloud relay endpoint URL (premium feature).                                                                                                                                                                                                                                                       |
 | `CLOUD_SYNC_TIMEOUT_MS`                 | `12000`                                                         | `src/lib/cloudSync.ts`                      | HTTP timeout for cloud sync requests.                                                                                                                                                                                                                                                             |
 | `OMNIROUTE_BUILD_PROFILE`               | `full`                                                          | Webpack build config                        | Build-time profile (set to `minimal` to physically exclude privileged modules from bundle).                                                                                                                                                                                                       |
 | `OMNIROUTE_CLOUD_SYNC_SECRET`           | _(empty)_                                                       | `src/lib/cloudSync.ts`                      | Shared secret used to verify the HMAC-SHA256 signature of Cloud Sync responses.                                                                                                                                                                                                                   |
 | `OMNIROUTE_CLOUD_SYNC_SECRETS`          | `false`                                                         | `src/lib/cloudSync.ts`                      | Set to `true` to allow the Cloud Sync endpoint to overwrite local credentials. Default is `false`.                                                                                                                                                                                                |
 | `OMNIROUTE_ZED_IMPORT_LEGACY_ONE_STEP`  | `false`                                                         | `src/app/api/providers/zed/import/route.ts` | Set to `true` to fall back to the v3.8.5 one-step "import everything" behavior without user confirmation.                                                                                                                                                                                         |
-| `NEXT_PUBLIC_BASE_URL`                  | `http://localhost:20128`                                        | OAuth, Dashboard, sync                      | Public-facing URL for OAuth redirect_uri, Dashboard links, and generated public URLs. Set this to the stable public URL when OAuth callbacks or generated browser links must use a canonical reverse-proxy host.                                                                                     |
+| `NEXT_PUBLIC_BASE_URL`                  | `http://localhost:20133`                                        | OAuth, Dashboard, sync                      | Public-facing URL for OAuth redirect_uri, Dashboard links, and generated public URLs. Set this to the stable public URL when OAuth callbacks or generated browser links must use a canonical reverse-proxy host.                                                                                     |
 | `NEXT_PUBLIC_CLOUD_URL`                 | _(empty)_                                                       | Client-side                                 | Client-side mirror of `CLOUD_URL`.                                                                                                                                                                                                                                                                |
 | `NEXT_PUBLIC_APP_URL`                   | _(unset)_                                                       | `src/shared/services/cloudSyncScheduler.ts` | Legacy fallback for `NEXT_PUBLIC_BASE_URL`.                                                                                                                                                                                                                                                       |
 | `OMNIROUTE_PUBLIC_BASE_URL`             | _(unset)_                                                       | Public-origin resolver, image URLs          | Highest-priority browser-facing OmniRoute origin used for public URL generation and non-dashboard browser-origin validation (for example `/v1/chatgpt-web/image/<id>`). Set this when OpenWebUI or another relay reaches OmniRoute by an internal URL but the user's browser must fetch images from a LAN, tunnel, or public origin. Do **not** include `/v1`. |
@@ -916,7 +916,7 @@ Chrome-driven session refresh (ARP) for the Adobe Firefly web provider (`open-ss
 | `ALLOW_MULTI_CONNECTIONS_PER_COMPAT_NODE`      | `false`                                | `src/app/api/providers/route.ts`                                                   | Allow multiple simultaneous connections per OpenAI-compatible provider.                                     |
 | `ENABLE_CC_COMPATIBLE_PROVIDER`                | `false`                                | `src/shared/utils/featureFlags.ts`                                                 | Reveal the experimental CC-compatible provider UI for Claude Code-only relays.                              |
 | `NINEROUTER_HOST`                              | `127.0.0.1`                            | `open-sse/executors/ninerouter.ts`                                                 | Override the host where the embedded 9router instance listens.                                              |
-| `NINEROUTER_PORT`                              | `20130`                                | `open-sse/executors/ninerouter.ts`                                                 | Override the port where the embedded 9router instance listens.                                              |
+| `NINEROUTER_PORT`                              | `20133`                                | `open-sse/executors/ninerouter.ts`                                                 | Override the port where the embedded 9router instance listens.                                              |
 | `EMBED_WS_PROXY_HOST`                          | `127.0.0.1`                            | `src/lib/services/embedWsProxy.ts`                                                 | Bind host for the embedded-service WebSocket proxy (loopback only by default).                              |
 | `EMBED_WS_PROXY_PORT`                          | `20131`                                | `src/lib/services/embedWsProxy.ts`                                                 | Port for the embedded-service WebSocket proxy server.                                                       |
 | `CLIPROXYAPI_HOST`                             | `127.0.0.1`                            | `open-sse/executors/cliproxyapi.ts`                                                | CLIProxyAPI bridge host (legacy integration).                                                               |
@@ -1040,7 +1040,7 @@ For relay backend SRE guidance (ts/bifrost/auto behavior, 9router vs CLIProxyAPI
 JWT_SECRET=$(openssl rand -base64 48)
 API_KEY_SECRET=$(openssl rand -hex 32)
 INITIAL_PASSWORD=dev123
-PORT=20128
+PORT=20133
 NODE_ENV=development
 ```
 
@@ -1052,13 +1052,13 @@ API_KEY_SECRET=<generated>
 INITIAL_PASSWORD=<generated>
 STORAGE_ENCRYPTION_KEY=<generated>
 DATA_DIR=/data
-PORT=20128
-API_PORT=20129
+PORT=20133
+API_PORT=20133
 NODE_ENV=production
 AUTH_COOKIE_SECURE=true
 REQUIRE_API_KEY=true
 NEXT_PUBLIC_BASE_URL=https://omniroute.example.com
-BASE_URL=http://localhost:20128
+BASE_URL=http://localhost:20133
 OMNIROUTE_MEMORY_MB=512
 CORS_ORIGIN=https://your-frontend.example.com
 ```
@@ -1080,11 +1080,11 @@ APP_LOG_TO_FILE=false
 JWT_SECRET=<generated>
 API_KEY_SECRET=<generated>
 STORAGE_ENCRYPTION_KEY=<generated>
-PORT=20128
+PORT=20133
 AUTH_COOKIE_SECURE=true
 REQUIRE_API_KEY=true
 NEXT_PUBLIC_BASE_URL=https://omniroute.example.com
-BASE_URL=http://127.0.0.1:20128
+BASE_URL=http://127.0.0.1:20133
 CORS_ORIGIN=https://omniroute.example.com
 ENABLE_TLS_FINGERPRINT=true
 CLI_COMPAT_ALL=1
@@ -1298,7 +1298,7 @@ value below unset in production deployments.
 | `OMNIROUTE_PLAYWRIGHT_SKIP_BUILD`      | `0`                              | `scripts/dev/run-next-playwright.mjs`     | Skip the Next.js production build before Playwright starts (CI optimization).                                                                                                                                                              |
 | `OMNIROUTE_SKIP_UNINSTALL_HOOK`        | `0`                              | `scripts/build/uninstall.mjs`             | Skip the OmniRoute uninstall hook (used by CI to keep `node_modules` intact).                                                                                                                                                              |
 | `ECOSYSTEM_SERVER_WAIT_MS`             | `180000`                         | `scripts/dev/run-ecosystem-tests.mjs`     | Wait time (ms) for the server to become healthy before running ecosystem/protocol tests.                                                                                                                                                   |
-| `ELECTRON_SMOKE_URL`                   | `http://127.0.0.1:20128/login`   | `scripts/dev/smoke-electron-packaged.mjs` | URL the Electron smoke harness expects the packaged app to serve.                                                                                                                                                                          |
+| `ELECTRON_SMOKE_URL`                   | `http://127.0.0.1:20133/login`   | `scripts/dev/smoke-electron-packaged.mjs` | URL the Electron smoke harness expects the packaged app to serve.                                                                                                                                                                          |
 | `ELECTRON_SMOKE_TIMEOUT_MS`            | `45000`                          | `scripts/dev/smoke-electron-packaged.mjs` | Total timeout (ms) before the smoke harness gives up.                                                                                                                                                                                      |
 | `ELECTRON_SMOKE_SETTLE_MS`             | `2000`                           | `scripts/dev/smoke-electron-packaged.mjs` | Settle window (ms) after the page loads.                                                                                                                                                                                                   |
 | `ELECTRON_SMOKE_APP_EXECUTABLE`        | _(auto)_                         | `scripts/dev/smoke-electron-packaged.mjs` | Explicit path to the packaged Electron executable.                                                                                                                                                                                         |
@@ -1376,7 +1376,7 @@ is developer tooling only.
 
 | Variable           | Default                  | Source File                               | Description                                                                                                               |
 | ------------------ | ------------------------ | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `OMNIROUTE_URL`    | `http://localhost:20128` | `scripts/ad-hoc/regen-opencode-config.ts` | Base URL of the OmniRoute instance to query for `/v1/models`.                                                             |
+| `OMNIROUTE_URL`    | `http://localhost:20133` | `scripts/ad-hoc/regen-opencode-config.ts` | Base URL of the OmniRoute instance to query for `/v1/models`.                                                             |
 | `OMNIROUTE_KEY`    | _(unset)_                | `scripts/ad-hoc/regen-opencode-config.ts` | API key to authenticate against the OmniRoute `/v1/models` endpoint. Falls back to `OPENCODE_API_KEY` when unset.         |
 | `OPENCODE_API_KEY` | _(unset)_                | `scripts/ad-hoc/regen-opencode-config.ts` | OpenCode-style API key (`sk-...`) written into the regenerated `opencode.json`. Falls back to `OMNIROUTE_KEY` when unset. |
 

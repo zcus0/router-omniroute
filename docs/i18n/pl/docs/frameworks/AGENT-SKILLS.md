@@ -101,13 +101,13 @@ Generator zachowuje treść między `<!-- skill:custom-start -->` a `<!-- skill:
 Przykład — lista wszystkich skilli API:
 
 ```bash
-curl "http://localhost:20128/api/agent-skills?category=api"
+curl "http://localhost:20133/api/agent-skills?category=api"
 ```
 
 Przykład — pobranie pojedynczego SKILL.md:
 
 ```bash
-curl -H "Accept: text/markdown" "http://localhost:20128/api/agent-skills/omni-providers/raw"
+curl -H "Accept: text/markdown" "http://localhost:20133/api/agent-skills/omni-providers/raw"
 ```
 
 ---
@@ -251,19 +251,19 @@ Generator czyta kuratorowany katalog + specyfikację OpenAPI + rejestr CLI i zap
 
 ```bash
 # Preview (dry run, no writes)
-curl -X POST http://localhost:20128/api/agent-skills/generate \
+curl -X POST http://localhost:20133/api/agent-skills/generate \
   -H "Authorization: Bearer <admin-key>" \
   -H "Content-Type: application/json" \
   -d '{"dryRun":true}'
 
 # Full regeneration
-curl -X POST http://localhost:20128/api/agent-skills/generate \
+curl -X POST http://localhost:20133/api/agent-skills/generate \
   -H "Authorization: Bearer <admin-key>" \
   -H "Content-Type: application/json" \
   -d '{"dryRun":false,"prune":false}'
 
 # Regenerate specific IDs
-curl -X POST http://localhost:20128/api/agent-skills/generate \
+curl -X POST http://localhost:20133/api/agent-skills/generate \
   -H "Authorization: Bearer <admin-key>" \
   -H "Content-Type: application/json" \
   -d '{"dryRun":false,"onlyIds":["omni-providers","cli-serve"]}'
@@ -286,7 +286,7 @@ Odpowiedź generatora to `GeneratorReport`:
 ## API pokrycia (Coverage)
 
 ```bash
-curl "http://localhost:20128/api/agent-skills/coverage"
+curl "http://localhost:20133/api/agent-skills/coverage"
 ```
 
 ```json

@@ -121,14 +121,14 @@ OmniRoute 使用 **SQLite**（通过 `better-sqlite3`）进行所有持久化存
 
 | 变量                                        | 默认值                         | 源文件                                                                   | 说明                                                                                                                                    |
 | ------------------------------------------- | ------------------------------ | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `PORT`                                      | `20128`                        | `src/lib/runtime/ports.ts`                                               | Dashboard UI 和 API 端点共用的主端口（单端口模式）。                                                                                    |
+| `PORT`                                      | `20133`                        | `src/lib/runtime/ports.ts`                                               | Dashboard UI 和 API 端点共用的主端口（单端口模式）。                                                                                    |
 | `API_PORT`                                  | _(未设置)_                     | `src/lib/runtime/ports.ts`                                               | 设置时，在另外的端口上提供 `/v1/*` 代理 API。                                                                                           |
 | `API_HOST`                                  | `0.0.0.0`                      | `src/lib/runtime/ports.ts`                                               | API 端口的绑定地址。                                                                                                                    |
 | `DASHBOARD_PORT`                            | _(未设置)_                     | `src/lib/runtime/ports.ts`                                               | 设置时，在另外的端口上提供 Dashboard UI。                                                                                               |
-| `PROD_DASHBOARD_PORT`                       | `20130`                        | `docker-compose.prod.yml`                                                | Docker 生产模式下 Dashboard 的主机侧发布端口。                                                                                          |
+| `PROD_DASHBOARD_PORT`                       | `20133`                        | `docker-compose.prod.yml`                                                | Docker 生产模式下 Dashboard 的主机侧发布端口。                                                                                          |
 | `PROD_API_PORT`                             | `20131`                        | `docker-compose.prod.yml`                                                | Docker 生产模式下 API 的主机侧发布端口。                                                                                                |
 | `OMNIROUTE_PORT`                            | _(未设置)_                     | `src/lib/runtime/ports.ts`                                               | 在 Electron 或其他包装器中运行时优先于 `PORT`。                                                                                         |
-| `LIVE_WS_PORT`                              | `20129`                        | `src/server/ws/liveServer.ts`                                            | 实时 WebSocket 监控服务器的端口。                                                                                                       |
+| `LIVE_WS_PORT`                              | `20133`                        | `src/server/ws/liveServer.ts`                                            | 实时 WebSocket 监控服务器的端口。                                                                                                       |
 | `LIVE_WS_HOST`                              | `127.0.0.1`                    | `src/server/ws/liveServer.ts`                                            | 实时 WebSocket 服务器的绑定地址。设为 `0.0.0.0` 可暴露到 LAN（还需配置 `LIVE_WS_ALLOWED_ORIGINS`）。                                    |
 | `LIVE_WS_ALLOWED_ORIGINS`                   | _(未设置)_                     | `src/server/ws/liveServer.ts`                                            | 逗号分隔的额外允许打开实时 WebSocket 的源。loopback Dashboard 源已默认允许。                                                            |
 | `OMNIROUTE_ENABLE_LIVE_WS`                  | `true`                         | `src/server/ws/liveServer.ts`                                            | 设为 `0` 或 `false` 可禁用实时 WebSocket 服务器（默认启用，绑定 loopback）。                                                            |
@@ -147,17 +147,17 @@ OmniRoute 使用 **SQLite**（通过 `better-sqlite3`）进行所有持久化存
 
 ```
 ┌─────────────────────────── 单端口（默认）──────────────────────────┐
-│  PORT=20128                                                         │
-│  → Dashboard: http://localhost:20128                                │
-│  → API:       http://localhost:20128/v1/chat/completions            │
+│  PORT=20133                                                         │
+│  → Dashboard: http://localhost:20133                                │
+│  → API:       http://localhost:20133/v1/chat/completions            │
 └─────────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────── 分离端口 ────────────────────────────────┐
-│  DASHBOARD_PORT=20128                                                │
-│  API_PORT=20129                                                      │
+│  DASHBOARD_PORT=20133                                                │
+│  API_PORT=20133                                                      │
 │  API_HOST=0.0.0.0                                                    │
-│  → Dashboard: http://localhost:20128                                 │
-│  → API:       http://0.0.0.0:20129/v1/chat/completions              │
+│  → Dashboard: http://localhost:20133                                 │
+│  → API:       http://0.0.0.0:20133/v1/chat/completions              │
 │  用例：将 API 暴露给 LAN，同时限制 Dashboard 仅可本地访问。            │
 └─────────────────────────────────────────────────────────────────────┘
 
@@ -252,14 +252,14 @@ OmniRoute 提供两层防护：请求侧的注入扫描和响应侧的 PII 脱�
 
 | 变量                                      | 默认值                                          | 源文件                                      | 说明                                                                                                                                                                                                                                                              |
 | ----------------------------------------- | ----------------------------------------------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `BASE_URL`                                | `http://localhost:20128`                        | `src/lib/cloudSync.ts`                      | 内部同步任务调用 `/api/sync/cloud` 的服务器端 URL。即使应用被公共代理，也保持为 loopback/容器 URL。                                                                                                                                                               |
+| `BASE_URL`                                | `http://localhost:20133`                        | `src/lib/cloudSync.ts`                      | 内部同步任务调用 `/api/sync/cloud` 的服务器端 URL。即使应用被公共代理，也保持为 loopback/容器 URL。                                                                                                                                                               |
 | `CLOUD_URL`                               | _(空)_                                          | `src/lib/cloudSync.ts`                      | 云中继端点 URL（高级功能）。                                                                                                                                                                                                                                      |
 | `CLOUD_SYNC_TIMEOUT_MS`                   | `12000`                                         | `src/lib/cloudSync.ts`                      | 云同步请求的 HTTP 超时。                                                                                                                                                                                                                                          |
 | `OMNIROUTE_BUILD_PROFILE`                 | `full`                                          | Webpack 构建配置                            | 构建时配置文件（设为 `minimal` 可物理排除特权模块不打包）。                                                                                                                                                                                                       |
 | `OMNIROUTE_CLOUD_SYNC_SECRET`             | _(空)_                                          | `src/lib/cloudSync.ts`                      | 用于校验云同步响应 HMAC-SHA256 签名的共享密钥。                                                                                                                                                                                                                   |
 | `OMNIROUTE_CLOUD_SYNC_SECRETS`            | `false`                                         | `src/lib/cloudSync.ts`                      | 设为 `true` 允许云同步端点覆盖本地凭证。默认 `false`。                                                                                                                                                                                                            |
 | `OMNIROUTE_ZED_IMPORT_LEGACY_ONE_STEP`    | `false`                                         | `src/app/api/providers/zed/import/route.ts` | 设为 `true` 可回退到 v3.8.5 的一步式"导入全部"行为，无需用户确认。                                                                                                                                                                                                |
-| `NEXT_PUBLIC_BASE_URL`                    | `http://localhost:20128`                        | OAuth、Dashboard、同步                      | 面向公共的 URL，用于 OAuth redirect_uri、Dashboard 链接、生成的公共 URL 以及同源浏览器变更检查。**在反向代理背后时，必须匹配你的公共 URL。**                                                                                                                      |
+| `NEXT_PUBLIC_BASE_URL`                    | `http://localhost:20133`                        | OAuth、Dashboard、同步                      | 面向公共的 URL，用于 OAuth redirect_uri、Dashboard 链接、生成的公共 URL 以及同源浏览器变更检查。**在反向代理背后时，必须匹配你的公共 URL。**                                                                                                                      |
 | `NEXT_PUBLIC_CLOUD_URL`                   | _(空)_                                          | 客户端侧                                    | `CLOUD_URL` 的客户端镜像。                                                                                                                                                                                                                                        |
 | `NEXT_PUBLIC_APP_URL`                     | _(未设置)_                                      | `src/shared/services/cloudSyncScheduler.ts` | `NEXT_PUBLIC_BASE_URL` 的旧版回退。                                                                                                                                                                                                                               |
 | `OMNIROUTE_PUBLIC_BASE_URL`               | _(未设置)_                                      | 公共源解析器、图片 URL                      | 最高优先级的浏览器侧 OmniRoute 源，用于公共 URL 生成和源校验（例如 `/v1/chatgpt-web/image/<id>`）。当 OpenWebUI 或其他中继通过内部 URL 访问 OmniRoute，但用户浏览器必须从 LAN、隧道或公共源获取图片时设置。**不要**包含 `/v1`。                                   |
@@ -768,7 +768,7 @@ STREAM_HISTORY_MAX=10
 | `ALLOW_MULTI_CONNECTIONS_PER_COMPAT_NODE`      | `false`                                | `src/app/api/providers/route.ts`                                                   | 允许每个 OpenAI 兼容服务商同时建立多个连接。                                               |
 | `ENABLE_CC_COMPATIBLE_PROVIDER`                | `false`                                | `src/shared/utils/featureFlags.ts`                                                 | 为仅 Claude Code 中继显示实验性 CC 兼容服务商 UI。                                         |
 | `NINEROUTER_HOST`                              | `127.0.0.1`                            | `open-sse/executors/ninerouter.ts`                                                 | 覆盖嵌入式 9router 实例监听的主机。                                                        |
-| `NINEROUTER_PORT`                              | `20130`                                | `open-sse/executors/ninerouter.ts`                                                 | 覆盖嵌入式 9router 实例监听的端口。                                                        |
+| `NINEROUTER_PORT`                              | `20133`                                | `open-sse/executors/ninerouter.ts`                                                 | 覆盖嵌入式 9router 实例监听的端口。                                                        |
 | `EMBED_WS_PROXY_HOST`                          | `127.0.0.1`                            | `src/lib/services/embedWsProxy.ts`                                                 | 嵌入式服务 WebSocket 代理的绑定主机（默认仅 loopback）。                                   |
 | `EMBED_WS_PROXY_PORT`                          | `20131`                                | `src/lib/services/embedWsProxy.ts`                                                 | 嵌入式服务 WebSocket 代理服务器的端口。                                                    |
 | `CLIPROXYAPI_HOST`                             | `127.0.0.1`                            | `open-sse/executors/cliproxyapi.ts`                                                | CLIProxyAPI 桥接主机（旧版集成）。                                                         |
@@ -868,7 +868,7 @@ Anthropic 兼容服务商。
 JWT_SECRET=$(openssl rand -base64 48)
 API_KEY_SECRET=$(openssl rand -hex 32)
 INITIAL_PASSWORD=dev123
-PORT=20128
+PORT=20133
 NODE_ENV=development
 ```
 
@@ -880,13 +880,13 @@ API_KEY_SECRET=<generated>
 INITIAL_PASSWORD=<generated>
 STORAGE_ENCRYPTION_KEY=<generated>
 DATA_DIR=/data
-PORT=20128
-API_PORT=20129
+PORT=20133
+API_PORT=20133
 NODE_ENV=production
 AUTH_COOKIE_SECURE=true
 REQUIRE_API_KEY=true
 NEXT_PUBLIC_BASE_URL=https://omniroute.example.com
-BASE_URL=http://localhost:20128
+BASE_URL=http://localhost:20133
 OMNIROUTE_MEMORY_MB=512
 CORS_ORIGIN=https://your-frontend.example.com
 ```
@@ -908,11 +908,11 @@ APP_LOG_TO_FILE=false
 JWT_SECRET=<generated>
 API_KEY_SECRET=<generated>
 STORAGE_ENCRYPTION_KEY=<generated>
-PORT=20128
+PORT=20133
 AUTH_COOKIE_SECURE=true
 REQUIRE_API_KEY=true
 NEXT_PUBLIC_BASE_URL=https://omniroute.example.com
-BASE_URL=http://127.0.0.1:20128
+BASE_URL=http://127.0.0.1:20133
 CORS_ORIGIN=https://omniroute.example.com
 ENABLE_TLS_FINGERPRINT=true
 CLI_COMPAT_ALL=1
@@ -1046,7 +1046,7 @@ CLI_COMPAT_ALL=1
 | `OMNIROUTE_PLAYWRIGHT_SKIP_BUILD`      | `0`                            | `scripts/dev/run-next-playwright.mjs`     | Playwright 启动前跳过 Next.js 生产构建（CI 优化）。                                                                                                      |
 | `OMNIROUTE_SKIP_UNINSTALL_HOOK`        | `0`                            | `scripts/build/uninstall.mjs`             | 跳过 OmniRoute 卸载钩子（CI 用，保持 `node_modules` 完整）。                                                                                             |
 | `ECOSYSTEM_SERVER_WAIT_MS`             | `180000`                       | `scripts/dev/run-ecosystem-tests.mjs`     | 服务器在运行生态系统/协议测试前变为健康的等待时间（毫秒）。                                                                                              |
-| `ELECTRON_SMOKE_URL`                   | `http://127.0.0.1:20128/login` | `scripts/dev/smoke-electron-packaged.mjs` | Electron 烟雾测试工具期望打包应用提供服务的 URL。                                                                                                        |
+| `ELECTRON_SMOKE_URL`                   | `http://127.0.0.1:20133/login` | `scripts/dev/smoke-electron-packaged.mjs` | Electron 烟雾测试工具期望打包应用提供服务的 URL。                                                                                                        |
 | `ELECTRON_SMOKE_TIMEOUT_MS`            | `45000`                        | `scripts/dev/smoke-electron-packaged.mjs` | 烟雾测试工具放弃前的总超时时间（毫秒）。                                                                                                                 |
 | `ELECTRON_SMOKE_SETTLE_MS`             | `2000`                         | `scripts/dev/smoke-electron-packaged.mjs` | 页面加载后的稳定窗口（毫秒）。                                                                                                                           |
 | `ELECTRON_SMOKE_APP_EXECUTABLE`        | _(自动)_                       | `scripts/dev/smoke-electron-packaged.mjs` | 打包的 Electron 可执行文件的显式路径。                                                                                                                   |
@@ -1103,7 +1103,7 @@ CLI_COMPAT_ALL=1
 
 | 变量               | 默认值                   | 源文件                                    | 说明                                                                                                 |
 | ------------------ | ------------------------ | ----------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `OMNIROUTE_URL`    | `http://localhost:20128` | `scripts/ad-hoc/regen-opencode-config.ts` | 查询 `/v1/models` 的 OmniRoute 实例基础 URL。                                                        |
+| `OMNIROUTE_URL`    | `http://localhost:20133` | `scripts/ad-hoc/regen-opencode-config.ts` | 查询 `/v1/models` 的 OmniRoute 实例基础 URL。                                                        |
 | `OMNIROUTE_KEY`    | _(未设置)_               | `scripts/ad-hoc/regen-opencode-config.ts` | 认证 OmniRoute `/v1/models` 端点的 API key。未设置时回退到 `OPENCODE_API_KEY`。                      |
 | `OPENCODE_API_KEY` | _(未设置)_               | `scripts/ad-hoc/regen-opencode-config.ts` | 写入重新生成的 `opencode.json` 的 OpenCode 风格 API key (`sk-...`)。未设置时回退到 `OMNIROUTE_KEY`。 |
 

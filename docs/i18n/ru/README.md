@@ -132,7 +132,7 @@
 ┌──────────────────────────────────────────────────────────┐
 │     Ваш IDE / CLI  (Claude Code, Cursor, Cline…)          │
 └─────────────────────────┬────────────────────────────────┘
-                          │ http://localhost:20128/v1
+                          │ http://localhost:20133/v1
                           ▼
 ┌──────────────────────────────────────────────────────────┐
 │              OmniRoute — умный роутер                      │
@@ -286,7 +286,7 @@ Combo: "always-on"                         strategy: priority
 
 </div>
 
-> Один конфиг — `http://localhost:20128/v1` — и **любой** AI IDE/CLI едет на free & low-cost моделях.
+> Один конфиг — `http://localhost:20133/v1` — и **любой** AI IDE/CLI едет на free & low-cost моделях.
 
 | | | | | | |
 |---|---|---|---|---|---|
@@ -376,7 +376,7 @@ Combo: "always-on"                         strategy: priority
 ### ⌨️ Настоящий CLI
 
 ```bash
-omniroute               # gateway + dashboard (порт 20128)
+omniroute               # gateway + dashboard (порт 20133)
 omniroute chat          # TUI-чат (/model /combo /skill /memory)
 omniroute setup         # мастер первого запуска
 omniroute doctor        # диагностика провайдеров, портов, native deps
@@ -400,12 +400,12 @@ Scopes: `read` / `write` / `admin`. Process-spawning routes — только loo
 | Протокол | Endpoint | Зачем |
 |---|---|---|
 | 🧰 **MCP (stdio)** | `omniroute --mcp` | Claude Desktop, Cursor, любой MCP client |
-| 🌊 **MCP (HTTP)** | `http://localhost:20128/api/mcp/stream` | Remote MCP — **104 tools**, 31 scopes |
-| 📡 **MCP (SSE)** | `http://localhost:20128/api/mcp/sse` | Streaming MCP |
-| 🤝 **A2A** | `http://localhost:20128/.well-known/agent.json` | Agent-to-agent, JSON-RPC 2.0 + SSE |
+| 🌊 **MCP (HTTP)** | `http://localhost:20133/api/mcp/stream` | Remote MCP — **104 tools**, 31 scopes |
+| 📡 **MCP (SSE)** | `http://localhost:20133/api/mcp/sse` | Streaming MCP |
+| 🤝 **A2A** | `http://localhost:20133/.well-known/agent.json` | Agent-to-agent, JSON-RPC 2.0 + SSE |
 
 ```bash
-claude mcp add-server omniroute --type http --url http://localhost:20128/api/mcp/stream
+claude mcp add-server omniroute --type http --url http://localhost:20133/api/mcp/stream
 ```
 
 <sub>📖 [MCP](../../frameworks/MCP-SERVER.md) · [A2A](../../frameworks/A2A-SERVER.md) · [Agent Protocols](../../frameworks/AGENT_PROTOCOLS_GUIDE.md)</sub>
@@ -483,7 +483,7 @@ omniroute
 
 > 💡 Видите `npm warn ERESOLVE` / peer-dep? [Это безвредно](../../getting-started/TROUBLESHOOTING.md#npm-install-warnings-eresolve--peer--deprecated).
 
-Dashboard: `http://localhost:20128` · API: `http://localhost:20128/v1`.
+Dashboard: `http://localhost:20133` · API: `http://localhost:20133/v1`.
 
 **2) Подключите FREE-провайдера (без signup)**
 
@@ -492,7 +492,7 @@ Dashboard → **Providers** → **Kiro AI** (free Claude, ~50 credits/mo) или
 **3) Направьте coding tool**
 
 ```txt
-Base URL: http://localhost:20128/v1
+Base URL: http://localhost:20133/v1
 API Key:  [Dashboard → Endpoints]
 Model:    auto            (zero-config smart routing — или любой provider/model)
 ```
@@ -500,7 +500,7 @@ Model:    auto            (zero-config smart routing — или любой provi
 **4) Проверка**
 
 ```bash
-curl http://localhost:20128/v1/models -H "Authorization: Bearer YOUR_KEY"
+curl http://localhost:20133/v1/models -H "Authorization: Bearer YOUR_KEY"
 ```
 
 Должны появиться подключённые модели. 🎉 Дальше пишите код — OmniRoute сам роутит и делает fallback.
@@ -508,12 +508,12 @@ curl http://localhost:20128/v1/models -H "Authorization: Bearer YOUR_KEY"
 Если клиент **не умеет** custom headers — tokenized aliases:
 
 ```txt
-OpenAI catalog:   http://localhost:20128/vscode/YOUR_KEY/
-OpenAI models:    http://localhost:20128/vscode/YOUR_KEY/models
-OpenAI chat:      http://localhost:20128/vscode/YOUR_KEY/chat/completions
-OpenAI responses: http://localhost:20128/vscode/YOUR_KEY/responses
-Ollama chat:      http://localhost:20128/vscode/YOUR_KEY/api/chat
-Ollama tags:      http://localhost:20128/vscode/YOUR_KEY/api/tags
+OpenAI catalog:   http://localhost:20133/vscode/YOUR_KEY/
+OpenAI models:    http://localhost:20133/vscode/YOUR_KEY/models
+OpenAI chat:      http://localhost:20133/vscode/YOUR_KEY/chat/completions
+OpenAI responses: http://localhost:20133/vscode/YOUR_KEY/responses
+Ollama chat:      http://localhost:20133/vscode/YOUR_KEY/api/chat
+Ollama tags:      http://localhost:20133/vscode/YOUR_KEY/api/tags
 ```
 
 Предпочтительно: `Authorization: Bearer ...`.
@@ -526,14 +526,14 @@ Ollama tags:      http://localhost:20128/vscode/YOUR_KEY/api/tags
 
 ```bash
 docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
-  -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data diegosouzapw/omniroute:latest
+  -p 127.0.0.1:20133:20133 -v omniroute-data:/app/data diegosouzapw/omniroute:latest
 ```
 
 **🛠️ Из исходников**
 
 ```bash
 cp .env.example .env && npm install
-PORT=20128 npm run dev
+PORT=20133 npm run dev
 ```
 
 **📦 pnpm**
@@ -562,7 +562,7 @@ npm run dev
 
 | Команда | Описание |
 |---|---|
-| `omniroute` | Сервер (`PORT=20128`, API + dashboard) |
+| `omniroute` | Сервер (`PORT=20133`, API + dashboard) |
 | `omniroute --port 3000` | Порт 3000 |
 | `omniroute --mcp` | MCP server (stdio) |
 | `omniroute --no-open` | Не открывать браузер |
@@ -571,9 +571,9 @@ npm run dev
 Split-port:
 
 ```bash
-PORT=20128 DASHBOARD_PORT=20129 omniroute
-# API:       http://localhost:20128/v1
-# Dashboard: http://localhost:20129
+PORT=20133 DASHBOARD_PORT=20133 omniroute
+# API:       http://localhost:20133/v1
+# Dashboard: http://localhost:20133
 ```
 
 ### Удаление
@@ -593,7 +593,7 @@ PORT=20128 DASHBOARD_PORT=20129 omniroute
 | 3 | Подключить **Qwen** (Device Code) | qwen3-coder-plus/flash… |
 | 4 | `/dashboard/combos` → шаблон **Free Stack ($0)** | Round-robin free-провайдеров |
 
-IDE/CLI: `http://localhost:20128/v1` · API Key: любая строка (если `REQUIRE_API_KEY=false`).
+IDE/CLI: `http://localhost:20133/v1` · API Key: любая строка (если `REQUIRE_API_KEY=false`).
 
 > **Дополнительно free:** Groq (30 RPM), NVIDIA NIM (~40 RPM), Cerebras (1M tok/day), LongCat, Cloudflare Workers AI (10K Neurons/day).
 
@@ -704,7 +704,7 @@ Combo: "free-forever"
 
 | Variable | Default | Назначение |
 |---|---|---|
-| `PORT` | `20128` | API + dashboard |
+| `PORT` | `20133` | API + dashboard |
 | `REQUIRE_API_KEY` | `false` | Требовать API key на `/v1` |
 | `DATA_DIR` | `~/.omniroute` | БД и конфиги |
 | `REQUEST_TIMEOUT_MS` | `600000` | Базовый timeout |

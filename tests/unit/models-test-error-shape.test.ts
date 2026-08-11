@@ -31,7 +31,7 @@ test.after(async () => {
 
 function post(body: unknown, rawText?: string) {
   return route.POST(
-    new Request("http://localhost:20128/api/models/test", {
+    new Request("http://localhost:20133/api/models/test", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: rawText !== undefined ? rawText : JSON.stringify(body),

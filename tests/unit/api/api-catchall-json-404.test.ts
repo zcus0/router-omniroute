@@ -17,7 +17,7 @@ const catchAll = await import(
 );
 
 function makeReq(pathname: string, method = "GET"): Request {
-  return new Request(`http://localhost:20128${pathname}`, { method });
+  return new Request(`http://localhost:20133${pathname}`, { method });
 }
 
 test("/api catchall returns application/json 404 with not_found type on GET", async () => {

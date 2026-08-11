@@ -326,7 +326,7 @@ export default function HermesAgentToolCard({
     }
     return (
       info?.provider === "omniroute" ||
-      (info?.base_url || "").includes("20128") ||
+      (info?.base_url || "").includes("20133") ||
       (info?.base_url || "").includes("localhost")
     );
   }).length;
@@ -439,7 +439,7 @@ export default function HermesAgentToolCard({
               } else if (current) {
                 const isOmni =
                   current?.provider === "omniroute" ||
-                  (current?.base_url || "").includes("20128") ||
+                  (current?.base_url || "").includes("20133") ||
                   (current?.base_url || "").includes("localhost");
 
                 if (isOmni) {

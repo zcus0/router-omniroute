@@ -21,7 +21,7 @@ List available models
 Returns all models available across configured providers.
 
 ```bash
-curl https://localhost:20128/api/v1/models \
+curl https://localhost:20133/api/v1/models \
   -H "Authorization: Bearer $OMNIROUTE_TOKEN"
 ```
 
@@ -30,7 +30,7 @@ curl https://localhost:20128/api/v1/models \
 List models (management)
 
 ```bash
-curl https://localhost:20128/api/models \
+curl https://localhost:20133/api/models \
   -H "Authorization: Bearer $OMNIROUTE_TOKEN"
 ```
 
@@ -39,7 +39,7 @@ curl https://localhost:20128/api/models \
 Create or update a model alias
 
 ```bash
-curl -X POST https://localhost:20128/api/models/alias \
+curl -X POST https://localhost:20133/api/models/alias \
   -H "Authorization: Bearer $OMNIROUTE_TOKEN"
   -H "Content-Type: application/json" \
   -d '{}'
@@ -50,7 +50,7 @@ curl -X POST https://localhost:20128/api/models/alias \
 Get full model catalog
 
 ```bash
-curl https://localhost:20128/api/models/catalog \
+curl https://localhost:20133/api/models/catalog \
   -H "Authorization: Bearer $OMNIROUTE_TOKEN"
 ```
 

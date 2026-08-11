@@ -20,7 +20,7 @@ import { createErrorResponse } from "@/lib/api/errorResponse";
 import { sanitizeErrorMessage } from "@omniroute/open-sse/utils/error";
 
 const TOOL = "9router";
-const DEFAULT_PORT = parseInt(process.env.NINEROUTER_PORT ?? "20130", 10);
+const DEFAULT_PORT = parseInt(process.env.NINEROUTER_PORT ?? "20133", 10);
 
 export async function GET(request: Request): Promise<Response> {
   try {

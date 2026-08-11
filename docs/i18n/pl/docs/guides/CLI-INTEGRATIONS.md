@@ -31,7 +31,7 @@ szczegółowych przewodnikach per narzędzie:
 
 Każde polecenie respektuje **aktywny kontekst** (ustawiany przez `omniroute connect`, zob.
 [Tryb zdalny](./REMOTE-MODE.md)) albo jawne flagi `--remote <url> --api-key <key>`.
-„Lokalnie vs zdalnie” poniżej oznacza: bez flag celuje w `http://localhost:20128`;
+„Lokalnie vs zdalnie” poniżej oznacza: bez flag celuje w `http://localhost:20133`;
 z `--remote` (lub aktywnym kontekstem zdalnym) pobiera katalog z tego
 serwera i zapisuje konfigurację lokalnie.
 
@@ -67,7 +67,7 @@ Uwagi o flagach (zweryfikowane w źródle poleceń):
   auto-odkrywania modeli: Cline, Kilo, Roo, Goose, Qwen, Aider. Te narzędzia
   przyjmują też `--yes` do uruchomień nieinteraktywnych (wtedy wymaga `--model`).
   `setup-opencode` przyjmuje `--model`, by ustawić domyślny model najwyższego poziomu.
-- `--port <port>` — lokalny port OmniRoute (domyślnie `20128`, ignorowany gdy ustawione `--remote`).
+- `--port <port>` — lokalny port OmniRoute (domyślnie `20133`, ignorowany gdy ustawione `--remote`).
   Obecne we wszystkich `setup-*` i obu launcherach.
 - Oba launchery (`launch`, `launch-codex`) przyjmują `--profile <name>`, by wybrać
   profil zapisany przez `setup-claude` / `setup-codex`, plus argumenty przekazywane do
@@ -82,7 +82,7 @@ Uwagi o flagach (zweryfikowane w źródle poleceń):
 
 ## Użycie lokalne
 
-Przy OmniRoute działającym na `localhost:20128` wystarczy uruchomić polecenie setup dla swojego
+Przy OmniRoute działającym na `localhost:20133` wystarczy uruchomić polecenie setup dla swojego
 narzędzia. Katalog jest pobierany z lokalnego serwera.
 
 ```bash
@@ -124,16 +124,16 @@ Katalog jest pobierany ze zdalnego serwera; konfiguracja jest zapisywana na Twoj
 
 ```bash
 # OpenCode against a remote VPS, keep only glm/kimi models
-omniroute setup-opencode --remote http://192.168.0.15:20128 --api-key oma_live_xxx \
+omniroute setup-opencode --remote http://192.168.0.15:20133 --api-key oma_live_xxx \
   --only glm,kimi
 opencode -m omniroute/glm/glm-5.2 "..."   # export OMNIROUTE_API_KEY first
 
 # Codex profiles from a remote catalog
-omniroute setup-codex --remote http://192.168.0.15:20128 --api-key oma_live_xxx
+omniroute setup-codex --remote http://192.168.0.15:20133 --api-key oma_live_xxx
 
 # Launch a CLI straight against the remote
-omniroute launch       --remote http://192.168.0.15:20128 --api-key oma_live_xxx
-omniroute launch-codex --remote http://192.168.0.15:20128 --api-key oma_live_xxx
+omniroute launch       --remote http://192.168.0.15:20133 --api-key oma_live_xxx
+omniroute launch-codex --remote http://192.168.0.15:20133 --api-key oma_live_xxx
 ```
 
 Zamiast podawać `--remote`/`--api-key` za każdym razem, zaloguj się raz i pozwól, by

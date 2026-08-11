@@ -8,7 +8,7 @@ info:
     failover, and usage tracking.
 
     ## Base URLs
-    - **Local**: `http://localhost:20128`
+    - **Local**: `http://localhost:20133`
 
     ## Authentication
     All proxy endpoints require a Bearer token (API key managed via the dashboard).
@@ -19,7 +19,7 @@ info:
     name: MIT
 
 servers:
-  - url: http://localhost:20128
+  - url: http://localhost:20133
     description: Local development
 
 tags:
@@ -1176,7 +1176,7 @@ paths:
         Upgrade returns `426 Upgrade Required`. After upgrading, the client
         exchanges JSON frames — `{type:"request", id, payload:{model, messages}}`
         to start a completion and `{type:"cancel", id}` to abort it. A separate
-        live channel (default port `LIVE_WS_PORT=20129`, path `/live`) streams
+        live channel (default port `LIVE_WS_PORT=20133`, path `/live`) streams
         dashboard events on the `requests`, `combo` and `credentials` topics with
         a 15s heartbeat. Requires an API key.
       security:
@@ -8052,7 +8052,7 @@ components:
           nullable: true
         port:
           type: integer
-          example: 20130
+          example: 20133
         health:
           type: string
           enum: [unknown, healthy, degraded]

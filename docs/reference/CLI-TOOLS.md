@@ -27,7 +27,7 @@ CLI Code's / CLI Agents (consumption flow):
 Claude / Codex / OpenCode / Cline / KiloCode / Continue / Hermes Agent / Goose / ...
            │
            ▼  (all point to OmniRoute)
-    http://YOUR_SERVER:20128/v1
+    http://YOUR_SERVER:20133/v1
            │
            ▼  (OmniRoute routes to the right provider)
     Anthropic / OpenAI / Gemini / DeepSeek / Groq / Mistral / ...
@@ -321,7 +321,7 @@ cargo install smelt  # Rust-based
 
 ### Step 3 — Configure via Dashboard
 
-1. Go to `http://localhost:20128/dashboard/cli-code`
+1. Go to `http://localhost:20133/dashboard/cli-code`
 2. Find your tool in the grid
 3. Click the card to open the tool detail page
 4. Select your API key and base URL
@@ -333,16 +333,16 @@ cargo install smelt  # Rust-based
 
 ```bash
 # OmniRoute Universal Endpoint
-export OPENAI_BASE_URL="http://localhost:20128/v1"
+export OPENAI_BASE_URL="http://localhost:20133/v1"
 export OPENAI_API_KEY="sk-your-omniroute-key"
-export ANTHROPIC_BASE_URL="http://localhost:20128"
+export ANTHROPIC_BASE_URL="http://localhost:20133"
 export ANTHROPIC_AUTH_TOKEN="sk-your-omniroute-key"
-export GEMINI_BASE_URL="http://localhost:20128/v1"
+export GEMINI_BASE_URL="http://localhost:20133/v1"
 export GEMINI_API_KEY="sk-your-omniroute-key"
 ```
 
-> For a **remote server** replace `localhost:20128` with the server IP or domain,
-> e.g. `http://<your-server-ip>:20128`.
+> For a **remote server** replace `localhost:20133` with the server IP or domain,
+> e.g. `http://<your-server-ip>:20133`.
 
 ---
 
@@ -355,7 +355,7 @@ export GEMINI_API_KEY="sk-your-omniroute-key"
 mkdir -p ~/.claude && cat > ~/.claude/settings.json << EOF
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "http://localhost:20128",
+    "ANTHROPIC_BASE_URL": "http://localhost:20133",
     "ANTHROPIC_AUTH_TOKEN": "sk-your-omniroute-key"
   }
 }
@@ -374,7 +374,7 @@ Use the unified Anthropic gateway root for Claude Code. Do not append `/v1` here
 mkdir -p ~/.codex && cat > ~/.codex/config.yaml << EOF
 model: auto
 apiKey: sk-your-omniroute-key
-apiBaseUrl: http://localhost:20128/v1
+apiBaseUrl: http://localhost:20133/v1
 EOF
 ```
 
@@ -393,7 +393,7 @@ mkdir -p ~/.config/opencode && cat > ~/.config/opencode/opencode.json << EOF
       "npm": "@ai-sdk/openai-compatible",
       "name": "OmniRoute",
       "options": {
-        "baseURL": "http://localhost:20128/v1",
+        "baseURL": "http://localhost:20133/v1",
         "apiKey": "sk-your-omniroute-key"
       },
       "models": {
@@ -422,14 +422,14 @@ EOF
 mkdir -p ~/.cline/data && cat > ~/.cline/data/globalState.json << EOF
 {
   "apiProvider": "openai",
-  "openAiBaseUrl": "http://localhost:20128/v1",
+  "openAiBaseUrl": "http://localhost:20133/v1",
   "openAiApiKey": "sk-your-omniroute-key"
 }
 EOF
 ```
 
 **VS Code mode:**
-Cline extension settings → API Provider: `OpenAI Compatible` → Base URL: `http://localhost:20128/v1`
+Cline extension settings → API Provider: `OpenAI Compatible` → Base URL: `http://localhost:20133/v1`
 
 Or use the OmniRoute dashboard → **CLI Tools → Cline → Apply Config**.
 
@@ -440,14 +440,14 @@ Or use the OmniRoute dashboard → **CLI Tools → Cline → Apply Config**.
 **CLI mode:**
 
 ```bash
-kilocode --api-base http://localhost:20128/v1 --api-key sk-your-omniroute-key
+kilocode --api-base http://localhost:20133/v1 --api-key sk-your-omniroute-key
 ```
 
 **VS Code settings:**
 
 ```json
 {
-  "kilo-code.openAiBaseUrl": "http://localhost:20128/v1",
+  "kilo-code.openAiBaseUrl": "http://localhost:20133/v1",
   "kilo-code.apiKey": "sk-your-omniroute-key"
 }
 ```
@@ -465,7 +465,7 @@ models:
   - name: OmniRoute
     provider: openai
     model: auto
-    apiBase: http://localhost:20128/v1
+    apiBase: http://localhost:20133/v1
     apiKey: sk-your-omniroute-key
     default: true
 ```
@@ -493,8 +493,8 @@ Use this when VS Code Insiders is configured for custom endpoint models and you 
     "name": "OmniRoute Auto",
     "family": "gpt-4",
     "version": "1.0.0",
-    "url": "http://localhost:20128/api/v1/vscode/sk-your-omniroute-key/chat/completions",
-    "modelsUrl": "http://localhost:20128/api/v1/vscode/sk-your-omniroute-key/models",
+    "url": "http://localhost:20133/api/v1/vscode/sk-your-omniroute-key/chat/completions",
+    "modelsUrl": "http://localhost:20133/api/v1/vscode/sk-your-omniroute-key/models",
     "requestFormat": "openai-chat-completions",
     "contextWindow": 256000,
     "maxOutputTokens": 32768,
@@ -536,7 +536,7 @@ under `/dashboard/cli-tools → Kiro`.
 The `omniroute` binary provides commands for server lifecycle, setup, diagnostics, and provider management. Entry point: `bin/omniroute.mjs`.
 
 ```bash
-omniroute                              # Start server (default port 20128)
+omniroute                              # Start server (default port 20133)
 omniroute setup                        # Interactive setup wizard
 omniroute doctor                       # Check config, DB, ports, runtime
 omniroute providers list               # Configured provider connections
@@ -668,7 +668,7 @@ omniroute completion                   # Generate shell completion
 | Flag                | Description                                            |
 | ------------------- | ------------------------------------------------------ |
 | `--no-open`         | Don't auto-open the browser on start                   |
-| `--port <n>`        | Override the API port (default 20128)                  |
+| `--port <n>`        | Override the API port (default 20133)                  |
 | `--mcp`             | Run as MCP server over stdio (for IDEs)                |
 | `--non-interactive` | CI mode (no prompts; reads from env/flags)             |
 | `--json`            | Machine-readable JSON output (doctor, providers, etc.) |
@@ -694,12 +694,12 @@ Ready-to-paste examples with a tokenized OmniRoute URL:
 ```txt
 Token example: sk-a3ab3c080beaee3a-69f4a4-070d71af
 
-Standard OpenAI base: http://localhost:20128/v1
-VS Code models: http://localhost:20128/api/v1/vscode/sk-a3ab3c080beaee3a-69f4a4-070d71af/models
-VS Code chat: http://localhost:20128/api/v1/vscode/sk-a3ab3c080beaee3a-69f4a4-070d71af/chat/completions
-VS Code responses: http://localhost:20128/api/v1/vscode/sk-a3ab3c080beaee3a-69f4a4-070d71af/responses
-Ollama tags: http://localhost:20128/api/v1/vscode/sk-a3ab3c080beaee3a-69f4a4-070d71af/api/tags
-Ollama chat: http://localhost:20128/api/v1/vscode/sk-a3ab3c080beaee3a-69f4a4-070d71af/api/chat
+Standard OpenAI base: http://localhost:20133/v1
+VS Code models: http://localhost:20133/api/v1/vscode/sk-a3ab3c080beaee3a-69f4a4-070d71af/models
+VS Code chat: http://localhost:20133/api/v1/vscode/sk-a3ab3c080beaee3a-69f4a4-070d71af/chat/completions
+VS Code responses: http://localhost:20133/api/v1/vscode/sk-a3ab3c080beaee3a-69f4a4-070d71af/responses
+Ollama tags: http://localhost:20133/api/v1/vscode/sk-a3ab3c080beaee3a-69f4a4-070d71af/api/tags
+Ollama chat: http://localhost:20133/api/v1/vscode/sk-a3ab3c080beaee3a-69f4a4-070d71af/api/chat
 ```
 
 ---

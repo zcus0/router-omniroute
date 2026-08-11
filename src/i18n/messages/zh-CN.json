@@ -2879,7 +2879,7 @@
           },
           "3": {
             "title": "基础 URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API 密钥",
@@ -8306,7 +8306,7 @@
     "version": "版本",
     "versionHint": "输入“latest”或特定版本（例如 1.2.3）。",
     "servicePort": "端口",
-    "servicePortHint": "OmniRoute 和 9Router 必须使用不同端口。9Router 默认端口是 20130。",
+    "servicePortHint": "OmniRoute 和 9Router 必须使用不同端口。9Router 默认端口是 20133。",
     "installationFailed": "安装失败 (HTTP {status})",
     "installationSucceeded": "9Router 安装成功。正在启动...",
     "networkInstallFailed": "网络错误 — 无法访问安装端点",

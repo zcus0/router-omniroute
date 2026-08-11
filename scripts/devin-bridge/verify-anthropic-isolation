@@ -216,7 +216,7 @@ docker compose -f "$BRIDGE_COMPOSE" --profile offline run --rm --no-deps claude 
   test "$(id -u)" = 10001
   test "$HOME" = /home/bridge
   test "$CLAUDE_CONFIG_DIR" = /home/bridge/.claude-devin-isolated
-  test "$ANTHROPIC_BASE_URL" = http://omniroute:20128
+  test "$ANTHROPIC_BASE_URL" = http://omniroute:20133
   test "$ANTHROPIC_AUTH_TOKEN" = sk-local-devin-gateway
   test -z "${ANTHROPIC_API_KEY:-}${CLAUDE_CODE_OAUTH_TOKEN:-}${AWS_ACCESS_KEY_ID:-}${AWS_SECRET_ACCESS_KEY:-}${GOOGLE_APPLICATION_CREDENTIALS:-}${AZURE_OPENAI_API_KEY:-}"
   test ! -e /var/run/docker.sock

@@ -14,7 +14,7 @@
  *     ```ts
  *     import { buildOmniRouteOpenCodeConfig } from "@omniroute/opencode-provider";
  *     const config = buildOmniRouteOpenCodeConfig({
- *       baseURL: "http://localhost:20128",
+ *       baseURL: "http://localhost:20133",
  *       apiKey: "sk_omniroute",
  *     });
  *     // config -> { $schema, provider: { omniroute: { npm, name, options, models } } }
@@ -349,7 +349,7 @@ export function buildOmniRouteOpenCodeConfig(
  * ```ts
  * const existing = JSON.parse(readFileSync("opencode.json", "utf8"));
  * const updated = mergeIntoExistingConfig(existing, {
- *   baseURL: "http://localhost:20128",
+ *   baseURL: "http://localhost:20133",
  *   apiKey: "sk_omniroute",
  *   model: "claude-sonnet-4-5-thinking",
  * });
@@ -523,9 +523,9 @@ export interface OmniRouteLiveModel {
  *
  * @example
  * ```ts
- * const models = await fetchLiveModels("http://localhost:20128", "sk_omniroute");
+ * const models = await fetchLiveModels("http://localhost:20133", "sk_omniroute");
  * const config = buildOmniRouteOpenCodeConfig({
- *   baseURL: "http://localhost:20128",
+ *   baseURL: "http://localhost:20133",
  *   apiKey: "sk_omniroute",
  *   models,                    // OmniRouteLiveModel[] — contextLength auto-extracted
  *   modelLabels: Object.fromEntries(models.map((m) => [m.id, m.name])),

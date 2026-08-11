@@ -3,7 +3,7 @@
  *
  * Regression coverage for #6679: the original PR dispatched to models via a real
  * network fetch() to `${OMNIROUTE_INTERNAL_URL || "http://localhost:30129"}` —
- * 30129 is the author's personal dev port, not the project's default port 20128,
+ * 30129 is the author's personal dev port, not the project's default port 20133,
  * so Chaos Mode silently failed on any standard install. This now dispatches
  * in-process via the established synthetic-Request/route-handler pattern (see
  * src/lib/batches/dispatch.ts, src/lib/evals/runtime.ts) — no network hop, no

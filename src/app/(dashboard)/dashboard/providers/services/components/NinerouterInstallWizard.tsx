@@ -11,7 +11,7 @@ import { Card, Button } from "@/shared/components";
 import { useServiceStatus } from "../hooks/useServiceStatus";
 
 const NAME = "9router";
-const DEFAULT_PORT = 20130;
+const DEFAULT_PORT = 20133;
 
 export function NinerouterInstallWizard() {
   const t = useTranslations("embeddedServices");

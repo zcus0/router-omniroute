@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "Toleo",
     "versionHint": "Ingiza “latest” au toleo maalum (kwa mfano, 1.2.3).",
     "servicePort": "Mlango",
-    "servicePortHint": "OmniRoute na 9Router lazima zitumie milango tofauti. Mlango chaguomsingi wa 9Router ni 20130.",
+    "servicePortHint": "OmniRoute na 9Router lazima zitumie milango tofauti. Mlango chaguomsingi wa 9Router ni 20133.",
     "installationFailed": "Usakinishaji umeshindwa (HTTP {status})",
     "installationSucceeded": "9Router imesakinishwa kwa mafanikio. Inaanza…",
     "networkInstallFailed": "Hitilafu ya mtandao — haikuweza kufikia endpoint ya usakinishaji",

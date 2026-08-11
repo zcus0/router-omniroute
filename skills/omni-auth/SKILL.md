@@ -19,7 +19,7 @@ All requests require a valid Bearer token or session cookie. Obtain a token via 
 Authenticate user
 
 ```bash
-curl -X POST https://localhost:20128/api/auth/login \
+curl -X POST https://localhost:20133/api/auth/login \
   -H "Authorization: Bearer $OMNIROUTE_TOKEN"
   -H "Content-Type: application/json" \
   -d '{}'
@@ -30,7 +30,7 @@ curl -X POST https://localhost:20128/api/auth/login \
 Log out
 
 ```bash
-curl -X POST https://localhost:20128/api/auth/logout \
+curl -X POST https://localhost:20133/api/auth/logout \
   -H "Authorization: Bearer $OMNIROUTE_TOKEN"
   -H "Content-Type: application/json" \
   -d '{}'
@@ -47,7 +47,7 @@ remains available as a fallback while OIDC is enabled.
 
 
 ```bash
-curl https://localhost:20128/api/auth/oidc/login \
+curl https://localhost:20133/api/auth/oidc/login \
   -H "Authorization: Bearer $OMNIROUTE_TOKEN"
 ```
 
@@ -63,7 +63,7 @@ JWT used by password login and redirects to `/dashboard`.
 
 
 ```bash
-curl https://localhost:20128/api/auth/oidc/callback \
+curl https://localhost:20133/api/auth/oidc/callback \
   -H "Authorization: Bearer $OMNIROUTE_TOKEN"
 ```
 
@@ -82,7 +82,7 @@ auto-fallback, RTK token saver, MCP server, A2A agents.
 ## Setup
 
 ```bash
-export OMNIROUTE_URL="http://localhost:20128"      # or VPS / tunnel URL
+export OMNIROUTE_URL="http://localhost:20133"      # or VPS / tunnel URL
 export OMNIROUTE_KEY="sk-..."                       # from Dashboard → API Keys
 ```
 

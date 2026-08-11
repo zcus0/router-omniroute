@@ -119,7 +119,7 @@ async function renderExpanded() {
         isExpanded={true}
         onToggle={() => {}}
         activeProviders={[]}
-        baseUrl="http://localhost:20128"
+        baseUrl="http://localhost:20133"
         hasActiveProviders={false}
         apiKeys={[]}
         cloudEnabled={false}

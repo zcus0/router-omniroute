@@ -32,7 +32,7 @@ docker run -d \
   --name omniroute \
   --restart unless-stopped \
   --stop-timeout 40 \
-  -p 20128:20128 \
+  -p 20133:20133 \
   -v omniroute-data:/app/data \
   diegosouzapw/omniroute:latest
 ```
@@ -48,7 +48,7 @@ docker run -d \
   --restart unless-stopped \
   --stop-timeout 40 \
   --env-file .env \
-  -p 20128:20128 \
+  -p 20133:20133 \
   -v omniroute-data:/app/data \
   diegosouzapw/omniroute:latest
 ```
@@ -121,7 +121,7 @@ For an isolated production snapshot running alongside dev, use `docker-compose.p
 | Detail                 | Value                                                                              |
 | ---------------------- | ---------------------------------------------------------------------------------- |
 | File                   | `docker-compose.prod.yml`                                                          |
-| Default dashboard port | `PROD_DASHBOARD_PORT=20130` (mapped to internal `${DASHBOARD_PORT:-20128}`)        |
+| Default dashboard port | `PROD_DASHBOARD_PORT=20133` (mapped to internal `${DASHBOARD_PORT:-20133}`)        |
 | Default API port       | `PROD_API_PORT=20131`                                                              |
 | Image                  | `omniroute:prod` (built from `runner-cli` target)                                  |
 | Redis container        | `omniroute-redis-prod` (`redis:8.6.2`, dedicated `redis-prod-data` volume)         |
@@ -196,7 +196,7 @@ Measured on this tree (`--target runner-base`, `OMNIROUTE_BUILD_MEMORY_MB=6144`)
 
 ### Runtime defaults
 
-Defaults exported by `runner-base`: `PORT=20128`, `HOSTNAME=0.0.0.0`, `OMNIROUTE_MEMORY_MB=1024`, `NODE_OPTIONS=--max-old-space-size=1024`, `DATA_DIR=/app/data`, `OMNIROUTE_MIGRATIONS_DIR=/app/migrations`.
+Defaults exported by `runner-base`: `PORT=20133`, `HOSTNAME=0.0.0.0`, `OMNIROUTE_MEMORY_MB=1024`, `NODE_OPTIONS=--max-old-space-size=1024`, `DATA_DIR=/app/data`, `OMNIROUTE_MIGRATIONS_DIR=/app/migrations`.
 
 Memory behavior in Docker:
 
@@ -217,10 +217,10 @@ Beyond the defaults documented in [ENVIRONMENT.md](../reference/ENVIRONMENT.md),
 | `REDIS_BIND_HOST`             | Host interface the bundled Redis port is published on (loopback unless you add AUTH)                | `127.0.0.1`              |
 | `AUTO_UPDATE_HOST_REPO_DIR`   | Host path mounted into `cli` profile at `/workspace/omniroute` for self-update workflows            | `.` (current directory)  |
 | `OMNIROUTE_MEMORY_MB`         | Runtime Node heap ceiling for the Docker standalone server; overrides the image default above       | `1024`                   |
-| `DASHBOARD_PORT` / `API_PORT` | Override exposed ports for dashboard (20128) and API (20129)                                        | `20128` / `20129`        |
+| `DASHBOARD_PORT` / `API_PORT` | Override exposed ports for dashboard (20133) and API (20133)                                        | `20133` / `20133`        |
 | `OMNIROUTE_BASE_PATH`         | URL subpath when the app is published behind a reverse proxy (e.g. `/omniroute`)                    | _(empty = root)_         |
 | `NEXT_PUBLIC_BASE_URL`        | Public browser origin including the subpath (e.g. `https://host/omniroute`)                         | unset                    |
-| `PROD_DASHBOARD_PORT`         | Host-side dashboard port for `docker-compose.prod.yml`                                              | `20130`                  |
+| `PROD_DASHBOARD_PORT`         | Host-side dashboard port for `docker-compose.prod.yml`                                              | `20133`                  |
 | `CLIPROXYAPI_PORT`            | Host-side port for the `cliproxyapi` sidecar                                                        | `8317`                   |
 
 ## Reverse Proxy on a Subpath (Traefik / nginx)
@@ -285,11 +285,11 @@ services:
     volumes:
       - omniroute-data:/app/data
     environment:
-      - PORT=20128
+      - PORT=20133
       # Browser-facing origin for OAuth callbacks, dashboard links, and generated public URLs.
       - NEXT_PUBLIC_BASE_URL=https://your-domain.com
       # Internal server-to-server URL for scheduled jobs / self-fetches.
-      - BASE_URL=http://omniroute:20128
+      - BASE_URL=http://omniroute:20133
       - AUTH_COOKIE_SECURE=true
 
   caddy:
@@ -299,7 +299,7 @@ services:
     ports:
       - "80:80"
       - "443:443"
-    command: caddy reverse-proxy --from https://your-domain.com --to http://omniroute:20128
+    command: caddy reverse-proxy --from https://your-domain.com --to http://omniroute:20133
 
 volumes:
   omniroute-data:
@@ -341,7 +341,7 @@ Multi-platform manifest: `linux/amd64` + `linux/arm64` native (Apple Silicon, AW
 - **SQLite WAL Mode:** `docker stop` should be allowed to finish so OmniRoute can checkpoint the latest changes back into `storage.sqlite`. The bundled Compose files already set a 40s stop grace period. If you run the image directly, keep `--stop-timeout 40`.
 - **`DISABLE_SQLITE_AUTO_BACKUP`:** Set to `true` if backups are managed externally.
 - **Data Persistence:** Always mount a volume to `/app/data` to persist your database, keys, and configurations across container restarts.
-- **Port Configuration:** Override `PORT` environment variable to change the default `20128` port.
+- **Port Configuration:** Override `PORT` environment variable to change the default `20133` port.
 
 ## See Also
 

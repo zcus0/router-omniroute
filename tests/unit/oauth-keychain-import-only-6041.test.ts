@@ -32,7 +32,7 @@ test.after(async () => {
 });
 
 function get(provider: string, action: string) {
-  const request = new Request(`http://localhost:20128/api/oauth/${provider}/${action}`);
+  const request = new Request(`http://localhost:20133/api/oauth/${provider}/${action}`);
   return route.GET(request, { params: Promise.resolve({ provider, action }) });
 }
 
@@ -57,7 +57,7 @@ test("#6041 other keychain OAuth actions for zed are also handled gracefully", a
 });
 
 test("#6041 POST /oauth/zed/exchange is also guarded (no 500)", async () => {
-  const request = new Request("http://localhost:20128/api/oauth/zed/exchange", {
+  const request = new Request("http://localhost:20133/api/oauth/zed/exchange", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({}),

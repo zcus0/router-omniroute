@@ -52,7 +52,7 @@ async function withMockedFetch<T>(impl: typeof fetch, fn: () => Promise<T>): Pro
 }
 
 async function postImport(body: unknown) {
-  const request = new Request("http://localhost:20128/api/oauth/codex/import", {
+  const request = new Request("http://localhost:20133/api/oauth/codex/import", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),

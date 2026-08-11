@@ -52,7 +52,7 @@ Ostrzeżenia pochodzą z przestarzałych zakresów peer-dependency w pakietach f
 | Problem                                             | Rozwiązanie                                                                                                                                                                |
 | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Pierwsze logowanie nie działa                       | Ustaw `INITIAL_PASSWORD` w `.env` (brak wbudowanego domyślnego hasła)                                                                                                      |
-| Dashboard otwiera się na złym porcie                | Ustaw `PORT=20128` i `NEXT_PUBLIC_BASE_URL=http://localhost:20128`                                                                                                         |
+| Dashboard otwiera się na złym porcie                | Ustaw `PORT=20133` i `NEXT_PUBLIC_BASE_URL=http://localhost:20133`                                                                                                         |
 | Brak logów na dysku                                 | Ustaw `APP_LOG_TO_FILE=true` i upewnij się, że przechwytywanie call log jest włączone                                                                                      |
 | EACCES: permission denied                           | Ustaw `DATA_DIR=/path/to/writable/dir`, aby nadpisać `~/.omniroute`                                                                                                        |
 | Strategia routingu się nie zapisuje                 | Zaktualizuj do najnowszego wydania v3.x (poprawka schematu Zod dla persystencji ustawień weszła we wcześniejszych wersjach)                                                |
@@ -195,7 +195,7 @@ zobacz [`docs/guides/KIRO_SETUP.md`](../guides/KIRO_SETUP.md).
 
 ### Błędy synchronizacji chmury
 
-1. Sprawdź, czy `BASE_URL` wskazuje na działającą instancję (np. `http://localhost:20128`)
+1. Sprawdź, czy `BASE_URL` wskazuje na działającą instancję (np. `http://localhost:20133`)
 2. Sprawdź, czy `CLOUD_URL` wskazuje na endpoint chmury (np. `https://omniroute.dev`)
 3. Utrzymuj wartości `NEXT_PUBLIC_*` zgodne z wartościami po stronie serwera
 
@@ -219,7 +219,7 @@ zobacz [`docs/guides/KIRO_SETUP.md`](../guides/KIRO_SETUP.md).
 
 ### Narzędzie CLI pokazuje Not Installed
 
-1. Sprawdź pola runtime: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+1. Sprawdź pola runtime: `curl http://localhost:20133/api/cli-tools/runtime/codex | jq`
 2. Dla trybu portable: użyj targetu obrazu `runner-cli` (dołączone CLI)
 3. Dla trybu host mount: ustaw `CLI_EXTRA_PATHS` i zamontuj katalog bin hosta jako tylko do odczytu
 4. Jeśli `installed=true` i `runnable=false`: binarka znaleziona, ale healthcheck się nie powiódł
@@ -227,9 +227,9 @@ zobacz [`docs/guides/KIRO_SETUP.md`](../guides/KIRO_SETUP.md).
 ### Szybka walidacja runtime
 
 ```bash
-curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
-curl -s http://localhost:20128/api/cli-tools/claude-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
-curl -s http://localhost:20128/api/cli-tools/openclaw-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
+curl -s http://localhost:20133/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
+curl -s http://localhost:20133/api/cli-tools/claude-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
+curl -s http://localhost:20133/api/cli-tools/openclaw-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
 ```
 
 ---
@@ -259,10 +259,10 @@ payloady chunków streamu, albo dostrój `CALL_LOG_PIPELINE_MAX_SIZE_KB`, aby zm
 
 ```bash
 # Health dashboard
-http://localhost:20128/dashboard/health
+http://localhost:20133/dashboard/health
 
 # API health check
-curl http://localhost:20128/api/monitoring/health
+curl http://localhost:20133/api/monitoring/health
 ```
 
 ### Przechowywanie w runtime

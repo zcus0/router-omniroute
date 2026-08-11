@@ -34,7 +34,7 @@ test("isTurbopackCacheCorruption matches the corrupted-cache signatures", () => 
 test("isTurbopackCacheCorruption returns false for unrelated errors", () => {
   const unrelated = [
     "Module not found: Can't resolve '@/shared/utils/machine'",
-    "EADDRINUSE: address already in use :::20128",
+    "EADDRINUSE: address already in use :::20133",
     "TypeError: Cannot read properties of undefined",
     "",
     null,

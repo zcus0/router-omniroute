@@ -141,7 +141,7 @@
 
 <div align="center">
 
-<img src="../../../docs/diagrams/tier-cascade.svg" width="100%" alt="Przepływ żądań OmniRoute: Twoje IDE lub CLI (Claude Code, Cursor, Cline…) wywołuje jeden lokalny punkt końcowy (http://localhost:20128/v1); inteligentny router OmniRoute (kompresja RTK + Caveman, 18 strategii routingu, wyłączniki awaryjne, maskowanie TLS, MCP, A2A, barierki ochronne) automatycznie przełącza się między 4 poziomami dostawców — Poziom 1 Subskrypcja (Claude Code, Codex, Copilot), brak limitu? Poziom 2 Klucz API (DeepSeek, Groq, xAI), przekroczony budżet? Poziom 3 Tanie (GLM $0.5, MiniMax $0.2), przekroczony budżet? Poziom 4 Darmowe (Kiro, Qoder, Pollinations) — zawsze włączone."/>
+<img src="../../../docs/diagrams/tier-cascade.svg" width="100%" alt="Przepływ żądań OmniRoute: Twoje IDE lub CLI (Claude Code, Cursor, Cline…) wywołuje jeden lokalny punkt końcowy (http://localhost:20133/v1); inteligentny router OmniRoute (kompresja RTK + Caveman, 18 strategii routingu, wyłączniki awaryjne, maskowanie TLS, MCP, A2A, barierki ochronne) automatycznie przełącza się między 4 poziomami dostawców — Poziom 1 Subskrypcja (Claude Code, Codex, Copilot), brak limitu? Poziom 2 Klucz API (DeepSeek, Groq, xAI), przekroczony budżet? Poziom 3 Tanie (GLM $0.5, MiniMax $0.2), przekroczony budżet? Poziom 4 Darmowe (Kiro, Qoder, Pollinations) — zawsze włączone."/>
 
 </div>
 
@@ -278,7 +278,7 @@ Wszystkie **18** strategii — łącz i dopasowuj na każdym kroku komba:
 
 # 🤖 Zgodne CLI i agenci kodujący
 
-> Jedna konfiguracja — `http://localhost:20128/v1` — i **każde** IDE lub CLI AI działa na darmowych i tanich modelach.
+> Jedna konfiguracja — `http://localhost:20133/v1` — i **każde** IDE lub CLI AI działa na darmowych i tanich modelach.
 
 <div align="center">
 <table>
@@ -432,7 +432,7 @@ Wszystkie **18** strategii — łącz i dopasowuj na każdym kroku komba:
 ### ⌨️ Prawdziwe CLI (nie tylko `start`)
 
 ```bash
-omniroute               # uruchom bramkę + panel (port 20128)
+omniroute               # uruchom bramkę + panel (port 20133)
 omniroute chat          # interaktywny klient czatu TUI (polecenia ukośnika: /model /combo /skill /memory)
 omniroute setup         # kreator pierwszej konfiguracji
 omniroute doctor        # diagnozuj dostawców, porty, natywne zależności
@@ -467,13 +467,13 @@ Udostępnij OmniRoute przez **MCP** lub **A2A**, a każdy zdolny do tego agent a
 | Protokół | Punkt końcowy | Zastosowanie |
 | ------------------ | ----------------------------------------------- | ------------------------------------------------------- |
 | 🧰 **MCP (stdio)** | `omniroute --mcp`                               | Podłącz do Claude Desktop, Cursor, dowolnego klienta MCP |
-| 🌊 **MCP (HTTP)** | `http://localhost:20128/api/mcp/stream`         | Zdalny MCP — **104 narzędzia**, 31 zakresów, pełna ścieżka audytu |
-| 📡 **MCP (SSE)** | `http://localhost:20128/api/mcp/sse`            | Strumieniowy transport MCP |
-| 🤝 **A2A** | `http://localhost:20128/.well-known/agent.json` | Komunikacja agent-do-agenta, **JSON-RPC 2.0** + SSE, 6 umiejętności |
+| 🌊 **MCP (HTTP)** | `http://localhost:20133/api/mcp/stream`         | Zdalny MCP — **104 narzędzia**, 31 zakresów, pełna ścieżka audytu |
+| 📡 **MCP (SSE)** | `http://localhost:20133/api/mcp/sse`            | Strumieniowy transport MCP |
+| 🤝 **A2A** | `http://localhost:20133/.well-known/agent.json` | Komunikacja agent-do-agenta, **JSON-RPC 2.0** + SSE, 6 umiejętności |
 
 ```bash
 # Daj Claude Code pełny zestaw narzędzi OmniRoute przez MCP:
-claude mcp add-server omniroute --type http --url http://localhost:20128/api/mcp/stream
+claude mcp add-server omniroute --type http --url http://localhost:20133/api/mcp/stream
 ```
 
 <sub>📖 [Serwer MCP](docs/frameworks/MCP-SERVER.md) · [Serwer A2A](docs/frameworks/A2A-SERVER.md) · [Protokoły agentów](../../../docs/frameworks/AGENT_PROTOCOLS_GUIDE.md)</sub>
@@ -578,7 +578,7 @@ npm install -g omniroute
 omniroute
 ```
 
-Panel pod adresem `http://localhost:20128` · API pod adresem `http://localhost:20128/v1`.
+Panel pod adresem `http://localhost:20133` · API pod adresem `http://localhost:20133/v1`.
 
 **2) Podłącz DARMOWEGO dostawcę (bez rejestracji)**
 
@@ -587,7 +587,7 @@ Panel → **Dostawcy** (Providers) → połącz **Kiro AI** (darmowy Claude, ~50
 **3) Skieruj swoje narzędzie do kodowania**
 
 ```txt
-Base URL: http://localhost:20128/v1
+Base URL: http://localhost:20133/v1
 API Key:  [skopiuj z Panel → Endpoints]
 Model:    auto            (inteligentny routing bez konfiguracji — lub dowolny dostawca/model)
 ```
@@ -595,7 +595,7 @@ Model:    auto            (inteligentny routing bez konfiguracji — lub dowolny
 **4) Sprawdź, czy działa**
 
 ```bash
-curl http://localhost:20128/v1/models -H "Authorization: Bearer TWÓJ_KLUCZ"
+curl http://localhost:20133/v1/models -H "Authorization: Bearer TWÓJ_KLUCZ"
 ```
 
 Powinieneś zobaczyć listę połączonych modeli. 🎉 To wszystko — zacznij kodować, a OmniRoute automatycznie zajmie się routingiem i przełączaniem awaryjnym.
@@ -603,12 +603,12 @@ Powinieneś zobaczyć listę połączonych modeli. 🎉 To wszystko — zacznij 
 Jeśli Twój klient nie może wysyłać niestandardowych nagłówków, OmniRoute udostępnia również stokenizowane aliasy zgodności:
 
 ```txt
-OpenAI catalog:   http://localhost:20128/vscode/TWÓJ_KLUCZ/
-OpenAI models:    http://localhost:20128/vscode/TWÓJ_KLUCZ/models
-OpenAI chat:      http://localhost:20128/vscode/TWÓJ_KLUCZ/chat/completions
-OpenAI responses: http://localhost:20128/vscode/TWÓJ_KLUCZ/responses
-Ollama chat:      http://localhost:20128/vscode/TWÓJ_KLUCZ/api/chat
-Ollama tags:      http://localhost:20128/vscode/TWÓJ_KLUCZ/api/tags
+OpenAI catalog:   http://localhost:20133/vscode/TWÓJ_KLUCZ/
+OpenAI models:    http://localhost:20133/vscode/TWÓJ_KLUCZ/models
+OpenAI chat:      http://localhost:20133/vscode/TWÓJ_KLUCZ/chat/completions
+OpenAI responses: http://localhost:20133/vscode/TWÓJ_KLUCZ/responses
+Ollama chat:      http://localhost:20133/vscode/TWÓJ_KLUCZ/api/chat
+Ollama tags:      http://localhost:20133/vscode/TWÓJ_KLUCZ/api/tags
 ```
 
 Używaj ich tylko w przypadku klientów, którzy nie mogą dołączyć nagłówka `Authorization: Bearer ...`. Autoryzacja przez nagłówek pozostaje preferowanym trybem.
@@ -621,14 +621,14 @@ Używaj ich tylko w przypadku klientów, którzy nie mogą dołączyć nagłówk
 
 ```bash
 docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
-  -p 20128:20128 -v omniroute-data:/app/data diegosouzapw/omniroute:latest
+  -p 20133:20133 -v omniroute-data:/app/data diegosouzapw/omniroute:latest
 ```
 
 **🛠️ Ze źródeł**
 
 ```bash
 cp .env.example .env && npm install
-PORT=20128 npm run dev
+PORT=20133 npm run dev
 ```
 
 **📦 pnpm**

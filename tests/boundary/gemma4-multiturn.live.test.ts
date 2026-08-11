@@ -8,7 +8,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-const BASE = process.env.OMNIROUTE_TEST_BASE || "http://localhost:20128/v1";
+const BASE = process.env.OMNIROUTE_TEST_BASE || "http://localhost:20133/v1";
 const AUTH = process.env.OMNIROUTE_TEST_BEARER
     ? `Bearer ${process.env.OMNIROUTE_TEST_BEARER}`
     : "";

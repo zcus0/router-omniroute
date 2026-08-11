@@ -5,7 +5,7 @@
 # Requires: curl (pre-installed on Mac/Linux; use Git Bash on Windows)
 
 # Your local OmniRoute server — started with: npx omniroute
-API_URL="http://localhost:20128/v1/chat/completions"
+API_URL="http://localhost:20133/v1/chat/completions"
 
 curl "$API_URL" \
   -H "Content-Type: application/json" \

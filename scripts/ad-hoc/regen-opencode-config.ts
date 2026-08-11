@@ -8,7 +8,7 @@
  */
 import { generateOpencodeConfig } from "../src/lib/cli-helper/config-generator/opencode.ts";
 
-const baseURL = process.env.OMNIROUTE_URL ?? "http://localhost:20128";
+const baseURL = process.env.OMNIROUTE_URL ?? "http://localhost:20133";
 const apiKey = process.env.OMNIROUTE_KEY ?? process.env.OPENCODE_API_KEY ?? "";
 
 if (!apiKey) {

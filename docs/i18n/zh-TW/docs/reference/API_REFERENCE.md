@@ -312,8 +312,8 @@ GET /v1/ws?handshake=1
 ### 透過 WebSocket 的 Responses API（僅限 codex）
 
 ```bash
-# 與 HTTP API 相同的主機:埠（預設 20128）；升級連線：
-wscat -c "ws://localhost:20128/v1/responses?api_key=<OMNIROUTE_API_KEY>"
+# 與 HTTP API 相同的主機:埠（預設 20133）；升級連線：
+wscat -c "ws://localhost:20133/v1/responses?api_key=<OMNIROUTE_API_KEY>"
 # （或：-H "Authorization: Bearer <OMNIR...KEY>"）
 
 # 第一幀必須是 response.create：
@@ -338,7 +338,7 @@ model_provider = "omniroute"
 
 [model_providers.omniroute]
 name = "OmniRoute (WS)"
-base_url = "http://localhost:20128/v1"   # 無尾斜線；WS URL 由此衍生（生產環境使用 https/wss）
+base_url = "http://localhost:20133/v1"   # 無尾斜線；WS URL 由此衍生（生產環境使用 https/wss）
 wire_api = "responses"                    # 自 2026 年 2 月以來唯一支援的值
 supports_websockets = true                # 啟用 Responses-over-WS 傳輸
 env_key = "OMNIROUTE_API_KEY"             # 存放 OmniRoute API 金鑰（Bearer）
@@ -620,7 +620,7 @@ Content-Type: multipart/form-data
 **請求：**
 
 ```bash
-curl -X POST http://localhost:20128/v1/audio/transcriptions \
+curl -X POST http://localhost:20133/v1/audio/transcriptions \
   -H "Authorization: Bearer ***" \
   -F "file=@recording.mp3" \
   -F "model=deepgram/nova-3"
@@ -844,7 +844,7 @@ OmniRoute 事件（請求完成、配額耗盡、金鑰輪換等）的外送 Web
 
 ```bash
 # 建立 Claude Code 雲端任務
-curl -X POST http://localhost:20128/api/v1/agents/tasks \
+curl -X POST http://localhost:20133/api/v1/agents/tasks \
   -H "Authorization: Bearer your-m...-key" \
   -H "Content-Type: application/json" \
   -d '{"providerId":"claude-code-cloud","prompt":"修復失敗的測試","source":{"repo":"...","branch":"..."}}'
@@ -887,13 +887,13 @@ OmniRoute 公開三種獨立的暫時性故障機制；下面的管理端點讓�
 
 ```bash
 # 清除單一模型鎖定
-curl -X DELETE http://localhost:20128/api/resilience/model-cooldowns \
+curl -X DELETE http://localhost:20133/api/resilience/model-cooldowns \
   -H "Cookie: auth_token=..." \
   -H "Content-Type: application/json" \
   -d '{"provider":"openai","model":"gpt-4o-mini"}'
 
 # 清除所有鎖定
-curl -X DELETE http://localhost:20128/api/resilience/model-cooldowns \
+curl -X DELETE http://localhost:20133/api/resilience/model-cooldowns \
   -H "Cookie: auth_token=..." \
   -d '{"all":true}'
 ```

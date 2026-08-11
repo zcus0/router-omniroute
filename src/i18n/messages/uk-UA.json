@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "Версія",
     "versionHint": "Введіть «latest» або конкретну версію (наприклад, 1.2.3).",
     "servicePort": "Порт",
-    "servicePortHint": "OmniRoute та 9Router мають використовувати різні порти. Стандартний порт 9Router — 20130.",
+    "servicePortHint": "OmniRoute та 9Router мають використовувати різні порти. Стандартний порт 9Router — 20133.",
     "installationFailed": "Помилка встановлення (HTTP {status})",
     "installationSucceeded": "9Router успішно встановлено. Запуск…",
     "networkInstallFailed": "Помилка мережі — не вдалося з'єднатися з кінцевою точкою встановлення",

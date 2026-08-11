@@ -290,7 +290,7 @@ No separate Skill Collector app needed — OmniRoute's own CLI detection + GitHu
 Query OmniRoute's CLI tool detection to find which coding agents are installed:
 
 ```bash
-curl -H "Authorization: Bearer $OMNIROUTE_API_KEY" http://localhost:20128/api/skills/collect/detect
+curl -H "Authorization: Bearer $OMNIROUTE_API_KEY" http://localhost:20133/api/skills/collect/detect
 ```
 
 This returns:
@@ -334,7 +334,7 @@ You can also browse manually:
 
 ```bash
 curl -H "Authorization: Bearer $OMNIROUTE_API_KEY" \
-  "http://localhost:20128/api/github-skills?minStars=3&maxResults=50"
+  "http://localhost:20133/api/github-skills?minStars=3&maxResults=50"
 ```
 
 ---
@@ -344,7 +344,7 @@ curl -H "Authorization: Bearer $OMNIROUTE_API_KEY" \
 Install a chosen skill to one or more detected tools:
 
 ```bash
-curl -X POST http://localhost:20128/api/skills/collect/install \
+curl -X POST http://localhost:20133/api/skills/collect/install \
   -H "Authorization: Bearer $OMNIROUTE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -384,7 +384,7 @@ ls -la ~/AppData/Local/hermes/skills/imported-github/*/SKILL.md
 Also re-check detection:
 
 ```bash
-curl -H "Authorization: Bearer $OMNIROUTE_API_KEY" http://localhost:20128/api/skills/collect/detect
+curl -H "Authorization: Bearer $OMNIROUTE_API_KEY" http://localhost:20133/api/skills/collect/detect
 ```
 
 ---
@@ -395,7 +395,7 @@ curl -H "Authorization: Bearer $OMNIROUTE_API_KEY" http://localhost:20128/api/sk
 AUTH_HEADER="Authorization: Bearer $OMNIROUTE_API_KEY"
 
 # 1. Detect
-DETECT=$(curl -s -H "$AUTH_HEADER" http://localhost:20128/api/skills/collect/detect)
+DETECT=$(curl -s -H "$AUTH_HEADER" http://localhost:20133/api/skills/collect/detect)
 
 # 2. Pick top matched skill for first installed tool
 TOOL=$(echo "$DETECT" | python3 -c "import sys,json;d=json.load(sys.stdin);print(d['installedToolIds'][0] if d['installedToolIds'] else '')")
@@ -403,7 +403,7 @@ SKILL=$(echo "$DETECT" | python3 -c "import sys,json;d=json.load(sys.stdin);ms=d
 
 if [ -n "$TOOL" ] && [ -n "$SKILL" ]; then
   # 3. Install
-  curl -s -X POST http://localhost:20128/api/skills/collect/install \
+  curl -s -X POST http://localhost:20133/api/skills/collect/install \
     -H "$AUTH_HEADER" \
     -H "Content-Type: application/json" \
     -d "{\"repoName\": \"$SKILL\", \"targets\": [\"$TOOL\"]}"
@@ -415,7 +415,7 @@ fi
 
 ## Notes
 
-- OmniRoute must be running locally on port 20128 (default) — see `docs/frameworks/SKILLS.md` for custom-port setups.
+- OmniRoute must be running locally on port 20133 (default) — see `docs/frameworks/SKILLS.md` for custom-port setups.
 - The `/api/skills/collect/*` and `/api/github-skills` endpoints require **management-scoped authentication** the same way every other `/api/skills/*` route does: a dashboard session, the loopback CLI token, or an API key with the `manage` scope (`requireManagementAuth()`). Auth is only bypassed when the server has no login/API-key requirement configured at all.
 - This replaces the standalone Skill Collector Python app — all logic is now inside OmniRoute.
 <!-- skill:custom-end -->

@@ -25,7 +25,7 @@ const TEST_DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "omniroute-e2e-shape
 process.env.DATA_DIR = TEST_DATA_DIR;
 process.env.NODE_ENV = "test";
 process.env.DISABLE_SQLITE_AUTO_BACKUP = "true";
-process.env.NINEROUTER_PORT = "20130";
+process.env.NINEROUTER_PORT = "20133";
 
 // Boot DB before any route imports so the schema is ready.
 const core = await import("../../../src/lib/db/core.ts");
@@ -142,20 +142,20 @@ describe("9router — response shapes", () => {
       // Register a mock supervisor that returns running status immediately.
       const sup = new ServiceSupervisor({
         tool: "9router",
-        port: 20130,
+        port: 20133,
         spawnArgs: () => ({
           command: process.execPath,
           args: ["-e", "setTimeout(() => {}, 60000)"],
           env: process.env,
           cwd: process.cwd(),
         }),
-        healthUrl: () => "http://127.0.0.1:20130/api/health",
+        healthUrl: () => "http://127.0.0.1:20133/api/health",
         healthIntervalMs: 500,
         stopTimeoutMs: 500,
         logsBufferBytes: 1_048_576,
       });
 
-      mock.method(sup, "start", async () => makeRunningStatus("9router", 20130));
+      mock.method(sup, "start", async () => makeRunningStatus("9router", 20133));
       registerSupervisor(sup);
 
       const { POST } =
@@ -192,14 +192,14 @@ describe("9router — response shapes", () => {
 
       const sup = new ServiceSupervisor({
         tool: "9router",
-        port: 20130,
+        port: 20133,
         spawnArgs: () => ({
           command: process.execPath,
           args: ["-e", ""],
           env: process.env,
           cwd: process.cwd(),
         }),
-        healthUrl: () => "http://127.0.0.1:20130/api/health",
+        healthUrl: () => "http://127.0.0.1:20133/api/health",
         healthIntervalMs: 500,
         stopTimeoutMs: 500,
         logsBufferBytes: 1_048_576,
@@ -248,20 +248,20 @@ describe("9router — response shapes", () => {
 
       const sup = new ServiceSupervisor({
         tool: "9router",
-        port: 20130,
+        port: 20133,
         spawnArgs: () => ({
           command: process.execPath,
           args: ["-e", "setTimeout(() => {}, 60000)"],
           env: process.env,
           cwd: process.cwd(),
         }),
-        healthUrl: () => "http://127.0.0.1:20130/api/health",
+        healthUrl: () => "http://127.0.0.1:20133/api/health",
         healthIntervalMs: 500,
         stopTimeoutMs: 500,
         logsBufferBytes: 1_048_576,
       });
 
-      mock.method(sup, "stop", async () => makeStoppedStatus("9router", 20130));
+      mock.method(sup, "stop", async () => makeStoppedStatus("9router", 20133));
       registerSupervisor(sup);
 
       const { POST } =

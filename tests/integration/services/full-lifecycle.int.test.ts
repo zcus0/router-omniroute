@@ -13,7 +13,7 @@
  * Prerequisites when running for real:
  *   - npm is in PATH
  *   - Network access to registry.npmjs.org
- *   - Ports 20130 (9router), 8317 (cliproxy), and 8080 (bifrost) are available
+ *   - Ports 20133 (9router), 8317 (cliproxy), and 8080 (bifrost) are available
  *   - DATA_DIR is writable
  *   - Bifrost lazily downloads its Go binary from downloads.getmaxim.ai on first
  *     start, so the bifrost block additionally needs network access to that host.
@@ -41,7 +41,7 @@ function maybeSkip(t: { skip: (reason?: string) => void }): boolean {
   return false;
 }
 
-const BASE_URL = process.env.OMNIROUTE_TEST_URL ?? "http://localhost:20128";
+const BASE_URL = process.env.OMNIROUTE_TEST_URL ?? "http://localhost:20133";
 
 async function apiPost(path: string, body?: unknown): Promise<{ status: number; body: unknown }> {
   const res = await fetch(`${BASE_URL}${path}`, {

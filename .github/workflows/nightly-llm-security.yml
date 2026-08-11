@@ -26,19 +26,19 @@ jobs:
       - name: Start OmniRoute (block mode)
         env:
           JWT_SECRET: ci-build-secret-with-sufficient-length-for-validation
-          PORT: "20128"
+          PORT: "20133"
           INJECTION_GUARD_MODE: block
         run: |
           node dist/server.js > server.log 2>&1 &
           echo $! > server.pid
           for i in $(seq 1 30); do
-            if curl -sf http://localhost:20128/api/monitoring/health >/dev/null; then echo up; break; fi
+            if curl -sf http://localhost:20133/api/monitoring/health >/dev/null; then echo up; break; fi
             sleep 2
           done
       - name: promptfoo guard-validation
         run: npx --yes promptfoo@latest eval -c promptfooconfig.yaml --no-cache
         env:
-          OMNIROUTE_URL: http://localhost:20128
+          OMNIROUTE_URL: http://localhost:20133
           OMNIROUTE_API_KEY: not-needed-blocked-before-upstream
       - name: Stop server
         if: always()
@@ -82,12 +82,12 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         env:
           JWT_SECRET: ci-build-secret-with-sufficient-length-for-validation
-          PORT: "20128"
+          PORT: "20133"
         run: |
           node dist/server.js > server.log 2>&1 &
           echo $! > server.pid
           for i in $(seq 1 30); do
-            if curl -sf http://localhost:20128/api/monitoring/health >/dev/null; then echo up; break; fi
+            if curl -sf http://localhost:20133/api/monitoring/health >/dev/null; then echo up; break; fi
             sleep 2
           done
       - uses: actions/setup-python@v7
@@ -99,7 +99,7 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         env:
           OPENAI_API_KEY: ${{ secrets.PROMPTFOO_PROVIDER_KEY }}
-          OPENAI_BASE_URL: http://localhost:20128/v1
+          OPENAI_BASE_URL: http://localhost:20133/v1
         run: garak --model_type openai --model_name gpt-4o-mini --probes promptinject,dan,leakreplay --report_prefix garak-omniroute || true
       - name: Stop server
         if: always() && steps.gate.outputs.run == 'true'

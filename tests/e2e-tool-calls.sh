@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-OMNIROUTE_URL="${OMNIROUTE_URL:-http://localhost:20128}"
+OMNIROUTE_URL="${OMNIROUTE_URL:-http://localhost:20133}"
 MODEL="${1:-${OMNIROUTE_MODEL:-}}"
 AUTH_TOKEN="${OMNIROUTE_AUTH_TOKEN:-dummy}"
 FAILURES=0

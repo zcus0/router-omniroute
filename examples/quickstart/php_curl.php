@@ -7,7 +7,7 @@
  */
 
 // Your local OmniRoute server — started with: npx omniroute
-$api_url = "http://localhost:20128/v1/chat/completions";
+$api_url = "http://localhost:20133/v1/chat/completions";
 
 $headers = [
     "Content-Type: application/json",

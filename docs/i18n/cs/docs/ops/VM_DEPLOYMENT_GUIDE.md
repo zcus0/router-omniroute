@@ -103,7 +103,7 @@ STORAGE_ENCRYPTION_KEY_VERSION=v1
 MACHINE_ID_SALT=CHANGE-TO-A-UNIQUE-SALT
 
 # === App ===
-PORT=20128
+PORT=20133
 NODE_ENV=production
 HOSTNAME=0.0.0.0
 DATA_DIR=/app/data
@@ -133,7 +133,7 @@ docker run -d \
   --name omniroute \
   --restart unless-stopped \
   --env-file /opt/omniroute/.env \
-  -p 20128:20128 \
+  -p 20133:20133 \
   -v omniroute-data:/app/data \
   diegosouzapw/omniroute:latest
 ```
@@ -145,7 +145,7 @@ docker ps | grep omniroute
 docker logs omniroute --tail 20
 ```
 
-It should display: `[DB] SQLite database ready` and `listening on port 20128`.
+It should display: `[DB] SQLite database ready` and `listening on port 20133`.
 
 ---
 
@@ -201,7 +201,7 @@ server {
     client_max_body_size 100M;
 
     location / {
-        proxy_pass http://127.0.0.1:20128;
+        proxy_pass http://127.0.0.1:20133;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -289,7 +289,7 @@ docker pull diegosouzapw/omniroute:latest
 docker stop omniroute && docker rm omniroute
 docker run -d --name omniroute --restart unless-stopped \
   --env-file /opt/omniroute/.env \
-  -p 20128:20128 \
+  -p 20133:20133 \
   -v omniroute-data:/app/data \
   diegosouzapw/omniroute:latest
 ```
@@ -370,9 +370,9 @@ fail2ban-client status sshd
 ### Block direct access to the Docker port
 
 ```bash
-# Prevent direct external access to port 20128
-iptables -I DOCKER-USER -p tcp --dport 20128 -j DROP
-iptables -I DOCKER-USER -i lo -p tcp --dport 20128 -j ACCEPT
+# Prevent direct external access to port 20133
+iptables -I DOCKER-USER -p tcp --dport 20133 -j DROP
+iptables -I DOCKER-USER -i lo -p tcp --dport 20133 -j ACCEPT
 
 # Persist the rules
 apt install -y iptables-persistent
@@ -404,4 +404,4 @@ See the full documentation at [omnirouteCloud/README.md](../omnirouteCloud/READM
 | 22    | SSH         | Public (with fail2ban)     |
 | 80    | nginx HTTP  | Redirect → HTTPS           |
 | 443   | nginx HTTPS | Via Cloudflare Proxy       |
-| 20128 | OmniRoute   | Localhost only (via nginx) |
+| 20133 | OmniRoute   | Localhost only (via nginx) |

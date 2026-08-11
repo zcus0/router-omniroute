@@ -280,7 +280,7 @@ npm run build:release
 ### 全新資料庫啟動（可發現遷移衝突——於 v3.8.4 hotfix 後新增）
 
 - [ ] `DATA_DIR=$(mktemp -d) npm start &` — 等待 10 秒啟動
-- [ ] `curl -s http://127.0.0.1:20128/api/services/9router/status | jq '.tool'` 回傳 `"9router"`（不是 404，不是 500）。確認遷移 `071_services.sql` 已套用且已寫入種子資料列。
+- [ ] `curl -s http://127.0.0.1:20133/api/services/9router/status | jq '.tool'` 回傳 `"9router"`（不是 404，不是 500）。確認遷移 `071_services.sql` 已套用且已寫入種子資料列。
 - [ ] `sqlite3 $DATA_DIR/storage.sqlite "PRAGMA table_info(version_manager);" | grep -E "provider_expose|logs_buffer_path|last_sync_at"` 回傳 3 列。
 - [ ] `sqlite3 $DATA_DIR/storage.sqlite "PRAGMA table_info(webhooks);" | grep -E "kind|metadata_encrypted"` 回傳 2 列（驗證 `070_webhooks_kind_metadata.sql` 已套用）。
 - [ ] `node --import tsx/esm --test tests/unit/db/no-migration-collisions.test.ts` 通過——防止未來的衝突。
@@ -307,8 +307,8 @@ npm run build:release
 
 ### 安全性迴歸測試
 
-- [ ] `curl -H "X-Forwarded-For: 1.2.3.4" http://localhost:20128/api/services/9router/start` 回傳 `403 LOCAL_ONLY`
-- [ ] `curl -H "X-Forwarded-For: 1.2.3.4" http://localhost:20128/api/services/cliproxy/start` 回傳 `403 LOCAL_ONLY`
+- [ ] `curl -H "X-Forwarded-For: 1.2.3.4" http://localhost:20133/api/services/9router/start` 回傳 `403 LOCAL_ONLY`
+- [ ] `curl -H "X-Forwarded-For: 1.2.3.4" http://localhost:20133/api/services/cliproxy/start` 回傳 `403 LOCAL_ONLY`
 - [ ] `/api/services/*` 的錯誤回應不包含 `err.stack` 或絕對路徑
 
 ## v3.8.0+ 檢查項目
@@ -333,8 +333,8 @@ npm run build:release
       選擇性套件，因此若無此步驟，工作者會載入 llmlingua-2 並使用根目錄的 transformers，
       導致 SLM 層靜默地失敗但仍保持運作。
 - [ ] `omniroute status` 在無 `.env` 的情況下正常運作（僅限 CLI 權杖路徑，迴環介面）
-- [ ] `curl http://localhost:20128/api/shutdown` 回傳 401（始終受保護的路由）
-- [ ] `curl -H "host: evil.com" http://localhost:20128/api/mcp/sse` 回傳 401（迴環保護）
+- [ ] `curl http://localhost:20133/api/shutdown` 回傳 401（始終受保護的路由）
+- [ ] `curl -H "host: evil.com" http://localhost:20133/api/mcp/sse` 回傳 401（迴環保護）
 - [ ] SQLite 執行時期在首次執行時解析為 `bundled`（捆綁的二進位檔對平台有效）
 - [ ] 當 `node_modules/better-sqlite3` 被刪除時，SQLite 執行時期備援至 `runtime`
 - [ ] Smart MCP 過濾器壓縮真實的 `playwright-mcp browser_snapshot` 輸出（≥50% 縮減）

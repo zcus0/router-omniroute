@@ -43,7 +43,7 @@ import { writeFileSync } from "node:fs";
 import { buildOmniRouteOpenCodeConfig } from "@omniroute/opencode-provider";
 
 const config = buildOmniRouteOpenCodeConfig({
-  baseURL: "http://localhost:20128", // or your OmniRoute deployment URL
+  baseURL: "http://localhost:20133", // or your OmniRoute deployment URL
   apiKey: process.env.OMNIROUTE_API_KEY ?? "sk_omniroute",
 });
 
@@ -60,7 +60,7 @@ The resulting `opencode.json`:
       "npm": "@ai-sdk/openai-compatible",
       "name": "OmniRoute",
       "options": {
-        "baseURL": "http://localhost:20128/v1",
+        "baseURL": "http://localhost:20133/v1",
         "apiKey": "sk_omniroute",
       },
       "models": {
@@ -80,7 +80,7 @@ The resulting `opencode.json`:
 import { createOmniRouteProvider } from "@omniroute/opencode-provider";
 
 const provider = createOmniRouteProvider({
-  baseURL: "http://localhost:20128",
+  baseURL: "http://localhost:20133",
   apiKey: process.env.OMNIROUTE_API_KEY!,
 });
 
@@ -126,7 +126,7 @@ Exported for completeness. Strips trailing `/`, deduplicates a trailing `/v1`, a
 import { createOmniRouteProvider } from "@omniroute/opencode-provider";
 
 createOmniRouteProvider({
-  baseURL: "http://localhost:20128",
+  baseURL: "http://localhost:20133",
   apiKey: "sk_omniroute",
   models: ["auto", "claude-opus-4-8", "gpt-5.5"],
   modelLabels: {

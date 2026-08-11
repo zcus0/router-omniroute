@@ -243,7 +243,7 @@ Cost: $0 selamanya!
 
 ```
 Settings → Models → Advanced:
-  OpenAI API Base URL: http://localhost:20128/v1
+  OpenAI API Base URL: http://localhost:20133/v1
   OpenAI API Key: [dari dasbor omniroute]
   Model: cc/claude-opus-4-7
 ```
@@ -254,7 +254,7 @@ Edit `~/.claude/config.json`:
 
 ```json
 {
-  "anthropic_api_base": "http://localhost:20128/v1",
+  "anthropic_api_base": "http://localhost:20133/v1",
   "anthropic_api_key": "your-omniroute-api-key"
 }
 ```
@@ -262,7 +262,7 @@ Edit `~/.claude/config.json`:
 ### Codex CLI
 
 ```bash
-export OPENAI_BASE_URL="http://localhost:20128"
+export OPENAI_BASE_URL="http://localhost:20133"
 export OPENAI_API_KEY="your-omniroute-api-key"
 codex "your prompt"
 ```
@@ -281,7 +281,7 @@ Edit `~/.openclaw/openclaw.json`:
   "models": {
     "providers": {
       "omniroute": {
-        "baseUrl": "http://localhost:20128/v1",
+        "baseUrl": "http://localhost:20133/v1",
         "apiKey": "your-omniroute-api-key",
         "api": "openai-completions",
         "models": [{ "id": "if/glm-4.7", "name": "glm-4.7" }]
@@ -297,7 +297,7 @@ Edit `~/.openclaw/openclaw.json`:
 
 ```
 Provider: OpenAI Compatible
-Base URL: http://localhost:20128/v1
+Base URL: http://localhost:20133/v1
 API Key: [dari dasbor]
 Model: cc/claude-opus-4-7
 ```
@@ -345,10 +345,10 @@ cd OmniRoute && npm install && npm run build
 export JWT_SECRET="your-secure-secret-change-this"
 export INITIAL_PASSWORD="your-password"
 export DATA_DIR="/var/lib/omniroute"
-export PORT="20128"
+export PORT="20133"
 export HOSTNAME="0.0.0.0"
 export NODE_ENV="production"
-export NEXT_PUBLIC_BASE_URL="http://localhost:20128"
+export NEXT_PUBLIC_BASE_URL="http://localhost:20133"
 export API_KEY_SECRET="endpoint-proxy-api-key-secret"
 
 npm run start
@@ -399,7 +399,7 @@ module.exports = {
 docker build -t omniroute:cli .
 
 # Portable mode (recommended)
-docker run -d --name omniroute -p 20128:20128 --env-file ./.env -v omniroute-data:/app/data omniroute:cli
+docker run -d --name omniroute -p 20133:20133 --env-file ./.env -v omniroute-data:/app/data omniroute:cli
 ```
 
 Untuk mode integrasi host dengan binari CLI, lihat bagian Docker di dokumentasi utama.
@@ -488,7 +488,7 @@ do_install() {
 
 	cat > "${WRKDIR}/omniroute" <<'EOF'
 #!/bin/sh
-export PORT="${PORT:-20128}"
+export PORT="${PORT:-20133}"
 export DATA_DIR="${DATA_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/omniroute}"
 export APP_LOG_TO_FILE="${APP_LOG_TO_FILE:-false}"
 mkdir -p "${DATA_DIR}"
@@ -511,10 +511,10 @@ post_install() {
 | `JWT_SECRET`                            | `omniroute-default-secret-change-me` | Rahasia penandatanganan JWT (**ubah di produksi**)                                                                         |
 | `INITIAL_PASSWORD`                      | `123456`                             | Kata sandi login pertama                                                                                                   |
 | `DATA_DIR`                              | `~/.omniroute`                       | Direktori data (db, penggunaan, log)                                                                                       |
-| `PORT`                                  | default framework                    | Port layanan (`20128` dalam contoh)                                                                                        |
+| `PORT`                                  | default framework                    | Port layanan (`20133` dalam contoh)                                                                                        |
 | `HOSTNAME`                              | default framework                    | Host bind (Docker default ke `0.0.0.0`)                                                                                    |
 | `NODE_ENV`                              | default runtime                      | Atur `production` untuk penerapan                                                                                          |
-| `BASE_URL`                              | `http://localhost:20128`             | URL berbasis sisi server internal                                                                                             |
+| `BASE_URL`                              | `http://localhost:20133`             | URL berbasis sisi server internal                                                                                             |
 | `CLOUD_URL`                             | `https://omniroute.dev`              | Cloud sinkronisasi titik akhir berbasis URL                                                                                      |
 | `API_KEY_SECRET`                        | `endpoint-proxy-api-key-secret`      | Rahasia HMAC untuk kunci API yang dihasilkan                                                                               |
 | `REQUIRE_API_KEY`                       | `false`                              | Wajibkan kunci API Bearer di `/v1/*`                                                                                       |
@@ -587,12 +587,12 @@ Tambahkan ID model apa pun ke penyedia mana pun tanpa menunggu pembaruan aplikas
 
 ```bash
 # Via API
-curl -X POST http://localhost:20128/api/provider-models \
+curl -X POST http://localhost:20133/api/provider-models \
   -H "Content-Type: application/json" \
   -d '{"provider": "openai", "modelId": "gpt-4.5-preview", "modelName": "GPT-4.5 Preview"}'
 
-# List: curl http://localhost:20128/api/provider-models?provider=openai
-# Remove: curl -X DELETE "http://localhost:20128/api/provider-models?provider=openai&model=gpt-4.5-preview"
+# List: curl http://localhost:20133/api/provider-models?provider=openai
+# Remove: curl -X DELETE "http://localhost:20133/api/provider-models?provider=openai&model=gpt-4.5-preview"
 ```
 
 Atau gunakan Dasbor: **Penyedia → [Penyedia] → Model Khusus**.
@@ -607,9 +607,9 @@ Catatan:
 Arahkan permintaan langsung ke penyedia tertentu dengan validasi model:
 
 ```bash
-POST http://localhost:20128/v1/providers/openai/chat/completions
-POST http://localhost:20128/v1/providers/openai/embeddings
-POST http://localhost:20128/v1/providers/fireworks/images/generations
+POST http://localhost:20133/v1/providers/openai/chat/completions
+POST http://localhost:20133/v1/providers/openai/embeddings
+POST http://localhost:20133/v1/providers/fireworks/images/generations
 ```
 
 Awalan penyedia ditambahkan otomatis jika tidak ada. Model yang tidak cocok mengembalikan `400`.
@@ -618,15 +618,15 @@ Awalan penyedia ditambahkan otomatis jika tidak ada. Model yang tidak cocok meng
 
 ```bash
 # Set global proxy
-curl -X PUT http://localhost:20128/api/settings/proxy \
+curl -X PUT http://localhost:20133/api/settings/proxy \
   -d '{"global": {"type":"http","host":"proxy.example.com","port":"8080"}}'
 
 # Per-provider proxy
-curl -X PUT http://localhost:20128/api/settings/proxy \
+curl -X PUT http://localhost:20133/api/settings/proxy \
   -d '{"providers": {"openai": {"type":"socks5","host":"proxy.example.com","port":"1080"}}}'
 
 # Test proxy
-curl -X POST http://localhost:20128/api/settings/proxy/test \
+curl -X POST http://localhost:20133/api/settings/proxy/test \
   -d '{"proxy":{"type":"socks5","host":"proxy.example.com","port":"1080"}}'
 ```
 
@@ -635,7 +635,7 @@ curl -X POST http://localhost:20128/api/settings/proxy/test \
 ### API Katalog Model
 
 ```bash
-curl http://localhost:20128/api/models/catalog
+curl http://localhost:20133/api/models/catalog
 ```
 
 Mengembalikan model yang dikelompokkan berdasarkan penyedia dengan tipe (`chat`, `embedding`, `image`).
@@ -784,13 +784,13 @@ Kelola cadangan basis data di **Dasbor → Pengaturan → Sistem & Penyimpanan**
 
 ```bash
 # API: Export database
-curl -o backup.sqlite http://localhost:20128/api/db-backups/export
+curl -o backup.sqlite http://localhost:20133/api/db-backups/export
 
 # API: Export all (full archive)
-curl -o backup.tar.gz http://localhost:20128/api/db-backups/exportAll
+curl -o backup.tar.gz http://localhost:20133/api/db-backups/exportAll
 
 # API: Import database
-curl -X POST http://localhost:20128/api/db-backups/import \
+curl -X POST http://localhost:20133/api/db-backups/import \
   -F "file=@backup.sqlite"
 ```
 
@@ -830,12 +830,12 @@ Akses melalui **Dasbor → Biaya**.
 
 ```bash
 # API: Set a budget
-curl -X POST http://localhost:20128/api/usage/budget \
+curl -X POST http://localhost:20133/api/usage/budget \
   -H "Content-Type: application/json" \
   -d '{"keyId": "key-123", "limit": 50.00, "period": "monthly"}'
 
 # API: Get current budget status
-curl http://localhost:20128/api/usage/budget
+curl http://localhost:20133/api/usage/budget
 ```
 
 **Pelacakan Biaya:** Setiap permintaan mencatat penggunaan token dan menghitung biaya menggunakan tabel harga. Lihat pengelompokan di **Dasbor → Penggunaan** menurut penyedia, model, dan kunci API.
@@ -852,7 +852,7 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 
 # Example with curl
-curl -X POST http://localhost:20128/v1/audio/transcriptions \
+curl -X POST http://localhost:20133/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@audio.mp3" \
   -F "model=deepgram/nova-3"
@@ -943,7 +943,7 @@ Output → `electron/dist-electron/`
 
 | Variable              | Default | Description                      |
 | --------------------- | ------- | -------------------------------- |
-| `OMNIROUTE_PORT`      | `20128` | Server port                      |
+| `OMNIROUTE_PORT`      | `20133` | Server port                      |
 | `OMNIROUTE_MEMORY_MB` | `512`   | Node.js heap limit (64–16384 MB) |
 
 📖 Full documentation: [`electron/README.md`](../electron/README.md)

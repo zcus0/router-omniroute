@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "Versio",
     "versionHint": "Kirjoita ”latest” tai tietty versio (esimerkiksi 1.2.3).",
     "servicePort": "Portti",
-    "servicePortHint": "OmniRouten ja 9Routerin on käytettävä eri portteja. 9Routerin oletusportti on 20130.",
+    "servicePortHint": "OmniRouten ja 9Routerin on käytettävä eri portteja. 9Routerin oletusportti on 20133.",
     "installationFailed": "Asennus epäonnistui (HTTP {status})",
     "installationSucceeded": "9Router asennettiin onnistuneesti. Käynnistetään…",
     "networkInstallFailed": "Verkkovirhe — asennuksen päätepistettä ei tavoitettu",

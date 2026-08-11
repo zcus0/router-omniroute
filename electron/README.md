@@ -166,13 +166,13 @@ shell at that instance instead, so it's purely a native window + tray onto a ser
 already run.
 
 **Via the tray menu:** _Remote Server → Connect to Remote Server…_, enter the server's
-URL (e.g. `http://localhost:20128`), and save. Leave the field blank and save to
+URL (e.g. `http://localhost:20133`), and save. Leave the field blank and save to
 disconnect and go back to the local embedded server. The preference persists across
 restarts in `<data dir>/electron-preferences.json` (see `DATA_DIR` above for where that
 lives on your platform).
 
 **Via environment variable:** set `OMNIROUTE_REMOTE_URL` before launching the app (e.g.
-`OMNIROUTE_REMOTE_URL=http://localhost:20128 npm run dev`, or export it in the
+`OMNIROUTE_REMOTE_URL=http://localhost:20133 npm run dev`, or export it in the
 environment that launches the packaged app). The env var always wins over the persisted
 preference and is session-scoped — it doesn't get written to the prefs file.
 
@@ -185,7 +185,7 @@ window loads.
 
 | Variable               | Default      | Description                                                                                           |
 | ---------------------- | ------------ | ----------------------------------------------------------------------------------------------------- |
-| `OMNIROUTE_PORT`       | `20128`      | Server port                                                                                           |
+| `OMNIROUTE_PORT`       | `20133`      | Server port                                                                                           |
 | `OMNIROUTE_MEMORY_MB`  | `512`        | Node.js heap limit (64–16384 MB)                                                                      |
 | `OMNIROUTE_REMOTE_URL` | _(unset)_    | Attach to this server instead of spawning a local one — see [Remote Server Mode](#remote-server-mode) |
 | `NODE_ENV`             | `production` | Set to `development` for dev mode                                                                     |
@@ -255,7 +255,7 @@ Place your icons in `assets/`:
 
 ### App Won't Start
 
-1. Check if port 20128 is available: `lsof -i :20128`
+1. Check if port 20133 is available: `lsof -i :20133`
 2. Check console logs for `[Electron]` prefix
 3. Verify the build output exists in `.build/next/standalone`
 

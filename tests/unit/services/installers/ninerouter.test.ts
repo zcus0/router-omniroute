@@ -56,7 +56,7 @@ const core = await import("../../../../src/lib/db/core.ts");
 const db = core.getDbInstance();
 db.prepare(
   `INSERT OR IGNORE INTO version_manager (tool, status, port, auto_start, auto_update, provider_expose)
-   VALUES ('9router', 'not_installed', 20130, 0, 1, 1)`
+   VALUES ('9router', 'not_installed', 20133, 0, 1, 1)`
 ).run();
 
 const {
@@ -132,12 +132,12 @@ test("getLatestVersion returns version string from npm view", async () => {
 });
 
 test("resolveSpawnArgs returns expected env and command", () => {
-  const args = resolveSpawnArgs("sk-test-api-key", 20130);
+  const args = resolveSpawnArgs("sk-test-api-key", 20133);
 
   assert.equal(args.command, process.execPath, "command must be current node binary");
   assert.equal(args.args[0], "--max-old-space-size=6144");
   assert.ok(args.args[1]?.includes("server.js"), "args[1] should point to server.js");
-  assert.equal(args.env.PORT, "20130");
+  assert.equal(args.env.PORT, "20133");
   assert.equal(args.env.HOSTNAME, "127.0.0.1");
   assert.equal(args.env.API_KEY_SECRET, "sk-test-api-key");
   assert.ok(args.env.DATA_DIR?.includes("9router"), "DATA_DIR should be scoped to 9router");

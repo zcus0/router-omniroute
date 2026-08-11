@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "バージョン",
     "versionHint": "「latest」または特定のバージョン（例: 1.2.3）を入力してください。",
     "servicePort": "ポート",
-    "servicePortHint": "OmniRouteと9Routerは異なるポートを使用する必要があります。デフォルトの9Routerポートは20130です。",
+    "servicePortHint": "OmniRouteと9Routerは異なるポートを使用する必要があります。デフォルトの9Routerポートは20133です。",
     "installationFailed": "インストールに失敗しました (HTTP {status})",
     "installationSucceeded": "9Routerが正常にインストールされました。起動中…",
     "networkInstallFailed": "ネットワークエラー — インストールエンドポイントに接続できませんでした",

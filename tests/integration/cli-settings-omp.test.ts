@@ -133,7 +133,7 @@ test("omp-settings POST: writes models.yml and persists credentials for a seeded
     req({
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ baseUrl: "http://localhost:20128", apiKey: "sk-test-omp" }),
+      body: JSON.stringify({ baseUrl: "http://localhost:20133", apiKey: "sk-test-omp" }),
     })
   );
   assert.equal(res.status, 200, `Expected 200, got ${res.status}`);
@@ -143,7 +143,7 @@ test("omp-settings POST: writes models.yml and persists credentials for a seeded
   const modelsYmlPath = path.join(getOmpDir(), "models.yml");
   assert.ok(fs.existsSync(modelsYmlPath), "models.yml must be written");
   const content = fs.readFileSync(modelsYmlPath, "utf-8");
-  assert.ok(content.includes("http://localhost:20128/v1"), "models.yml must contain the base URL");
+  assert.ok(content.includes("http://localhost:20133/v1"), "models.yml must contain the base URL");
 
   const getRes = await GET(req());
   const getBody = await getRes.json();
@@ -158,7 +158,7 @@ test("omp-settings DELETE: removes the OmniRoute provider from models.yml and cr
     req({
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ baseUrl: "http://localhost:20128", apiKey: "sk-test-omp" }),
+      body: JSON.stringify({ baseUrl: "http://localhost:20133", apiKey: "sk-test-omp" }),
     })
   );
 

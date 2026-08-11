@@ -143,7 +143,7 @@ test("modelSyncScheduler resolves only loopback origins and uses the dashboard p
     OMNIROUTE_TLS_CERT: process.env.OMNIROUTE_TLS_CERT,
     OMNIROUTE_TLS_KEY: process.env.OMNIROUTE_TLS_KEY,
   };
-  process.env.OMNIROUTE_PORT = "20128";
+  process.env.OMNIROUTE_PORT = "20133";
   process.env.PORT = "22128";
   process.env.DASHBOARD_PORT = "22128";
   process.env.BASE_URL = "https://attacker.example";
@@ -375,7 +375,7 @@ test("modelSyncScheduler starts once, honors env interval and syncs only active 
     await timers.timeouts[0].fn();
 
     assert.equal(fetchCalls.length, 1);
-    assert.match(fetchCalls[0].url, /^http:\/\/127\.0\.0\.1:20128\//);
+    assert.match(fetchCalls[0].url, /^http:\/\/127\.0\.0\.1:20133\//);
     assert.match(fetchCalls[0].url, /\/api\/providers\/.*\/sync-models$/);
     assert.equal(fetchCalls[0].options.method, "POST");
     assert.equal(fetchCalls[0].options.redirect, "error");

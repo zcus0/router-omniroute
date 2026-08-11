@@ -12,7 +12,7 @@ test("provider manifest URL uses explicit env override", () => {
   process.env.OMNIROUTE_PROVIDER_MANIFEST_URL = "http://sidecar.local/manifest.json";
   try {
     assert.equal(
-      resolveProviderPluginManifestUrl("http://127.0.0.1:20128"),
+      resolveProviderPluginManifestUrl("http://127.0.0.1:20133"),
       "http://sidecar.local/manifest.json",
     );
   } finally {
@@ -26,14 +26,14 @@ test("provider manifest URL uses explicit env override", () => {
 
 test("provider manifest URL derives from request origin", () => {
   assert.equal(
-    resolveProviderPluginManifestUrl("http://127.0.0.1:20128/"),
-    "http://127.0.0.1:20128/api/v1/provider-plugin-manifest",
+    resolveProviderPluginManifestUrl("http://127.0.0.1:20133/"),
+    "http://127.0.0.1:20133/api/v1/provider-plugin-manifest",
   );
 });
 
 test("provider manifest header exposes stable header name", () => {
-  assert.deepEqual(getProviderPluginManifestHeader("http://localhost:20128"), {
+  assert.deepEqual(getProviderPluginManifestHeader("http://localhost:20133"), {
     [PROVIDER_PLUGIN_MANIFEST_HEADER]:
-      "http://localhost:20128/api/v1/provider-plugin-manifest",
+      "http://localhost:20133/api/v1/provider-plugin-manifest",
   });
 });

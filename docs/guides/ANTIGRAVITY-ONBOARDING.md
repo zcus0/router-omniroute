@@ -156,7 +156,7 @@ podman logs omniroute 2>&1 | grep "projectId discovered"
 
 ### The Problem
 
-Google OAuth requires a valid redirect URI. OmniRoute's default uses `http://127.0.0.1:20128/callback` (loopback). This works for local builds but **fails for remote deployments** (e.g., a server accessed via LAN IP).
+Google OAuth requires a valid redirect URI. OmniRoute's default uses `http://127.0.0.1:20133/callback` (loopback). This works for local builds but **fails for remote deployments** (e.g., a server accessed via LAN IP).
 
 Google rejects redirect URIs that:
 

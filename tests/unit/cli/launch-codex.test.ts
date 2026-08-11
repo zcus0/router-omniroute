@@ -37,10 +37,10 @@ test("buildCodexEnv does not mutate the input env", () => {
 });
 
 test("buildCodexProviderArgs defines the omniroute provider inline (works without config.toml)", () => {
-  const args = buildCodexProviderArgs("http://vps:20128");
+  const args = buildCodexProviderArgs("http://vps:20133");
   const joined = args.join(" ");
   assert.ok(joined.includes('model_provider="omniroute"'));
-  assert.ok(joined.includes('model_providers.omniroute.base_url="http://vps:20128/v1"'));
+  assert.ok(joined.includes('model_providers.omniroute.base_url="http://vps:20133/v1"'));
   assert.ok(joined.includes('model_providers.omniroute.env_key="OMNIROUTE_API_KEY"'));
   assert.ok(joined.includes('model_providers.omniroute.wire_api="responses"'));
   assert.ok(joined.includes("model_providers.omniroute.requires_openai_auth=false"));
@@ -49,11 +49,11 @@ test("buildCodexProviderArgs defines the omniroute provider inline (works withou
 });
 
 test("resolveCodexTarget: --remote wins and /v1 is stripped from the root", () => {
-  const { baseUrl } = resolveCodexTarget({ remote: "http://vps:20128/v1" });
-  assert.equal(baseUrl, "http://vps:20128");
+  const { baseUrl } = resolveCodexTarget({ remote: "http://vps:20133/v1" });
+  assert.equal(baseUrl, "http://vps:20133");
 });
 
 test("resolveCodexTarget: explicit --api-key wins", () => {
-  const { authToken } = resolveCodexTarget({ remote: "http://x:20128", apiKey: "tok-explicit" });
+  const { authToken } = resolveCodexTarget({ remote: "http://x:20133", apiKey: "tok-explicit" });
   assert.equal(authToken, "tok-explicit");
 });

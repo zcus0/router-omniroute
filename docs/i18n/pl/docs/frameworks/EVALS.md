@@ -129,7 +129,7 @@ częścią publicznej powierzchni proxy.
 ### Uruchamianie suite'u
 
 ```bash
-curl -X POST http://localhost:20128/api/evals \
+curl -X POST http://localhost:20133/api/evals \
   -H "Cookie: auth_token=..." \
   -H "Content-Type: application/json" \
   -d '{
@@ -152,7 +152,7 @@ Pola opcjonalne:
 ### Tworzenie własnego suite'u
 
 ```bash
-curl -X POST http://localhost:20128/api/evals/suites \
+curl -X POST http://localhost:20133/api/evals/suites \
   -H "Cookie: auth_token=..." \
   -H "Content-Type: application/json" \
   -d '{

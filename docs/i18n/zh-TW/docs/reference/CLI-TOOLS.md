@@ -27,7 +27,7 @@ CLI 程式碼工具 / CLI 代理工具（消費流程）：
 Claude / Codex / OpenCode / Cline / KiloCode / Continue / Hermes Agent / Goose / ...
            │
            ▼  （全部指向 OmniRoute）
-    http://YOUR_SERVER:20128/v1
+    http://YOUR_SERVER:20133/v1
            │
            ▼  （OmniRoute 路由至對應提供者）
     Anthropic / OpenAI / Gemini / DeepSeek / Groq / Mistral / ...
@@ -313,7 +313,7 @@ cargo install smelt  # 基於 Rust
 
 ### 步驟 3 — 透過儀表板設定
 
-1. 前往 `http://localhost:20128/dashboard/cli-code`
+1. 前往 `http://localhost:20133/dashboard/cli-code`
 2. 在網格中尋找您的工具
 3. 點選卡片開啟工具詳細頁面
 4. 選取您的 API 金鑰和基礎 URL
@@ -325,16 +325,16 @@ cargo install smelt  # 基於 Rust
 
 ```bash
 # OmniRoute 通用端點
-export OPENAI_BASE_URL="http://localhost:20128/v1"
+export OPENAI_BASE_URL="http://localhost:20133/v1"
 export OPENAI_API_KEY="«redacted:sk-…»"
-export ANTHROPIC_BASE_URL="http://localhost:20128"
+export ANTHROPIC_BASE_URL="http://localhost:20133"
 export ANTHROPIC_AUTH_TOKEN="«redacted:sk-…»"
-export GEMINI_BASE_URL="http://localhost:20128/v1"
+export GEMINI_BASE_URL="http://localhost:20133/v1"
 export GEMINI_API_KEY="«redacted:sk-…»"
 ```
 
-> 若使用**遠端伺服器**，請將 `localhost:20128` 替換為伺服器 IP 或網域名稱，
-> 例如 `http://<your-server-ip>:20128`。
+> 若使用**遠端伺服器**，請將 `localhost:20133` 替換為伺服器 IP 或網域名稱，
+> 例如 `http://<your-server-ip>:20133`。
 
 ---
 
@@ -347,7 +347,7 @@ export GEMINI_API_KEY="«redacted:sk-…»"
 mkdir -p ~/.claude && cat > ~/.claude/settings.json << EOF
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "http://localhost:20128",
+    "ANTHROPIC_BASE_URL": "http://localhost:20133",
     "ANTHROPIC_AUTH_TOKEN": "«redacted:sk-…»"
   }
 }
@@ -366,7 +366,7 @@ EOF
 mkdir -p ~/.codex && cat > ~/.codex/config.yaml << EOF
 model: auto
 apiKey: ***
-apiBaseUrl: http://localhost:20128/v1
+apiBaseUrl: http://localhost:20133/v1
 EOF
 ```
 
@@ -385,7 +385,7 @@ mkdir -p ~/.config/opencode && cat > ~/.config/opencode/opencode.json << EOF
       "npm": "@ai-sdk/openai-compatible",
       "name": "OmniRoute",
       "options": {
-        "baseURL": "http://localhost:20128/v1",
+        "baseURL": "http://localhost:20133/v1",
         "apiKey": "«redacted:sk-…»"
       },
       "models": {
@@ -414,14 +414,14 @@ EOF
 mkdir -p ~/.cline/data && cat > ~/.cline/data/globalState.json << EOF
 {
   "apiProvider": "openai",
-  "openAiBaseUrl": "http://localhost:20128/v1",
+  "openAiBaseUrl": "http://localhost:20133/v1",
   "openAiApiKey": "«redacted:sk-…»"
 }
 EOF
 ```
 
 **VS Code 模式：**
-Cline 擴充功能設定 → API Provider：`OpenAI Compatible` → Base URL：`http://localhost:20128/v1`
+Cline 擴充功能設定 → API Provider：`OpenAI Compatible` → Base URL：`http://localhost:20133/v1`
 
 或使用 OmniRoute 儀表板 → **CLI 工具 → Cline → 套用設定**。
 
@@ -432,14 +432,14 @@ Cline 擴充功能設定 → API Provider：`OpenAI Compatible` → Base URL：`
 **CLI 模式：**
 
 ```bash
-kilocode --api-base http://localhost:20128/v1 --api-key «redacted:sk-…»
+kilocode --api-base http://localhost:20133/v1 --api-key «redacted:sk-…»
 ```
 
 **VS Code 設定：**
 
 ```json
 {
-  "kilo-code.openAiBaseUrl": "http://localhost:20128/v1",
+  "kilo-code.openAiBaseUrl": "http://localhost:20133/v1",
   "kilo-code.apiKey": "«redacted:sk-…»"
 }
 ```
@@ -457,7 +457,7 @@ models:
   - name: OmniRoute
     provider: openai
     model: auto
-    apiBase: http://localhost:20128/v1
+    apiBase: http://localhost:20133/v1
     apiKey: ***
     default: true
 ```
@@ -485,8 +485,8 @@ models:
     "name": "OmniRoute Auto",
     "family": "gpt-4",
     "version": "1.0.0",
-    "url": "http://localhost:20128/api/v1/vscode/«redacted:sk-…»/chat/completions",
-    "modelsUrl": "http://localhost:20128/api/v1/vscode/«redacted:sk-…»/models",
+    "url": "http://localhost:20133/api/v1/vscode/«redacted:sk-…»/chat/completions",
+    "modelsUrl": "http://localhost:20133/api/v1/vscode/«redacted:sk-…»/models",
     "requestFormat": "openai-chat-completions",
     "contextWindow": 256000,
     "maxOutputTokens": 32768,
@@ -527,7 +527,7 @@ kiro-cli status
 `omniroute` 二進位檔提供用於伺服器生命週期管理、設定、診斷和提供者管理的指令。進入點：`bin/omniroute.mjs`。
 
 ```bash
-omniroute                              # 啟動伺服器（預設通訊埠 20128）
+omniroute                              # 啟動伺服器（預設通訊埠 20133）
 omniroute setup                        # 互動式設定精靈
 omniroute doctor                       # 檢查設定、資料庫、通訊埠、執行環境
 omniroute providers list               # 已設定的提供者連線
@@ -659,7 +659,7 @@ omniroute completion                   # 產生 Shell 補全
 | 旗標                | 說明                                         |
 | ------------------- | -------------------------------------------- |
 | `--no-open`         | 啟動時不自動開啟瀏覽器                       |
-| `--port <n>`        | 覆寫 API 通訊埠（預設 20128）                |
+| `--port <n>`        | 覆寫 API 通訊埠（預設 20133）                |
 | `--mcp`             | 以 MCP 伺服器模式透過 stdio 執行（用於 IDE） |
 | `--non-interactive` | CI 模式（無提示；從環境變數/旗標讀取）       |
 | `--json`            | 機器可讀的 JSON 輸出（doctor、providers 等） |
@@ -685,12 +685,12 @@ omniroute completion                   # 產生 Shell 補全
 ```txt
 Token 範例：«redacted:sk-…»
 
-標準 OpenAI 基礎：http://localhost:20128/v1
-VS Code 模型：http://localhost:20128/api/v1/vscode/«redacted:sk-…»/models
-VS Code 聊天：http://localhost:20128/api/v1/vscode/«redacted:sk-…»/chat/completions
-VS Code responses：http://localhost:20128/api/v1/vscode/«redacted:sk-…»/responses
-Ollama tags：http://localhost:20128/api/v1/vscode/«redacted:sk-…»/api/tags
-Ollama 聊天：http://localhost:20128/api/v1/vscode/«redacted:sk-…»/api/chat
+標準 OpenAI 基礎：http://localhost:20133/v1
+VS Code 模型：http://localhost:20133/api/v1/vscode/«redacted:sk-…»/models
+VS Code 聊天：http://localhost:20133/api/v1/vscode/«redacted:sk-…»/chat/completions
+VS Code responses：http://localhost:20133/api/v1/vscode/«redacted:sk-…»/responses
+Ollama tags：http://localhost:20133/api/v1/vscode/«redacted:sk-…»/api/tags
+Ollama 聊天：http://localhost:20133/api/v1/vscode/«redacted:sk-…»/api/chat
 ```
 
 ---

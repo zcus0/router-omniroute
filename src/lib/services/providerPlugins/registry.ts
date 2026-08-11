@@ -3,7 +3,7 @@ import { SERVICE_BACKEND_MANIFEST_TEMPLATE } from "../serviceBackends";
 import type { ServiceProviderPlugin } from "./types";
 
 const NINEROUTER_PORT_ENV_VAR = "NINEROUTER_PORT";
-const NINEROUTER_DEFAULT_PORT = 20130;
+const NINEROUTER_DEFAULT_PORT = 20133;
 
 /**
  * Registered `ServiceProviderPlugin`s, keyed by plugin id.

@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "Версия",
     "versionHint": "Въведете „latest“ или конкретна версия (например 1.2.3).",
     "servicePort": "Порт",
-    "servicePortHint": "OmniRoute и 9Router трябва да използват различни портове. Портът по подразбиране за 9Router е 20130.",
+    "servicePortHint": "OmniRoute и 9Router трябва да използват различни портове. Портът по подразбиране за 9Router е 20133.",
     "installationFailed": "Неуспешно инсталиране (HTTP {status})",
     "installationSucceeded": "9Router е инсталиран успешно. Стартиране…",
     "networkInstallFailed": "Мрежова грешка — крайната точка за инсталиране не може да бъде достигната",

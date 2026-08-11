@@ -265,7 +265,7 @@ Haiku 模型不接受 `max` 思考強度層級，因此 OmniRoute 會在將請�
 
 ```
 設定 → 模型 → 進階：
-  OpenAI API 基礎網址：http://localhost:20128/v1
+  OpenAI API 基礎網址：http://localhost:20133/v1
   OpenAI API 金鑰：［取自 omniroute 控制台］
   模型：cc/claude-opus-4-7
 ```
@@ -277,7 +277,7 @@ Haiku 模型不接受 `max` 思考強度層級，因此 OmniRoute 會在將請�
 ```json
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "http://localhost:20128",
+    "ANTHROPIC_BASE_URL": "http://localhost:20133",
     "ANTHROPIC_AUTH_TOKEN": "your-omniroute-api-key"
   }
 }
@@ -288,7 +288,7 @@ Haiku 模型不接受 `max` 思考強度層級，因此 OmniRoute 會在將請�
 ### Codex CLI
 
 ```bash
-export OPENAI_BASE_URL="http://localhost:20128"
+export OPENAI_BASE_URL="http://localhost:20133"
 export OPENAI_API_KEY="your-omniroute-api-key"
 codex "your prompt"
 ```
@@ -307,7 +307,7 @@ codex "your prompt"
   "models": {
     "providers": {
       "omniroute": {
-        "baseUrl": "http://localhost:20128/v1",
+        "baseUrl": "http://localhost:20133/v1",
         "apiKey": "your-omniroute-api-key",
         "api": "openai-completions",
         "models": [{ "id": "if/kimi-k2.7-code", "name": "Kimi K2.7 Code" }]
@@ -323,7 +323,7 @@ codex "your prompt"
 
 ```
 提供者：OpenAI 相容
-基礎網址：http://localhost:20128/v1
+基礎網址：http://localhost:20133/v1
 API 金鑰：［取自控制台］
 模型：cc/claude-opus-4-7
 ```
@@ -371,10 +371,10 @@ cd OmniRoute && npm install && npm run build
 export JWT_SECRET="your-secure-secret-change-this"
 export INITIAL_PASSWORD="your-password"
 export DATA_DIR="/var/lib/omniroute"
-export PORT="20128"
+export PORT="20133"
 export HOSTNAME="0.0.0.0"
 export NODE_ENV="production"
-export NEXT_PUBLIC_BASE_URL="http://localhost:20128"
+export NEXT_PUBLIC_BASE_URL="http://localhost:20133"
 export API_KEY_SECRET="endpoint-proxy-api-key-secret"
 
 npm run start
@@ -425,7 +425,7 @@ module.exports = {
 docker build -t omniroute:cli .
 
 # 可攜式模式（建議）
-docker run -d --name omniroute -p 20128:20128 --env-file ./.env -v omniroute-data:/app/data omniroute:cli
+docker run -d --name omniroute -p 20133:20133 --env-file ./.env -v omniroute-data:/app/data omniroute:cli
 ```
 
 如需整合主機模式搭配 CLI 二進位檔，請參閱主要文件中的 Docker 章節。
@@ -514,7 +514,7 @@ do_install() {
 
 	cat > "${WRKDIR}/omniroute" <<'EOF'
 #!/bin/sh
-export PORT="${PORT:-20128}"
+export PORT="${PORT:-20133}"
 export DATA_DIR="${DATA_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/omniroute}"
 export APP_LOG_TO_FILE="${APP_LOG_TO_FILE:-false}"
 mkdir -p "${DATA_DIR}"
@@ -537,10 +537,10 @@ post_install() {
 | `JWT_SECRET`                            | `omniroute-default-secret-change-me` | JWT 簽署密鑰（**生產環境務必修改**）                                                        |
 | `INITIAL_PASSWORD`                      | `CHANGEME`                           | 首次登入密碼                                                                                |
 | `DATA_DIR`                              | `~/.omniroute`                       | 資料目錄（資料庫、用量、日誌）                                                                |
-| `PORT`                                  | framework 預設                       | 服務連接埠（範例中為 `20128`）                                                                |
+| `PORT`                                  | framework 預設                       | 服務連接埠（範例中為 `20133`）                                                                |
 | `HOSTNAME`                              | framework 預設                       | 繫結主機（Docker 預設為 `0.0.0.0`）                                                          |
 | `NODE_ENV`                              | runtime 預設                         | 部署時設定為 `production`                                                                    |
-| `NEXT_PUBLIC_BASE_URL`                  | `http://localhost:20128`             | 公開的基礎網址，顯示於控制台並暴露給伺服器（取代舊的 `BASE_URL`）                              |
+| `NEXT_PUBLIC_BASE_URL`                  | `http://localhost:20133`             | 公開的基礎網址，顯示於控制台並暴露給伺服器（取代舊的 `BASE_URL`）                              |
 | `NEXT_PUBLIC_CLOUD_URL`                 | `https://omniroute.dev`              | 雲端同步端點基礎網址（取代舊的 `CLOUD_URL`）                                                  |
 | `API_KEY_SECRET`                        | `endpoint-proxy-api-key-secret`      | 用於產生 API 金鑰的 HMAC 密鑰                                                                 |
 | `REQUIRE_API_KEY`                       | `false`                              | 對 `/v1/*` 強制要求 Bearer API 金鑰                                                          |
@@ -624,12 +624,12 @@ post_install() {
 
 ```bash
 # 透過 API
-curl -X POST http://localhost:20128/api/provider-models \
+curl -X POST http://localhost:20133/api/provider-models \
   -H "Content-Type: application/json" \
   -d '{"provider": "openai", "modelId": "gpt-5.2", "modelName": "GPT-5.2"}'
 
-# 列出：curl http://localhost:20128/api/provider-models?provider=openai
-# 移除：curl -X DELETE "http://localhost:20128/api/provider-models?provider=openai&model=gpt-5.2"
+# 列出：curl http://localhost:20133/api/provider-models?provider=openai
+# 移除：curl -X DELETE "http://localhost:20133/api/provider-models?provider=openai&model=gpt-5.2"
 ```
 
 或使用控制台：**提供者 → [提供者] → 自訂模型**。
@@ -649,14 +649,14 @@ curl -X POST http://localhost:20128/api/provider-models \
 ```bash
 # gateway-a
 OMNIROUTE_INSTANCE_ID=gateway-a
-OMNIROUTE_PEER_URLS=http://gateway-b:20128/v1
+OMNIROUTE_PEER_URLS=http://gateway-b:20133/v1
 OMNIROUTE_PEER_MAX_HOPS=4
 ```
 
 ```bash
 # gateway-b
 OMNIROUTE_INSTANCE_ID=gateway-b
-OMNIROUTE_PEER_URLS=http://gateway-a:20128/v1
+OMNIROUTE_PEER_URLS=http://gateway-a:20133/v1
 OMNIROUTE_PEER_MAX_HOPS=4
 ```
 
@@ -674,9 +674,9 @@ SQLite 狀態、快取、速率計數器和工作階段。請使用健康檢查�
 將請求直接路由到特定提供者，並附帶模型驗證：
 
 ```bash
-POST http://localhost:20128/v1/providers/openai/chat/completions
-POST http://localhost:20128/v1/providers/openai/embeddings
-POST http://localhost:20128/v1/providers/fireworks/images/generations
+POST http://localhost:20133/v1/providers/openai/chat/completions
+POST http://localhost:20133/v1/providers/openai/embeddings
+POST http://localhost:20133/v1/providers/fireworks/images/generations
 ```
 
 若缺少提供者前綴，會自動補上。模型不符時會回傳 `400` 錯誤。
@@ -685,15 +685,15 @@ POST http://localhost:20128/v1/providers/fireworks/images/generations
 
 ```bash
 # 設定全域代理
-curl -X PUT http://localhost:20128/api/settings/proxy \
+curl -X PUT http://localhost:20133/api/settings/proxy \
   -d '{"global": {"type":"http","host":"proxy.example.com","port":"8080"}}'
 
 # 各提供者獨立代理
-curl -X PUT http://localhost:20128/api/settings/proxy \
+curl -X PUT http://localhost:20133/api/settings/proxy \
   -d '{"providers": {"openai": {"type":"socks5","host":"proxy.example.com","port":"1080"}}}'
 
 # 測試代理
-curl -X POST http://localhost:20128/api/settings/proxy/test \
+curl -X POST http://localhost:20133/api/settings/proxy/test \
   -d '{"proxy":{"type":"socks5","host":"proxy.example.com","port":"1080"}}'
 ```
 
@@ -702,7 +702,7 @@ curl -X POST http://localhost:20128/api/settings/proxy/test \
 ### 模型目錄 API
 
 ```bash
-curl http://localhost:20128/api/models/catalog
+curl http://localhost:20133/api/models/catalog
 ```
 
 回傳按提供者分組的模型，包含類型（`chat`、`embedding`、`image`）。
@@ -869,13 +869,13 @@ OmniRoute 提供五個元件的提供者層級韌性：
 
 ```bash
 # API：匯出資料庫
-curl -o backup.sqlite http://localhost:20128/api/db-backups/export
+curl -o backup.sqlite http://localhost:20133/api/db-backups/export
 
 # API：全部匯出（完整封存檔）
-curl -o backup.tar.gz http://localhost:20128/api/db-backups/exportAll
+curl -o backup.tar.gz http://localhost:20133/api/db-backups/exportAll
 
 # API：匯入資料庫
-curl -X POST http://localhost:20128/api/db-backups/import \
+curl -X POST http://localhost:20133/api/db-backups/import \
   -F "file=@backup.sqlite"
 ```
 
@@ -921,12 +921,12 @@ curl -X POST http://localhost:20128/api/db-backups/import \
 
 ```bash
 # API：設定預算
-curl -X POST http://localhost:20128/api/usage/budget \
+curl -X POST http://localhost:20133/api/usage/budget \
   -H "Content-Type: application/json" \
   -d '{"keyId": "key-123", "limit": 50.00, "period": "monthly"}'
 
 # API：取得目前預算狀態
-curl http://localhost:20128/api/usage/budget
+curl http://localhost:20133/api/usage/budget
 ```
 
 **費用追蹤：** 每個請求都會記錄權杖使用量，並使用定價表計算費用。在**控制台 → 用量**中依提供者、模型和 API 金鑰檢視明細。
@@ -943,7 +943,7 @@ Authorization: Bearer ***
 Content-Type: multipart/form-data
 
 # 使用 curl 的範例
-curl -X POST http://localhost:20128/v1/audio/transcriptions \
+curl -X POST http://localhost:20133/v1/audio/transcriptions \
   -H "Authorization: Bearer ***" \
   -F "file=@audio.mp3" \
   -F "model=deepgram/nova-3"
@@ -1043,7 +1043,7 @@ OmniRoute 內建**評分驅動的自動路由器**，會為每次請求在已連
 範例：
 
 ```bash
-curl -X POST http://localhost:20128/v1/chat/completions \
+curl -X POST http://localhost:20133/v1/chat/completions \
   -H "Authorization: Bearer ***" \
   -H "Content-Type: application/json" \
   -d '{
@@ -1063,8 +1063,8 @@ OmniRoute 既是 **MCP 伺服器**（模型上下文協定），也是 **A2A 伺
 
 ### MCP 傳輸方式
 
-- **SSE**：`http://localhost:20128/api/mcp/sse`
-- **可串流 HTTP**：`http://localhost:20128/api/mcp/stream`
+- **SSE**：`http://localhost:20133/api/mcp/sse`
+- **可串流 HTTP**：`http://localhost:20133/api/mcp/stream`
 - **stdio**：`omniroute --mcp`（適用於偏好 stdio 的 IDE 外掛程式）
 
 ### 連接 Claude Desktop
@@ -1084,7 +1084,7 @@ OmniRoute 既是 **MCP 伺服器**（模型上下文協定），也是 **A2A 伺
 
 ### 連接 Cursor / Continue / VS Code MCP
 
-使用 SSE 網址 `http://localhost:20128/api/mcp/sse` 和在**控制台 → API 金鑰**中產生的 Bearer API 金鑰。
+使用 SSE 網址 `http://localhost:20133/api/mcp/sse` 和在**控制台 → API 金鑰**中產生的 Bearer API 金鑰。
 
 ### 範圍
 
@@ -1150,24 +1150,24 @@ OmniRoute 與雲端編碼代理（**OpenAI Codex Cloud**, **Devin**, **Jules**, 
 
 ```bash
 # 列出提供者
-curl http://localhost:20128/api/providers \
+curl http://localhost:20133/api/providers \
   -H "Authorization: Bearer $OMNIR..._KEY"
 
 # 新增提供者連線
-curl -X POST http://localhost:20128/api/providers \
+curl -X POST http://localhost:20133/api/providers \
   -H "Authorization: Bearer $OMNIR..._KEY" \
   -H "Content-Type: application/json" \
   -d '{ "provider": "openai", "apiKey": "sk-...", "name": "main" }'
 
 # 建立組合
-curl -X POST http://localhost:20128/api/combos \
+curl -X POST http://localhost:20133/api/combos \
   -H "Authorization: Bearer $OMNIR..._KEY" \
   -H "Content-Type: application/json" \
   -d '{ "name": "premium", "strategy": "priority", "models": [{ "model": "cc/claude-opus-4-7" }, { "model": "glm/glm-5.1" }] }'
 
 # 列出/建立 API 金鑰
-curl http://localhost:20128/api/keys -H "Authorization: Bearer $OMNIR..._KEY"
-curl -X POST http://localhost:20128/api/keys -H "Authorization: Bearer $OMNIR..._KEY" \
+curl http://localhost:20133/api/keys -H "Authorization: Bearer $OMNIR..._KEY"
+curl -X POST http://localhost:20133/api/keys -H "Authorization: Bearer $OMNIR..._KEY" \
   -d '{ "name": "ci-bot", "scopes": ["chat"] }'
 ```
 
@@ -1251,7 +1251,7 @@ npm run build:linux    # Linux（.AppImage）
 
 | 變數                   | 預設值  | 說明                              |
 | ---------------------- | ------- | --------------------------------- |
-| `OMNIROUTE_PORT`       | `20128` | 伺服器連接埠                       |
+| `OMNIROUTE_PORT`       | `20133` | 伺服器連接埠                       |
 | `OMNIROUTE_MEMORY_MB`  | `512`   | Node.js 堆積限制（64–16384 MB）    |
 
 📖 完整文件：[`electron/README.md`](../../electron/README.md)

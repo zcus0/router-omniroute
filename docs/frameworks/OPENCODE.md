@@ -24,7 +24,7 @@ Recommended for end users. Ships with OmniRoute. Writes `opencode.json` in place
 ```bash
 # After installing OmniRoute (npm i -g @omniroute/cli or local clone)
 omniroute config opencode \
-  --base-url http://localhost:20128 \
+  --base-url http://localhost:20133 \
   --api-key "$OMNIROUTE_API_KEY"
 ```
 
@@ -40,7 +40,7 @@ Resulting file (default model catalog):
       "npm": "@ai-sdk/openai-compatible",
       "name": "OmniRoute",
       "options": {
-        "baseURL": "http://localhost:20128/v1",
+        "baseURL": "http://localhost:20133/v1",
         "apiKey": "<your-key>",
       },
       "models": {
@@ -69,7 +69,7 @@ import { writeFileSync } from "node:fs";
 import { buildOmniRouteOpenCodeConfig } from "@omniroute/opencode-provider";
 
 const config = buildOmniRouteOpenCodeConfig({
-  baseURL: "http://localhost:20128",
+  baseURL: "http://localhost:20133",
   apiKey: process.env.OMNIROUTE_API_KEY ?? "sk_omniroute",
   // Optional: override the model catalog exposed to OpenCode
   models: ["auto", "claude-opus-4-7", "gpt-5.5"],
@@ -126,10 +126,10 @@ The helper accepts both forms and emits exactly one `/v1`:
 
 | Input                          | Output (`options.baseURL`)  |
 | ------------------------------ | --------------------------- |
-| `http://localhost:20128`       | `http://localhost:20128/v1` |
-| `http://localhost:20128/`      | `http://localhost:20128/v1` |
-| `http://localhost:20128/v1`    | `http://localhost:20128/v1` |
-| `http://localhost:20128/v1///` | `http://localhost:20128/v1` |
+| `http://localhost:20133`       | `http://localhost:20133/v1` |
+| `http://localhost:20133/`      | `http://localhost:20133/v1` |
+| `http://localhost:20133/v1`    | `http://localhost:20133/v1` |
+| `http://localhost:20133/v1///` | `http://localhost:20133/v1` |
 
 This deduplication is **the most common breakage** seen in older configs. If you have an `opencode.json` from before v3.8.0 that points at `/v1/v1/...`, re-run the generator or call `createOmniRouteProvider` again.
 

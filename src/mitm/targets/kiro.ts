@@ -14,7 +14,7 @@ const ENDPOINTS = ["/v1/messages"];
 const INSTRUCTIONS = [
   "1. Install OmniRoute's root certificate (Dashboard → AgentBridge → Cert)",
   "2. Start the MITM proxy: `omniroute mitm start --target kiro`",
-  "3. Set your system HTTP proxy to 127.0.0.1:20130 (or use transparent MITM via DNS override)",
+  "3. Set your system HTTP proxy to 127.0.0.1:20133 (or use transparent MITM via DNS override)",
   "4. Open Kiro IDE — API calls will be automatically routed through OmniRoute.",
   "5. Verify: check the Proxy Logs in OmniRoute dashboard and look for provider=anthropic source=mitm",
 ];
@@ -55,7 +55,7 @@ export const KIRO_MITM_PROFILE: MitmTarget & {
     "Intercepts Kiro IDE requests to api.anthropic.com and routes them through OmniRoute.",
   targetHost: HOSTS[0],
   targetPort: 443,
-  localPort: 20130,
+  localPort: 20133,
   userAgentPattern: null,
   apiEndpoints: ENDPOINTS,
   authHeader: "x-api-key",

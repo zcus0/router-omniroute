@@ -17,7 +17,7 @@ const db = core.getDbInstance();
 db.prepare(
   `INSERT OR IGNORE INTO version_manager
      (tool, status, port, auto_start, auto_update, provider_expose)
-   VALUES ('9router', 'stopped', 20130, 0, 1, 0)`
+   VALUES ('9router', 'stopped', 20133, 0, 1, 0)`
 ).run();
 
 // ─── Registry helpers ─────────────────────────────────────────────────────────
@@ -28,14 +28,14 @@ const { ServiceSupervisor } = await import("../../src/lib/services/ServiceSuperv
 function makeFakeSupervisor(state: "running" | "stopped" | "error" | "starting" = "running") {
   const sup = new ServiceSupervisor({
     tool: "9router",
-    port: 20130,
+    port: 20133,
     spawnArgs: () => ({
       command: process.execPath,
       args: ["-e", "setTimeout(() => {}, 60000)"],
       env: process.env,
       cwd: process.cwd(),
     }),
-    healthUrl: () => "http://127.0.0.1:20130/api/health",
+    healthUrl: () => "http://127.0.0.1:20133/api/health",
     healthIntervalMs: 2000,
     stopTimeoutMs: 3000,
     logsBufferBytes: 64 * 1024,
@@ -93,10 +93,10 @@ describe("NineRouterExecutor", () => {
   });
 
   describe("buildUrl", () => {
-    it("defaults to 127.0.0.1:20130", () => {
+    it("defaults to 127.0.0.1:20133", () => {
       const exec = new NineRouterExecutor();
       const url = exec.buildUrl("any-model", true);
-      assert.equal(url, "http://127.0.0.1:20130/v1/chat/completions");
+      assert.equal(url, "http://127.0.0.1:20133/v1/chat/completions");
     });
 
     it("respects NINEROUTER_HOST and NINEROUTER_PORT env vars", () => {
@@ -191,7 +191,7 @@ describe("NineRouterExecutor", () => {
         capturedUrl = String(url);
         return new Response("{}", { status: 200 });
       };
-      const exec = new NineRouterExecutor("http://127.0.0.1:20130");
+      const exec = new NineRouterExecutor("http://127.0.0.1:20133");
       await exec.execute({ model: "m", body, stream: true, credentials: {} });
       return capturedUrl;
     }
@@ -202,7 +202,7 @@ describe("NineRouterExecutor", () => {
         system: [{ type: "text", text: "be helpful" }],
         messages: [{ role: "user", content: "hi" }],
       });
-      assert.equal(url, "http://127.0.0.1:20130/v1/messages");
+      assert.equal(url, "http://127.0.0.1:20133/v1/messages");
     });
 
     it("uses /v1/messages for Anthropic shape (content array in messages)", async () => {
@@ -210,7 +210,7 @@ describe("NineRouterExecutor", () => {
         model: "claude-opus-4-7",
         messages: [{ role: "user", content: [{ type: "text", text: "hi" }] }],
       });
-      assert.equal(url, "http://127.0.0.1:20130/v1/messages");
+      assert.equal(url, "http://127.0.0.1:20133/v1/messages");
     });
 
     it("uses /v1/messages for Anthropic shape (top-level thinking)", async () => {
@@ -219,7 +219,7 @@ describe("NineRouterExecutor", () => {
         thinking: { type: "enabled", budget_tokens: 5000 },
         messages: [{ role: "user", content: "hi" }],
       });
-      assert.equal(url, "http://127.0.0.1:20130/v1/messages");
+      assert.equal(url, "http://127.0.0.1:20133/v1/messages");
     });
 
     it("uses /v1/chat/completions for OpenAI shape (string content)", async () => {
@@ -227,14 +227,14 @@ describe("NineRouterExecutor", () => {
         model: "gpt-5",
         messages: [{ role: "user", content: "hi" }],
       });
-      assert.equal(url, "http://127.0.0.1:20130/v1/chat/completions");
+      assert.equal(url, "http://127.0.0.1:20133/v1/chat/completions");
     });
   });
 
   describe("execute — G-01: supervisor check + dynamic lookup + prefix strip", () => {
     it("returns 503 with code service_not_running when supervisor is null (not registered)", async () => {
       // No supervisor registered → getSupervisor returns null
-      const exec = new NineRouterExecutor("http://127.0.0.1:20130");
+      const exec = new NineRouterExecutor("http://127.0.0.1:20133");
       const result = await exec.execute({
         model: "9router/cx/gpt-5-mini",
         body: { messages: [] },
@@ -249,7 +249,7 @@ describe("NineRouterExecutor", () => {
     it("returns 503 with code service_not_running when supervisor state is stopped", async () => {
       const sup = makeFakeSupervisor("stopped");
       registerSupervisor(sup);
-      const exec = new NineRouterExecutor("http://127.0.0.1:20130");
+      const exec = new NineRouterExecutor("http://127.0.0.1:20133");
       const result = await exec.execute({
         model: "9router/auto/sonnet",
         body: { messages: [] },
@@ -264,7 +264,7 @@ describe("NineRouterExecutor", () => {
     it("returns 503 with code service_not_running when supervisor state is error", async () => {
       const sup = makeFakeSupervisor("error");
       registerSupervisor(sup);
-      const exec = new NineRouterExecutor("http://127.0.0.1:20130");
+      const exec = new NineRouterExecutor("http://127.0.0.1:20133");
       const result = await exec.execute({
         model: "9router/auto/sonnet",
         body: { messages: [] },
@@ -278,7 +278,7 @@ describe("NineRouterExecutor", () => {
 
     it("G-02: 503 service_not_running response includes X-Omni-Fallback-Hint: connection_cooldown", async () => {
       // No supervisor → 503
-      const exec = new NineRouterExecutor("http://127.0.0.1:20130");
+      const exec = new NineRouterExecutor("http://127.0.0.1:20133");
       const result = await exec.execute({
         model: "9router/auto/sonnet",
         body: { messages: [] },
@@ -300,7 +300,7 @@ describe("NineRouterExecutor", () => {
         capturedBody = JSON.parse(opts.body as string);
         return new Response("{}", { status: 200 });
       };
-      const exec = new NineRouterExecutor("http://127.0.0.1:20130");
+      const exec = new NineRouterExecutor("http://127.0.0.1:20133");
       await exec.execute({
         model: "9router/cx/gpt-5-mini",
         body: { messages: [{ role: "user", content: "hi" }] },
@@ -319,7 +319,7 @@ describe("NineRouterExecutor", () => {
         capturedBody = JSON.parse(opts.body as string);
         return new Response("{}", { status: 200 });
       };
-      const exec = new NineRouterExecutor("http://127.0.0.1:20130");
+      const exec = new NineRouterExecutor("http://127.0.0.1:20133");
       await exec.execute({
         model: "cx/gpt-5-mini",
         body: { messages: [{ role: "user", content: "hi" }] },
@@ -330,7 +330,7 @@ describe("NineRouterExecutor", () => {
     });
 
     it("re-reads port from registry on each call (not cached in constructor)", async () => {
-      // First supervisor at port 20130
+      // First supervisor at port 20133
       const sup1 = makeFakeSupervisor("running");
       registerSupervisor(sup1);
       const capturedUrls: string[] = [];
@@ -345,10 +345,10 @@ describe("NineRouterExecutor", () => {
         stream: false,
         credentials: {},
       });
-      // Should use port from supervisor.getStatus().port (20130) not constructor
+      // Should use port from supervisor.getStatus().port (20133) not constructor
       assert.ok(
-        capturedUrls[0].includes(":20130"),
-        `Expected port 20130 in URL, got: ${capturedUrls[0]}`
+        capturedUrls[0].includes(":20133"),
+        `Expected port 20133 in URL, got: ${capturedUrls[0]}`
       );
     });
 
@@ -361,7 +361,7 @@ describe("NineRouterExecutor", () => {
         capturedAuthHeaders.push(h["Authorization"] ?? "");
         return new Response("{}", { status: 200 });
       };
-      const exec = new NineRouterExecutor("http://127.0.0.1:20130");
+      const exec = new NineRouterExecutor("http://127.0.0.1:20133");
       // Call twice — both should get a Bearer token from getOrCreateApiKey
       await exec.execute({
         model: "9router/m",
@@ -400,7 +400,7 @@ describe("NineRouterExecutor", () => {
         return new Response("{}", { status: 200 });
       };
 
-      const exec = new NineRouterExecutor("http://127.0.0.1:20130");
+      const exec = new NineRouterExecutor("http://127.0.0.1:20133");
       await exec.execute({
         model: "test-model",
         body: { messages: [{ role: "user", content: "hello" }] },
@@ -408,7 +408,7 @@ describe("NineRouterExecutor", () => {
         credentials: { apiKey: "nr_secret" },
       });
 
-      assert.equal(capturedUrl, "http://127.0.0.1:20130/v1/chat/completions");
+      assert.equal(capturedUrl, "http://127.0.0.1:20133/v1/chat/completions");
       assert.equal(capturedOptions.method, "POST");
       assert.ok(capturedOptions.signal);
       const headers = capturedOptions.headers as Record<string, string>;
@@ -425,7 +425,7 @@ describe("NineRouterExecutor", () => {
         return new Response("{}", { status: 200 });
       };
 
-      const exec = new NineRouterExecutor("http://127.0.0.1:20130");
+      const exec = new NineRouterExecutor("http://127.0.0.1:20133");
       await exec.execute({
         model: "m",
         body: {},
@@ -440,7 +440,7 @@ describe("NineRouterExecutor", () => {
     it("returns { response, url, headers, transformedBody }", async () => {
       globalThis.fetch = async () => new Response("{}", { status: 200 });
 
-      const exec = new NineRouterExecutor("http://127.0.0.1:20130");
+      const exec = new NineRouterExecutor("http://127.0.0.1:20133");
       const result = await exec.execute({
         model: "m",
         body: { messages: [] },
@@ -463,10 +463,10 @@ describe("NineRouterExecutor", () => {
         return new Response("{}", { status: 200 });
       };
 
-      const exec = new NineRouterExecutor("http://127.0.0.1:20130");
+      const exec = new NineRouterExecutor("http://127.0.0.1:20133");
       const result = await exec.healthCheck();
 
-      assert.equal(capturedUrl, "http://127.0.0.1:20130/api/health");
+      assert.equal(capturedUrl, "http://127.0.0.1:20133/api/health");
       assert.equal(result.ok, true);
       assert.equal(result.error, undefined);
       assert.ok(result.latencyMs >= 0);
@@ -475,7 +475,7 @@ describe("NineRouterExecutor", () => {
     it("returns ok:false with error message on non-2xx", async () => {
       globalThis.fetch = async () => new Response("", { status: 503 });
 
-      const exec = new NineRouterExecutor("http://127.0.0.1:20130");
+      const exec = new NineRouterExecutor("http://127.0.0.1:20133");
       const result = await exec.healthCheck();
 
       assert.equal(result.ok, false);
@@ -487,7 +487,7 @@ describe("NineRouterExecutor", () => {
         throw new Error("ECONNREFUSED");
       };
 
-      const exec = new NineRouterExecutor("http://127.0.0.1:20130");
+      const exec = new NineRouterExecutor("http://127.0.0.1:20133");
       const result = await exec.healthCheck();
 
       assert.equal(result.ok, false);

@@ -191,7 +191,7 @@ export default function RelayProxyClient() {
           <h2 className="text-sm font-semibold">{t("usage")}</h2>
           <p className="text-xs text-text-muted">{t("usageDescription")}</p>
           <pre className="text-xs bg-surface/50 border border-border rounded-lg p-3 overflow-x-auto">
-            {`curl http://localhost:20128/v1/relay/chat/completions \\
+            {`curl http://localhost:20133/v1/relay/chat/completions \\
   -H "Authorization: Bearer relay_..." \\
   -H "Content-Type: application/json" \\
   -d '{"model":"claude-sonnet-4","messages":[{"role":"user","content":"Hello"}]}'`}

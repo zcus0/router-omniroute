@@ -32,11 +32,11 @@ test("runtime env helpers normalize runtime ports and conflicting color flags", 
   assert.deepEqual(
     runtimeEnv.withRuntimePortEnv(
       { NODE_ENV: "test" },
-      { basePort: 20128, apiPort: 21128, dashboardPort: 22128 }
+      { basePort: 20133, apiPort: 21128, dashboardPort: 22128 }
     ),
     {
       NODE_ENV: "test",
-      OMNIROUTE_PORT: "20128",
+      OMNIROUTE_PORT: "20133",
       PORT: "22128",
       DASHBOARD_PORT: "22128",
       API_PORT: "21128",

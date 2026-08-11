@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "Sürüm",
     "versionHint": "“latest” veya belirli bir sürüm girin (örneğin, 1.2.3).",
     "servicePort": "Port",
-    "servicePortHint": "OmniRoute ve 9Router farklı portlar kullanmalıdır. Varsayılan 9Router portu 20130'dur.",
+    "servicePortHint": "OmniRoute ve 9Router farklı portlar kullanmalıdır. Varsayılan 9Router portu 20133'dur.",
     "installationFailed": "Kurulum başarısız oldu (HTTP {status})",
     "installationSucceeded": "9Router başarıyla kuruldu. Başlatılıyor…",
     "networkInstallFailed": "Ağ hatası — kurulum uç noktasına ulaşılamadı",

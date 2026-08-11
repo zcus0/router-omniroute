@@ -147,7 +147,7 @@ na stronach listingu. Użyj GET na `[id]`, gdy faktycznie potrzebujesz secreta.
 ### Tworzenie webhooka
 
 ```bash
-curl -X POST http://localhost:20128/api/webhooks \
+curl -X POST http://localhost:20133/api/webhooks \
   -H "Cookie: auth_token=..." \
   -H "Content-Type: application/json" \
   -d '{
@@ -164,7 +164,7 @@ go w odpowiedzi.
 ### Test webhooka
 
 ```bash
-curl -X POST http://localhost:20128/api/webhooks/<id>/test \
+curl -X POST http://localhost:20133/api/webhooks/<id>/test \
   -H "Cookie: auth_token=..."
 ```
 

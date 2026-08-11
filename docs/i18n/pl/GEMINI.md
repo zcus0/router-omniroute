@@ -42,7 +42,7 @@ Tworząc _jakiekolwiek_ testy walidacyjne lub jednorazowe skrypty logiczne, domy
 
 ## 4. Dostęp do lokalnego środowiska deweloperskiego
 
-Dashboard jest dostępny pod wybranym przez operatora adresem URL/portem (domyślnie `http://localhost:20128`). Poświadczenia są specyficzne dla operatora:
+Dashboard jest dostępny pod wybranym przez operatora adresem URL/portem (domyślnie `http://localhost:20133`). Poświadczenia są specyficzne dla operatora:
 
 - **Początkowe hasło administratora** jest odczytywane ze zmiennej środowiskowej `INITIAL_PASSWORD` przy pierwszej instalacji (domyślnie `CHANGEME` w `.env.example`; zmień je natychmiast po pierwszym logowaniu).
 - **Lokalne VPS / współdzielone środowiska deweloperskie**: zapytaj operatora o URL i aktualne poświadczenia — znajdują się w jego osobistym sejfie, NIE w tym repozytorium.

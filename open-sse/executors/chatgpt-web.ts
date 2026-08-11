@@ -2237,7 +2237,7 @@ function derivePublicBaseUrl(
   if (headerBase) return headerBase;
   if (configuredBase) return configuredBase;
 
-  return `http://localhost:${process.env.PORT || 20128}`;
+  return `http://localhost:${process.env.PORT || 20133}`;
 }
 
 // ─── Image asset resolution ────────────────────────────────────────────────

@@ -20,7 +20,7 @@ function buildEnv(overrides = {}) {
     CLOUD_URL: "https://cloud.example",
     NEXT_PUBLIC_CLOUD_URL: "https://public-cloud.example",
     NEXT_PUBLIC_BASE_URL: "https://app.example",
-    OMNIROUTE_PORT: "20128",
+    OMNIROUTE_PORT: "20133",
     API_PORT: "21128",
     DASHBOARD_PORT: "22128",
     ...overrides,

@@ -14,7 +14,7 @@ does not modify the existing Anthropic, Claude OAuth, Claude Web, or `devin-cli`
 
 ```text
 Claude Code 2.1.220 (isolated non-root Linux container)
-  -> http://omniroute:20128/v1/messages
+  -> http://omniroute:20133/v1/messages
   -> devin-cli-agentic (Claude-format, no-auth provider)
   -> devin acp --agent-type summarizer (official ACP stdio, no Devin tools)
   -> Devin account in the dedicated devin-auth volume
@@ -50,7 +50,7 @@ forbidden. The Compose services:
 - mount only disposable `.sandbox` workspaces/evidence;
 - do not mount the host home, Keychain, SSH, cloud credentials, or Docker socket;
 - construct explicit environments and remove Anthropic API/OAuth/routing variables;
-- direct Claude Code inference only to `http://omniroute:20128` with a local-only key.
+- direct Claude Code inference only to `http://omniroute:20133` with a local-only key.
 
 The offline profile uses an internal network. In the live profile, OmniRoute reaches the
 official Devin endpoints only through `network-guard`; unrelated destinations are denied.

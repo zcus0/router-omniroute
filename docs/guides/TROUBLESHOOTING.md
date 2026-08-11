@@ -43,14 +43,14 @@ Common problems and solutions for OmniRoute.
 | Problem                                                    | Solution                                                                                                                                                  |
 | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | First login not working                                    | Set `INITIAL_PASSWORD` in `.env` (no hardcoded default)                                                                                                   |
-| Dashboard opens on wrong port                              | Set `PORT=20128` and `NEXT_PUBLIC_BASE_URL=http://localhost:20128`                                                                                        |
+| Dashboard opens on wrong port                              | Set `PORT=20133` and `NEXT_PUBLIC_BASE_URL=http://localhost:20133`                                                                                        |
 | No logs written to disk                                    | Set `APP_LOG_TO_FILE=true` and verify call log capture is enabled                                                                                         |
 | EACCES: permission denied                                  | Set `DATA_DIR=/path/to/writable/dir` to override `~/.omniroute`                                                                                           |
 | Routing strategy not saving                                | Update to the latest v3.x release (Zod schema fix for settings persistence shipped in earlier versions)                                                   |
 | Login crash / blank page                                   | Check Node.js version — see [Node.js Compatibility](#nodejs-compatibility) below                                                                          |
 | `dlopen` / `slice is not valid mach-o file` (macOS)        | Run `cd $(npm root -g)/omniroute/app && npm rebuild better-sqlite3 && omniroute` — see [macOS native module rebuild](#macos-native-module-rebuild) below  |
 | Proxy "fetch failed"                                       | Ensure proxy config is set at the correct level — see [Proxy Issues](#proxy-issues) below                                                                 |
-| Docker `curl: (56) Recv failure: Connection reset by peer` | Your Docker port bind may be landing on IPv6. Use `-p 127.0.0.1:20128:20128` to force IPv4, or test with `curl -4`. See [Docker IPv6](#docker-ipv6) below |
+| Docker `curl: (56) Recv failure: Connection reset by peer` | Your Docker port bind may be landing on IPv6. Use `-p 127.0.0.1:20133:20133` to force IPv4, or test with `curl -4`. See [Docker IPv6](#docker-ipv6) below |
 | Antivirus quarantines `README.md`                          | False positive — see [Antivirus false positives](#antivirus-false-positives) below                                                                        |
 | Kaspersky flags the Desktop app as a Trojan                | Behavioral false positive on the unsigned installer — see [Antivirus false positives](#antivirus-false-positives) below                                   |
 
@@ -67,7 +67,7 @@ Common problems and solutions for OmniRoute.
 Avast and AVG run a heuristic that flags plain-text/Markdown files containing many
 HTTP-request-looking links. OmniRoute's `README.md` ships inside the npm package (it is
 listed in `package.json` → `files`), so it lands at `node_modules/omniroute/README.md` on
-a global install — and it contains ~15 `http://localhost:20128/...` examples (the MCP
+a global install — and it contains ~15 `http://localhost:20133/...` examples (the MCP
 HTTP/SSE endpoints, the A2A `.well-known` URL, and `curl` snippets). That link density is
 enough to trip the heuristic.
 
@@ -305,7 +305,7 @@ see [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 ### Cloud Sync Errors
 
-1. Verify `BASE_URL` points to your running instance (e.g., `http://localhost:20128`)
+1. Verify `BASE_URL` points to your running instance (e.g., `http://localhost:20133`)
 2. Verify `CLOUD_URL` points to your cloud endpoint (e.g., `https://omniroute.dev`)
 3. Keep `NEXT_PUBLIC_*` values aligned with server-side values
 
@@ -331,17 +331,17 @@ see [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 <a name="docker-ipv6"></a>
 
-**Symptoms:** `curl http://localhost:20128/v1/models` returns `curl: (56) Recv failure: Connection reset by peer`. Dashboard and unauthenticated endpoints work, but authenticated endpoints fail — it looks like an auth problem but isn't.
+**Symptoms:** `curl http://localhost:20133/v1/models` returns `curl: (56) Recv failure: Connection reset by peer`. Dashboard and unauthenticated endpoints work, but authenticated endpoints fail — it looks like an auth problem but isn't.
 
-**Cause:** `docker run -p 20128:20128` publishes on both `0.0.0.0` (IPv4) and `::` (IPv6), but the process inside the container listens on IPv4 only. On hosts where `localhost` resolves to `::1` first, the connection lands on the IPv6 published port with no listener behind it → connection reset.
+**Cause:** `docker run -p 20133:20133` publishes on both `0.0.0.0` (IPv4) and `::` (IPv6), but the process inside the container listens on IPv4 only. On hosts where `localhost` resolves to `::1` first, the connection lands on the IPv6 published port with no listener behind it → connection reset.
 
 **Fix:**
 
-1. **Quick diagnostic:** Run `curl -4 http://localhost:20128/v1/models`. If it works with `-4` but fails without, you have an IPv6 bind mismatch.
-2. **Permanent fix:** Bind to IPv4 explicitly by using `-p 127.0.0.1:20128:20128` in your `docker run` command:
+1. **Quick diagnostic:** Run `curl -4 http://localhost:20133/v1/models`. If it works with `-4` but fails without, you have an IPv6 bind mismatch.
+2. **Permanent fix:** Bind to IPv4 explicitly by using `-p 127.0.0.1:20133:20133` in your `docker run` command:
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
-     -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data diegosouzapw/omniroute:latest
+     -p 127.0.0.1:20133:20133 -v omniroute-data:/app/data diegosouzapw/omniroute:latest
    ```
    This forces the IPv4 bind and also avoids exposing the proxy on all host interfaces.
 
@@ -349,7 +349,7 @@ see [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 
 ### CLI Tool Shows Not Installed
 
-1. Check runtime fields: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+1. Check runtime fields: `curl http://localhost:20133/api/cli-tools/runtime/codex | jq`
 2. For portable mode: use image target `runner-cli` (bundled CLIs)
 3. For host mount mode: set `CLI_EXTRA_PATHS` and mount host bin directory as read-only
 4. If `installed=true` and `runnable=false`: binary was found but failed healthcheck
@@ -357,9 +357,9 @@ see [`docs/guides/KIRO_SETUP.md`](./KIRO_SETUP.md).
 ### Quick Runtime Validation
 
 ```bash
-curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
-curl -s http://localhost:20128/api/cli-tools/claude-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
-curl -s http://localhost:20128/api/cli-tools/openclaw-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
+curl -s http://localhost:20133/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
+curl -s http://localhost:20133/api/cli-tools/claude-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
+curl -s http://localhost:20133/api/cli-tools/openclaw-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
 ```
 
 ---
@@ -389,10 +389,10 @@ stream chunk payloads, or tune `CALL_LOG_PIPELINE_MAX_SIZE_KB` to change the art
 
 ```bash
 # Health dashboard
-http://localhost:20128/dashboard/health
+http://localhost:20133/dashboard/health
 
 # API health check
-curl http://localhost:20128/api/monitoring/health
+curl http://localhost:20133/api/monitoring/health
 ```
 
 ### Runtime Storage

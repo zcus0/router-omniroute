@@ -4,7 +4,7 @@
  * @description Battle-test Raycast Pro usage via OmniRoute local endpoint.
  *
  * Env (required):
- *   OMNIROUTE_URL          default http://127.0.0.1:20128/v1
+ *   OMNIROUTE_URL          default http://127.0.0.1:20133/v1
  *   OMNIROUTE_API_KEY      OmniRoute API key (if REQUIRE_API_KEY)
  *
  * Env (optional — direct Raycast probe without OmniRoute):
@@ -32,7 +32,7 @@ function arg(name, fallback) {
 const rounds = Number(arg("rounds", "3"));
 const model = arg("model", "");
 const modelCount = Number(arg("models", "5"));
-const omnirouteUrl = (process.env.OMNIROUTE_URL || "http://127.0.0.1:20128/v1").replace(/\/$/, "");
+const omnirouteUrl = (process.env.OMNIROUTE_URL || "http://127.0.0.1:20133/v1").replace(/\/$/, "");
 const apiKey = process.env.OMNIROUTE_API_KEY || "";
 
 const RAYCAST_CHAT_URL = "https://backend.raycast.com/api/v1/ai/chat_completions";

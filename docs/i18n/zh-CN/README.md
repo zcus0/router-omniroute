@@ -185,7 +185,7 @@
 ┌──────────────────────────────────────────────────────────┐
 │        你的 IDE / CLI  (Claude Code, Cursor, Cline…)       │
 └─────────────────────────┬──────────────────────────────────┘
-                          │ http://localhost:20128/v1
+                          │ http://localhost:20133/v1
                           ▼
 ┌──────────────────────────────────────────────────────────┐
 │                  OmniRoute — 智能路由中枢                   │
@@ -318,7 +318,7 @@ Combo: "always-on"                         策略: priority
 
 </div>
 
-> 一个配置 — `http://localhost:20128/v1` — 所有 AI IDE 或 CLI 都能跑在免费与低成本模型上。
+> 一个配置 — `http://localhost:20133/v1` — 所有 AI IDE 或 CLI 都能跑在免费与低成本模型上。
 
 <div align="center">
 <table>
@@ -431,7 +431,7 @@ Combo: "always-on"                         策略: priority
 ### ⌨️ 真正的 CLI（不止 `start`）
 
 ```bash
-omniroute               # 启动网关 + 控制台（端口 20128）
+omniroute               # 启动网关 + 控制台（端口 20133）
 omniroute chat          # 交互式 TUI 聊天客户端（斜杠命令：/model /combo /skill /memory）
 omniroute setup         # 引导式首次设置向导
 omniroute doctor        # 诊断服务商、端口、原生依赖
@@ -465,13 +465,13 @@ Token 权限域为 `read` / `write` / `admin`；涉及进程启动的路由仅�
 | 协议 | 端点 | 用途 |
 |---|---|---|
 | 🧰 **MCP（stdio）** | `omniroute --mcp` | 接入 Claude Desktop、Cursor 等各种 MCP 客户端 |
-| 🌊 **MCP（HTTP）** | `http://localhost:20128/api/mcp/stream` | 远程 MCP — **87 个工具**、30 个权限域、完整审计追踪 |
-| 📡 **MCP（SSE）** | `http://localhost:20128/api/mcp/sse` | 流式 MCP 传输 |
-| 🤝 **A2A** | `http://localhost:20128/.well-known/agent.json` | 代理间通信，**JSON-RPC 2.0** + SSE，6 项技能 |
+| 🌊 **MCP（HTTP）** | `http://localhost:20133/api/mcp/stream` | 远程 MCP — **87 个工具**、30 个权限域、完整审计追踪 |
+| 📡 **MCP（SSE）** | `http://localhost:20133/api/mcp/sse` | 流式 MCP 传输 |
+| 🤝 **A2A** | `http://localhost:20133/.well-known/agent.json` | 代理间通信，**JSON-RPC 2.0** + SSE，6 项技能 |
 
 ```bash
 # 通过 MCP 将 OmniRoute 完整工具集赋予 Claude Code：
-claude mcp add-server omniroute --type http --url http://localhost:20128/api/mcp/stream
+claude mcp add-server omniroute --type http --url http://localhost:20133/api/mcp/stream
 ```
 
 <sub>📖 [MCP 服务器](../../frameworks/MCP-SERVER.md) · [A2A 服务器](../../frameworks/A2A-SERVER.md) · [代理协议](../../frameworks/AGENT_PROTOCOLS_GUIDE.md)</sub>
@@ -577,7 +577,7 @@ npm install -g omniroute
 omniroute
 ```
 
-控制台：`http://localhost:20128` · API：`http://localhost:20128/v1`
+控制台：`http://localhost:20133` · API：`http://localhost:20133/v1`
 
 **2) 连接免费服务商（无需注册）**
 
@@ -586,7 +586,7 @@ omniroute
 **3) 配置你的编程工具**
 
 ```txt
-Base URL: http://localhost:20128/v1
+Base URL: http://localhost:20133/v1
 API Key:  [从 控制台 → Endpoints 复制]
 Model:    auto            （零配置智能路由 — 也可指定任意服务商/模型）
 ```
@@ -594,7 +594,7 @@ Model:    auto            （零配置智能路由 — 也可指定任意服务�
 **4) 验证链路**
 
 ```bash
-curl http://localhost:20128/v1/models -H "Authorization: Bearer YOUR_KEY"
+curl http://localhost:20133/v1/models -H "Authorization: Bearer YOUR_KEY"
 ```
 
 你应该能看到已连接模型的列表。🎉 至此大功告成 — 开始编码，OmniRoute 自动路由、自动容灾。
@@ -602,12 +602,12 @@ curl http://localhost:20128/v1/models -H "Authorization: Bearer YOUR_KEY"
 如果你的客户端无法发送自定义请求头，OmniRoute 也提供 Token 化兼容别名：
 
 ```txt
-OpenAI 模型目录：  http://localhost:20128/vscode/YOUR_KEY/
-OpenAI 模型列表：  http://localhost:20128/vscode/YOUR_KEY/models
-OpenAI 聊天：      http://localhost:20128/vscode/YOUR_KEY/chat/completions
-OpenAI 响应：      http://localhost:20128/vscode/YOUR_KEY/responses
-Ollama 聊天：      http://localhost:20128/vscode/YOUR_KEY/api/chat
-Ollama 标签：      http://localhost:20128/vscode/YOUR_KEY/api/tags
+OpenAI 模型目录：  http://localhost:20133/vscode/YOUR_KEY/
+OpenAI 模型列表：  http://localhost:20133/vscode/YOUR_KEY/models
+OpenAI 聊天：      http://localhost:20133/vscode/YOUR_KEY/chat/completions
+OpenAI 响应：      http://localhost:20133/vscode/YOUR_KEY/responses
+Ollama 聊天：      http://localhost:20133/vscode/YOUR_KEY/api/chat
+Ollama 标签：      http://localhost:20133/vscode/YOUR_KEY/api/tags
 ```
 
 仅限无法附带 `Authorization: Bearer ...` 头的客户端使用。标准请求头认证始终是推荐方式。
@@ -620,14 +620,14 @@ Ollama 标签：      http://localhost:20128/vscode/YOUR_KEY/api/tags
 
 ```bash
 docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
-  -p 20128:20128 -v omniroute-data:/app/data diegosouzapw/omniroute:latest
+  -p 20133:20133 -v omniroute-data:/app/data diegosouzapw/omniroute:latest
 ```
 
 **🛠️ 源码构建**
 
 ```bash
 cp .env.example .env && npm install
-PORT=20128 npm run dev
+PORT=20133 npm run dev
 ```
 
 **📦 pnpm**
@@ -806,7 +806,7 @@ podman compose --profile base up -d --build
 
 | 环境变量 | 默认值 | 用途 |
 |---|---|---|
-| `PORT` | `20128` | API + 控制台端口 |
+| `PORT` | `20133` | API + 控制台端口 |
 | `REQUIRE_API_KEY` | `false` | 是否要求所有请求携带 API Key |
 | `DATA_DIR` | `~/.omniroute` | 数据库与配置存储路径 |
 

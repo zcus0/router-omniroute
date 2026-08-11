@@ -23,7 +23,7 @@ const db = core.getDbInstance();
 
 db.prepare(
   `INSERT OR IGNORE INTO version_manager (tool, status, port, auto_start, auto_update, provider_expose)
-   VALUES ('9router', 'stopped', 20130, 0, 1, 1)`
+   VALUES ('9router', 'stopped', 20133, 0, 1, 1)`
 ).run();
 
 const { updateVersionManagerTool } = await import("../../../../src/lib/db/versionManager.ts");

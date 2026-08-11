@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 import { buildMenuItems, isTraySupported } from "../../../bin/cli/tray/tray.ts";
 
 test("buildMenuItems contains expected entries", () => {
-  const items = buildMenuItems({ port: 20128, autostartEnabled: false });
+  const items = buildMenuItems({ port: 20133, autostartEnabled: false });
   const titles = items.map((i) => i.title);
   assert.ok(titles.includes("Open OmniRoute Dashboard"), "has Open entry");
   assert.ok(
-    titles.some((t) => t.startsWith("Port: 20128")),
+    titles.some((t) => t.startsWith("Port: 20133")),
     "shows port"
   );
   assert.ok(titles.includes("Enable Autostart"), "shows toggle when disabled");

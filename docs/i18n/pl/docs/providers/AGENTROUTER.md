@@ -67,7 +67,7 @@ Przykład Docker:
 ```bash
 docker run -d --name omniroute \
   --restart unless-stopped \
-  -p 20128:20128 \
+  -p 20133:20133 \
   -v omniroute-data:/app/data \
   -e ENABLE_CC_COMPATIBLE_PROVIDER=true \
   diegosouzapw/omniroute:latest
@@ -105,7 +105,7 @@ Po utworzeniu otwórz providera i dodaj **Connection** z kluczem API AgentRouter
 Odwołuj się do modelu, używając prefiksu providera jako przestrzeni nazw:
 
 ```bash
-curl -X POST http://localhost:20128/v1/chat/completions \
+curl -X POST http://localhost:20133/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
     "model": "agentrouter/claude-opus-4-6",

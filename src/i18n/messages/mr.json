@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "आवृत्ती",
     "versionHint": "“latest” किंवा विशिष्ट आवृत्ती प्रविष्ट करा (उदाहरणार्थ, 1.2.3).",
     "servicePort": "पोर्ट",
-    "servicePortHint": "OmniRoute आणि 9Router ने भिन्न पोर्ट वापरणे आवश्यक आहे. डीफॉल्ट 9Router पोर्ट 20130 आहे.",
+    "servicePortHint": "OmniRoute आणि 9Router ने भिन्न पोर्ट वापरणे आवश्यक आहे. डीफॉल्ट 9Router पोर्ट 20133 आहे.",
     "installationFailed": "इन्स्टॉलेशन अयशस्वी झाले (HTTP {status})",
     "installationSucceeded": "9Router यशस्वीरित्या इन्स्टॉल झाले. सुरू होत आहे…",
     "networkInstallFailed": "नेटवर्क त्रुटी — इन्स्टॉल एंडपॉईंटपर्यंत पोहोचता आले नाही",

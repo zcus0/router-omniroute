@@ -9,7 +9,7 @@ import { resolveSpawnArgs } from "@/lib/services/installers/ninerouter";
 import { getOrCreateApiKey } from "@/lib/services/apiKey";
 
 const TOOL = "9router";
-const PORT = 20130;
+const PORT = 20133;
 
 // Module-level in-flight guard. Without this, two concurrent requests that
 // both observe `getSupervisor() === null` and then await getOrCreateApiKey

@@ -43,7 +43,7 @@ describe("MCP Essential Tools", () => {
         json: async () => ({ status: "healthy", uptime: 1000, circuitBreakers: [] }),
       });
 
-      const response = await mockFetch("http://localhost:20128/api/monitoring/health");
+      const response = await mockFetch("http://localhost:20133/api/monitoring/health");
       const data = await response.json();
       expect(data.status).toBe("healthy");
       expect(data).toHaveProperty("uptime");
@@ -51,7 +51,7 @@ describe("MCP Essential Tools", () => {
 
     it("should handle API failure gracefully", async () => {
       mockFetch.mockRejectedValueOnce(new Error("Connection refused"));
-      await expect(mockFetch("http://localhost:20128/api/monitoring/health")).rejects.toThrow();
+      await expect(mockFetch("http://localhost:20133/api/monitoring/health")).rejects.toThrow();
     });
   });
 
@@ -67,7 +67,7 @@ describe("MCP Essential Tools", () => {
         }),
       });
 
-      const response = await mockFetch("http://localhost:20128/api/usage/quota");
+      const response = await mockFetch("http://localhost:20133/api/usage/quota");
       const data = await response.json();
       expect(data.providers).toHaveLength(2);
       expect(data.providers[0].provider).toBe("anthropic");
@@ -81,7 +81,7 @@ describe("MCP Essential Tools", () => {
         }),
       });
 
-      const response = await mockFetch("http://localhost:20128/api/usage/quota?provider=anthropic");
+      const response = await mockFetch("http://localhost:20133/api/usage/quota?provider=anthropic");
       const data = await response.json();
       expect(data.providers).toHaveLength(1);
     });
@@ -97,7 +97,7 @@ describe("MCP Essential Tools", () => {
         ],
       });
 
-      const response = await mockFetch("http://localhost:20128/api/combos");
+      const response = await mockFetch("http://localhost:20133/api/combos");
       const data = await response.json();
       expect(Array.isArray(data)).toBe(true);
       expect(data[0]).toHaveProperty("id");
@@ -116,7 +116,7 @@ describe("MCP Essential Tools", () => {
         }),
       });
 
-      const response = await mockFetch("http://localhost:20128/v1/chat/completions", {
+      const response = await mockFetch("http://localhost:20133/v1/chat/completions", {
         method: "POST",
         body: JSON.stringify({ model: "auto", messages: [{ role: "user", content: "hi" }] }),
       });
@@ -136,7 +136,7 @@ describe("MCP Essential Tools", () => {
         }),
       });
 
-      const response = await mockFetch("http://localhost:20128/api/usage/analytics?period=session");
+      const response = await mockFetch("http://localhost:20133/api/usage/analytics?period=session");
       const data = await response.json();
       expect(data).toHaveProperty("totalCost");
       expect(data).toHaveProperty("requestCount");
@@ -369,7 +369,7 @@ describe("omniroute_get_health handler (via MCP dispatch)", () => {
     mockHealthSources({
       health: { uptime: 100, version: "3.8.50" },
       resilience: { circuitBreakers: [] },
-      rateLimitsError: new Error("connect ECONNREFUSED 127.0.0.1:20128"),
+      rateLimitsError: new Error("connect ECONNREFUSED 127.0.0.1:20133"),
     });
 
     const result = await client.callTool({ name: "omniroute_get_health", arguments: {} });

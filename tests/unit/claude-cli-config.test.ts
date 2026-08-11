@@ -9,9 +9,9 @@ import {
 
 describe("claudeCliConfig", () => {
   it("keeps the unified Claude gateway root without forcing /v1", () => {
-    assert.equal(normalizeClaudeBaseUrl("http://localhost:20128"), "http://localhost:20128");
-    assert.equal(normalizeClaudeBaseUrl("http://localhost:20128/"), "http://localhost:20128");
-    assert.equal(normalizeClaudeBaseUrl("http://localhost:20128/v1"), "http://localhost:20128/v1");
+    assert.equal(normalizeClaudeBaseUrl("http://localhost:20133"), "http://localhost:20133");
+    assert.equal(normalizeClaudeBaseUrl("http://localhost:20133/"), "http://localhost:20133");
+    assert.equal(normalizeClaudeBaseUrl("http://localhost:20133/v1"), "http://localhost:20133/v1");
   });
 
   it("prefers a stored auth token but can read legacy api key config", () => {
@@ -34,20 +34,20 @@ describe("claudeCliConfig", () => {
 describe("buildClaudeDiscoverySettingsSnippet", () => {
   it("emits a settings.json env block with the gateway URL and the discovery flag", () => {
     const snippet = buildClaudeDiscoverySettingsSnippet({
-      baseUrl: "http://192.168.0.111:20128/",
+      baseUrl: "http://192.168.0.111:20133/",
       apiKeyPlaceholder: "<sua chave>",
     });
     const parsed = JSON.parse(snippet);
 
     // Trailing slash normalized — Claude Code appends /v1/messages itself.
-    assert.equal(parsed.env.ANTHROPIC_BASE_URL, "http://192.168.0.111:20128");
+    assert.equal(parsed.env.ANTHROPIC_BASE_URL, "http://192.168.0.111:20133");
     assert.equal(parsed.env.ANTHROPIC_AUTH_TOKEN, "<sua chave>");
     assert.equal(parsed.env.CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY, "1");
   });
 
   it("never emits a real key — the caller passes the placeholder to render", () => {
     const snippet = buildClaudeDiscoverySettingsSnippet({
-      baseUrl: "http://localhost:20128",
+      baseUrl: "http://localhost:20133",
       apiKeyPlaceholder: "<paste-your-key>",
     });
     assert.match(snippet, /<paste-your-key>/);
@@ -90,7 +90,7 @@ describe("buildClaudeDiscoverySettingsSnippet", () => {
 
   it("is valid, indented JSON so the operator can paste it straight into settings.json", () => {
     const snippet = buildClaudeDiscoverySettingsSnippet({
-      baseUrl: "http://localhost:20128",
+      baseUrl: "http://localhost:20133",
       apiKeyPlaceholder: "k",
     });
     assert.match(snippet, /^\{\n {2}"env": \{\n/);

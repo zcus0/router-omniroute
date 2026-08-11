@@ -10,8 +10,8 @@ Panduan ini mendokumentasikan standar infrastruktur jaringan terbaik untuk menga
 
 Kami mengaktifkan OmniRoute dalam mode **Split-Port** melalui PM2:
 
-- **Port \`20128\`:** Menjalankan **hanya API** `/v1`.
-- **Port \`20129\`:** Menjalankan **hanya Dashboard** Administratif visual.
+- **Port \`20133\`:** Menjalankan **hanya API** `/v1`.
+- **Port \`20133\`:** Menjalankan **hanya Dashboard** Administratif visual.
 
 Selain itu, layanan internal memerlukan `REQUIRE_API_KEY=true`, yang berarti tidak ada agen yang dapat menggunakan endpoint API tanpa mengirimkan "Bearer Token" yang sah yang dihasilkan dari tab API Keys di Panel.
 
@@ -44,14 +44,14 @@ Masih di layar Tunnel yang baru dibuat, buka tab **Public Hostnames** dan tambah
 - **Subdomain:** `api`
 - **Domain:** `domainanda.com` (pilih domain nyata Anda)
 - **Service Type:** `HTTP`
-- **URL:** `127.0.0.1:20128` _(Port internal API)_
+- **URL:** `127.0.0.1:20133` _(Port internal API)_
 
 ### Rute 2: Panel Zero Trust (Tertutup)
 
 - **Subdomain:** `omniroute` atau `panel`
 - **Domain:** `domainanda.com`
 - **Service Type:** `HTTP`
-- **URL:** `127.0.0.1:20129` _(Port internal App/Visual)_
+- **URL:** `127.0.0.1:20133` _(Port internal App/Visual)_
 
 Pada titik ini, konektivitas "fisik" telah terselesaikan. Sekarang kita akan benar-benar mengamankannya.
 
@@ -70,7 +70,7 @@ Tidak ada kata sandi lokal yang lebih baik dalam melindungi panel Anda selain me
 7. Di **Include**, pada selektor "Selector" pilih `Emails` dan masukkan email Anda, misalnya `admin@domainanda.com`.
 8. Simpan (`Add application`).
 
-> **Apa yang terjadi:** Jika Anda mencoba membuka `omniroute.domainanda.com`, Anda tidak akan langsung masuk ke aplikasi OmniRoute! Anda akan disambut halaman Cloudflare yang meminta Anda memasukkan email. Hanya jika email yang Anda masukkan cocok, Anda akan menerima kode sementara 6 digit melalui Outlook/Gmail yang membuka akses ke terowongan menuju port `20129`.
+> **Apa yang terjadi:** Jika Anda mencoba membuka `omniroute.domainanda.com`, Anda tidak akan langsung masuk ke aplikasi OmniRoute! Anda akan disambut halaman Cloudflare yang meminta Anda memasukkan email. Hanya jika email yang Anda masukkan cocok, Anda akan menerima kode sementara 6 digit melalui Outlook/Gmail yang membuka akses ke terowongan menuju port `20133`.
 
 ---
 

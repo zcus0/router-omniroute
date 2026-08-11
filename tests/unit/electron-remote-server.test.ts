@@ -48,23 +48,23 @@ describe("resolveRemoteServerUrl precedence", () => {
   it("prefers OMNIROUTE_REMOTE_URL env var over the persisted prefs file", () => {
     withTempDir((dir) => {
       const prefsPath = join(dir, "electron-preferences.json");
-      writeRemoteServerUrl(prefsPath, "http://from-prefs:20128");
+      writeRemoteServerUrl(prefsPath, "http://from-prefs:20133");
 
       const result = resolveRemoteServerUrl({
-        env: { OMNIROUTE_REMOTE_URL: "http://from-env:20128" },
+        env: { OMNIROUTE_REMOTE_URL: "http://from-env:20133" },
         prefsPath,
       });
-      assert.equal(result, "http://from-env:20128");
+      assert.equal(result, "http://from-env:20133");
     });
   });
 
   it("falls back to the persisted prefs file when no env var is set", () => {
     withTempDir((dir) => {
       const prefsPath = join(dir, "electron-preferences.json");
-      writeRemoteServerUrl(prefsPath, "http://localhost:20128");
+      writeRemoteServerUrl(prefsPath, "http://localhost:20133");
 
       const result = resolveRemoteServerUrl({ env: {}, prefsPath });
-      assert.equal(result, "http://localhost:20128");
+      assert.equal(result, "http://localhost:20133");
     });
   });
 
@@ -72,10 +72,10 @@ describe("resolveRemoteServerUrl precedence", () => {
     withTempDir((dir) => {
       const prefsPath = join(dir, "electron-preferences.json");
       const result = resolveRemoteServerUrl({
-        env: { OMNIROUTE_REMOTE_URL: "http://localhost:20128/" },
+        env: { OMNIROUTE_REMOTE_URL: "http://localhost:20133/" },
         prefsPath,
       });
-      assert.equal(result, "http://localhost:20128");
+      assert.equal(result, "http://localhost:20133");
     });
   });
 
@@ -109,7 +109,7 @@ describe("resolveRemoteServerUrl precedence", () => {
 
 describe("isValidHttpUrl", () => {
   it("accepts http and https", () => {
-    assert.equal(isValidHttpUrl("http://localhost:20128"), true);
+    assert.equal(isValidHttpUrl("http://localhost:20133"), true);
     assert.equal(isValidHttpUrl("https://omniroute.example.com"), true);
   });
 
@@ -125,15 +125,15 @@ describe("remoteServerPreferences read/write", () => {
   it("round-trips a URL through write then read", () => {
     withTempDir((dir) => {
       const prefsPath = join(dir, "electron-preferences.json");
-      writeRemoteServerUrl(prefsPath, "http://localhost:20128");
-      assert.deepEqual(readPreferences(prefsPath), { remoteServerUrl: "http://localhost:20128" });
+      writeRemoteServerUrl(prefsPath, "http://localhost:20133");
+      assert.deepEqual(readPreferences(prefsPath), { remoteServerUrl: "http://localhost:20133" });
     });
   });
 
   it("clearing with null removes the preference", () => {
     withTempDir((dir) => {
       const prefsPath = join(dir, "electron-preferences.json");
-      writeRemoteServerUrl(prefsPath, "http://localhost:20128");
+      writeRemoteServerUrl(prefsPath, "http://localhost:20133");
       writeRemoteServerUrl(prefsPath, null);
       assert.deepEqual(readPreferences(prefsPath), { remoteServerUrl: null });
     });
@@ -142,9 +142,9 @@ describe("remoteServerPreferences read/write", () => {
   it("creates the parent directory if it does not exist yet", () => {
     withTempDir((dir) => {
       const prefsPath = join(dir, "nested", "deep", "electron-preferences.json");
-      assert.doesNotThrow(() => writeRemoteServerUrl(prefsPath, "http://localhost:20128"));
+      assert.doesNotThrow(() => writeRemoteServerUrl(prefsPath, "http://localhost:20133"));
       assert.equal(existsSync(prefsPath), true);
-      assert.deepEqual(readPreferences(prefsPath), { remoteServerUrl: "http://localhost:20128" });
+      assert.deepEqual(readPreferences(prefsPath), { remoteServerUrl: "http://localhost:20133" });
     });
   });
 

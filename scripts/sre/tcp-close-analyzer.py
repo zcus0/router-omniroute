@@ -31,7 +31,7 @@ container's OWN namespace via its PID instead:
 
     PID=$(podman inspect omniroute-dev --format '{{.State.Pid}}')
     sudo nsenter -t "$PID" -n tcpdump -i any -w /tmp/omniroute-capture.pcap \\
-        'host <omniroute-container-ip> and port 20128'
+        'host <omniroute-container-ip> and port 20133'
 
 Rootless alternative (NO sudo needed): a bare `nsenter -t $PID -n` fails
 with "Invalid argument" for a rootless container, because its network
@@ -43,7 +43,7 @@ way, no root at any point):
 
     NETNS=$(podman inspect omniroute-dev --format '{{.NetworkSettings.SandboxKey}}')
     podman unshare nsenter --net="$NETNS" -- \\
-        tcpdump -i any -w /tmp/omniroute-capture.pcap 'port 20128'
+        tcpdump -i any -w /tmp/omniroute-capture.pcap 'port 20133'
 
 No `sudo chmod` needed afterward either, since the file was never
 root-owned. This is also what
@@ -491,7 +491,7 @@ container's own network namespace via its PID:
 
     PID=$(podman inspect omniroute-dev --format '{{.State.Pid}}')
     sudo nsenter -t "$PID" -n tcpdump -i any -w /tmp/omniroute-capture.pcap \\
-        'host <omniroute-container-ip> and port 20128'
+        'host <omniroute-container-ip> and port 20133'
 
 Find the container IP with:
     podman inspect omniroute-dev --format '{{.NetworkSettings.Networks}}'

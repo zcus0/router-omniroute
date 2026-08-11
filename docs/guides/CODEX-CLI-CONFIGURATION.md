@@ -25,7 +25,7 @@ tool_output_token_limit        = 32768    # history storage cap per tool call
 
 [model_providers.omniroute]
 name                 = "OmniRoute"
-base_url             = "http://<YOUR_HOST>:20128/v1"
+base_url             = "http://<YOUR_HOST>:20133/v1"
 env_key              = "OMNIROUTE_API_KEY"
 requires_openai_auth = false
 wire_api             = "responses"
@@ -69,9 +69,9 @@ Use a real key instead when your OmniRoute server is protected or remote.
 >
 > | Access        | URL                           |
 > | ------------- | ----------------------------- |
-> | Local network | `http://192.168.0.1:20128/v1` |
-> | Tailscale     | `http://100.x.x.x:20128/v1`   |
-> | Loopback      | `http://localhost:20128/v1`   |
+> | Local network | `http://192.168.0.1:20133/v1` |
+> | Tailscale     | `http://100.x.x.x:20133/v1`   |
+> | Loopback      | `http://localhost:20133/v1`   |
 
 ---
 
@@ -254,14 +254,14 @@ codex -p chat     # cx/gpt-5.5, no effort set (server default)
 If you run OmniRoute on a VPS, you can auto-generate profile files from the live model catalog:
 
 ```bash
-# From a VPS (uses local OmniRoute on port 20128)
+# From a VPS (uses local OmniRoute on port 20133)
 omniroute setup-codex
 
 # From any machine — point at your VPS
-omniroute setup-codex --remote http://100.x.x.x:20128 --api-key sk-xxx
+omniroute setup-codex --remote http://100.x.x.x:20133 --api-key sk-xxx
 
 # Preview without writing files
-omniroute setup-codex --remote http://100.x.x.x:20128 --dry-run
+omniroute setup-codex --remote http://100.x.x.x:20133 --dry-run
 
 # Only generate GLM and Kimi profiles
 omniroute setup-codex --only glm,kimi
@@ -281,14 +281,14 @@ OmniRoute can also **auto-sync** these same profile files after a successful pro
 Health-checks your OmniRoute instance before launching Codex:
 
 ```bash
-# Launch against local OmniRoute (default port 20128)
+# Launch against local OmniRoute (default port 20133)
 omniroute launch-codex
 
 # Launch with a specific profile
 omniroute launch-codex --profile kimi-k27
 
 # Launch against a remote VPS
-omniroute launch-codex --remote http://100.x.x.x:20128/v1 --api-key sk-xxx
+omniroute launch-codex --remote http://100.x.x.x:20133/v1 --api-key sk-xxx
 
 # Pass extra args to codex
 omniroute launch-codex --profile glm52 -- --yolo "fix this bug"
@@ -328,7 +328,7 @@ service_tier = "fast"   # "fast" | "flex"
 
 ```toml
 [model_providers.omniroute]
-base_url             = "http://100.x.x.x:20128/v1"
+base_url             = "http://100.x.x.x:20133/v1"
 env_key              = "OMNIROUTE_API_KEY"
 requires_openai_auth = false
 
@@ -362,11 +362,11 @@ region  = "us-east-1"
 
 ```toml
 [model_providers.omniroute-main]
-base_url = "http://192.168.0.1:20128/v1"
+base_url = "http://192.168.0.1:20133/v1"
 env_key  = "OMNIROUTE_API_KEY"
 
 [model_providers.omniroute-tailscale]
-base_url = "http://100.x.x.x:20128/v1"
+base_url = "http://100.x.x.x:20133/v1"
 env_key  = "OMNIROUTE_API_KEY"
 ```
 

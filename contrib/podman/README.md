@@ -66,7 +66,7 @@ systemctl --user start omniroute
 
 ```bash
 systemctl --user status omniroute
-curl http://localhost:20128/v1/models
+curl http://localhost:20133/v1/models
 ```
 
 To follow logs:
@@ -168,7 +168,7 @@ podman volume create omniroute-data
 podman run -d --name omniroute \
   --env-file .env \
   -e DATA_DIR=/app/data \
-  -p 20128:20128 \
+  -p 20133:20133 \
   -v omniroute-data:/app/data \
   docker.io/diegosouzapw/omniroute:latest
 ```

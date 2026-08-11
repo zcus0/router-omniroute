@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "Version",
     "versionHint": "Geben Sie „latest“ oder eine bestimmte Version ein (zum Beispiel 1.2.3).",
     "servicePort": "Port",
-    "servicePortHint": "OmniRoute und 9Router müssen unterschiedliche Ports verwenden. Der Standardport für 9Router ist 20130.",
+    "servicePortHint": "OmniRoute und 9Router müssen unterschiedliche Ports verwenden. Der Standardport für 9Router ist 20133.",
     "installationFailed": "Installation fehlgeschlagen (HTTP {status})",
     "installationSucceeded": "9Router erfolgreich installiert. Wird gestartet…",
     "networkInstallFailed": "Netzwerkfehler — Installationsendpunkt konnte nicht erreicht werden",

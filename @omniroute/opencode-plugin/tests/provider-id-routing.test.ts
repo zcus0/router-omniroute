@@ -63,7 +63,7 @@ test("#6859: server-facing model id/providerID must resolve to the unprefixed pr
   // case for OmniRoute's catalog) mapped with the server-facing id.
   const model = mapRawModelToModelV2(
     { id: "claude-opus-4-7" },
-    { providerId: resolved.omnirouteProviderId, baseURL: "http://localhost:20128" }
+    { providerId: resolved.omnirouteProviderId, baseURL: "http://localhost:20133" }
   );
 
   assert.equal(model.providerID, "omniroute");

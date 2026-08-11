@@ -22,7 +22,7 @@ Progressive Web App zamienia webowy dashboard OmniRoute w coś, co wygląda i dz
 
 ### Android (Chrome)
 
-1. Otwórz dashboard OmniRoute w Chrome: `http://YOUR_IP:20128`
+1. Otwórz dashboard OmniRoute w Chrome: `http://YOUR_IP:20133`
 2. Chrome automatycznie pokaże baner **"Add OmniRoute to Home screen"**, albo:
    - Stuknij menu **⋮** (trzy kropki) → **"Add to Home screen"** lub **"Install app"**
 3. Potwierdź monity
@@ -30,7 +30,7 @@ Progressive Web App zamienia webowy dashboard OmniRoute w coś, co wygląda i dz
 
 ### iOS (Safari)
 
-1. Otwórz dashboard OmniRoute w Safari: `http://YOUR_IP:20128`
+1. Otwórz dashboard OmniRoute w Safari: `http://YOUR_IP:20133`
 2. Stuknij przycisk **Share** (kwadrat ze strzałką)
 3. Przewiń w dół i stuknij **"Add to Home Screen"**
 4. Nadaj nazwę (domyślnie „OmniRoute”) i stuknij **Add**
@@ -145,7 +145,7 @@ Znajduje się w `src/shared/components/PwaRegister.tsx`. Ten komponent kliencki:
 Przy uruchamianiu OmniRoute na Androidzie przez Termux PWA działa bezproblemowo:
 
 1. Uruchom OmniRoute w Termux: `npx omniroute`
-2. Otwórz Chrome na tym samym telefonie: `http://localhost:20128`
+2. Otwórz Chrome na tym samym telefonie: `http://localhost:20133`
 3. Zainstaluj PWA przez "Add to Home Screen"
 4. PWA łączy się z lokalnym serwerem Termux — wszystko działa na urządzeniu
 
@@ -155,7 +155,7 @@ Ta kombinacja oznacza, że telefon z Androidem jest jednocześnie **serwerem** (
 
 Zainstaluj PWA na dowolnym urządzeniu, które ma dostęp przeglądarkowy do serwera OmniRoute:
 
-- **Inny telefon/tablet**: przejdź do `http://PHONE_IP:20128` i zainstaluj PWA
+- **Inny telefon/tablet**: przejdź do `http://PHONE_IP:20133` i zainstaluj PWA
 - **Laptop**: otwórz Chrome/Edge i zainstaluj jako desktopowe PWA
 - **Smart TV z przeglądarką**: otwórz dashboard na pełnym ekranie
 

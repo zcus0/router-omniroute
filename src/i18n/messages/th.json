@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "เวอร์ชัน",
     "versionHint": "ป้อน “latest” หรือเวอร์ชันที่ระบุ (ตัวอย่างเช่น 1.2.3)",
     "servicePort": "พอร์ต",
-    "servicePortHint": "OmniRoute และ 9Router ต้องใช้พอร์ตที่ต่างกัน พอร์ตเริ่มต้นของ 9Router คือ 20130",
+    "servicePortHint": "OmniRoute และ 9Router ต้องใช้พอร์ตที่ต่างกัน พอร์ตเริ่มต้นของ 9Router คือ 20133",
     "installationFailed": "การติดตั้งล้มเหลว (HTTP {status})",
     "installationSucceeded": "ติดตั้ง 9Router สำเร็จแล้ว กำลังเริ่มทำงาน…",
     "networkInstallFailed": "ข้อผิดพลาดของเครือข่าย — ไม่สามารถเข้าถึงปลายทางการติดตั้งได้",

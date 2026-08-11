@@ -39,7 +39,7 @@ test("grok-cli poll does not require a PKCE code verifier", async () => {
     );
   }) as typeof fetch;
 
-  const request = new Request("http://localhost:20128/api/oauth/grok-cli/poll", {
+  const request = new Request("http://localhost:20133/api/oauth/grok-cli/poll", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ deviceCode: "opaque-device-code" }),

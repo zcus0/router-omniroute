@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "Version",
     "versionHint": "Ilagay ang “latest” o isang partikular na bersyon (halimbawa, 1.2.3).",
     "servicePort": "Port",
-    "servicePortHint": "Dapat gumamit ng magkaibang port ang OmniRoute at 9Router. Ang default na port ng 9Router ay 20130.",
+    "servicePortHint": "Dapat gumamit ng magkaibang port ang OmniRoute at 9Router. Ang default na port ng 9Router ay 20133.",
     "installationFailed": "Bigo ang pag-install (HTTP {status})",
     "installationSucceeded": "Matagumpay na na-install ang 9Router. Nagsisimula na…",
     "networkInstallFailed": "Error sa network — hindi maabot ang install endpoint",

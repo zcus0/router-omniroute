@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "பதிப்பு",
     "versionHint": "“latest” அல்லது ஒரு குறிப்பிட்ட பதிப்பை உள்ளிடவும் (எடுத்துக்காட்டாக, 1.2.3).",
     "servicePort": "போர்ட்",
-    "servicePortHint": "OmniRoute மற்றும் 9Router ஆகியவை வெவ்வேறு போர்ட்களைப் பயன்படுத்த வேண்டும். இயல்புநிலை 9Router போர்ட் 20130 ஆகும்.",
+    "servicePortHint": "OmniRoute மற்றும் 9Router ஆகியவை வெவ்வேறு போர்ட்களைப் பயன்படுத்த வேண்டும். இயல்புநிலை 9Router போர்ட் 20133 ஆகும்.",
     "installationFailed": "நிறுவல் தோல்வியடைந்தது (HTTP {status})",
     "installationSucceeded": "9Router வெற்றிகரமாக நிறுவப்பட்டது. தொடங்குகிறது…",
     "networkInstallFailed": "பிணையப் பிழை — நிறுவல் இறுதிப்புள்ளியை அடைய முடியவில்லை",

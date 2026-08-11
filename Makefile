@@ -11,7 +11,7 @@ help: ## Show this help
 install: ## Install dependencies (auto-generates .env from .env.example)
 	npm install
 
-dev: ## Dev server at http://localhost:20128
+dev: ## Dev server at http://localhost:20133
 	npm run dev
 
 start: ## Production server (requires a prior build)

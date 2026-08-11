@@ -8,7 +8,7 @@
 const axios = require('axios');
 
 // Your local OmniRoute server — started with: npx omniroute
-const API_URL = 'http://localhost:20128/v1/chat/completions';
+const API_URL = 'http://localhost:20133/v1/chat/completions';
 
 const headers = {
   'Content-Type': 'application/json',

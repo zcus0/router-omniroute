@@ -52,8 +52,8 @@ your laptop                              remote OmniRoute (VPS)
 
 ```bash
 omniroute connect 192.168.0.15
-# Management password for http://192.168.0.15:20128: ********
-# ✔ Connected to http://192.168.0.15:20128 — context '192.168.0.15' (scope: admin)
+# Management password for http://192.168.0.15:20133: ********
+# ✔ Connected to http://192.168.0.15:20133 — context '192.168.0.15' (scope: admin)
 ```
 
 The password flow mints an **admin** token by default (you hold the password, so
@@ -135,7 +135,7 @@ npx omniroute login antigravity
 #   ↳ opens the Google consent, captures the callback on a local loopback port,
 #     exchanges it, and POSTs the credential to the active context:
 #
-#   Antigravity connected on http://192.168.0.15:20128 (connection abc123).
+#   Antigravity connected on http://192.168.0.15:20133 (connection abc123).
 #   Nothing to paste — you can close this terminal.
 ```
 
@@ -174,12 +174,12 @@ loopback callback resolves back to the server through the tunnel:
 
 ```bash
 # On your LOCAL machine:
-ssh -L 20128:127.0.0.1:20128 user@your-vps
-# then open http://localhost:20128 in your LOCAL browser and connect Antigravity
-# normally — the 127.0.0.1:20128/callback redirect now reaches the VPS via SSH.
+ssh -L 20133:127.0.0.1:20133 user@your-vps
+# then open http://localhost:20133 in your LOCAL browser and connect Antigravity
+# normally — the 127.0.0.1:20133/callback redirect now reaches the VPS via SSH.
 ```
 
-Because you reach the dashboard as `localhost:20128`, the Google consent
+Because you reach the dashboard as `localhost:20133`, the Google consent
 completes and the callback is delivered to the server through the same tunnel —
 no blob needed. Keep the tunnel open until the connection shows as active.
 
@@ -207,7 +207,7 @@ provider always sends the browser back to the same hardcoded address:
 
 `localhost` there means **the machine running the browser**, while OmniRoute's PKCE
 callback server listens on the **server's** loopback. Open the dashboard at a LAN
-address like `http://192.168.0.15:20128` and the two never meet: the authorization
+address like `http://192.168.0.15:20133` and the two never meet: the authorization
 code is delivered to your own laptop's `localhost:1455`, where nothing is listening,
 and the provider fails the sign-in without surfacing an error.
 
@@ -218,19 +218,19 @@ instead of letting the login fail silently (#8046).
 
 ```bash
 # On the machine running the BROWSER:
-ssh -L 20128:127.0.0.1:20128 -L 1455:127.0.0.1:1455 <user>@192.168.0.15
-# then browse to http://localhost:20128 and connect Codex from there
+ssh -L 20133:127.0.0.1:20133 -L 1455:127.0.0.1:1455 <user>@192.168.0.15
+# then browse to http://localhost:20133 and connect Codex from there
 ```
 
 Two forwards are required, and forwarding only one still fails:
 
-- **`20128`** (the dashboard port) makes the origin true-localhost, which is what
+- **`20133`** (the dashboard port) makes the origin true-localhost, which is what
   makes OmniRoute start the PKCE callback server at all — a LAN origin never
   reaches that branch.
 - **`1455`** (the provider's fixed callback port) is where the browser is sent back
   to; it has to tunnel through to the server's loopback.
 
-Swap `1455` for `56121`/`56122` when connecting xAI or Grok CLI, and `20128` for
+Swap `1455` for `56121`/`56122` when connecting xAI or Grok CLI, and `20133` for
 your actual dashboard port. Keep the tunnel open until the connection shows as
 active.
 
@@ -300,7 +300,7 @@ context, or `--remote <url> --api-key <key>`):
 
 ```bash
 # OpenCode (openai-compatible provider, all catalog models, remote VPS)
-omniroute setup-opencode --remote http://192.168.0.15:20128 --api-key oma_live_xxx
+omniroute setup-opencode --remote http://192.168.0.15:20133 --api-key oma_live_xxx
 omniroute setup-opencode --only glm,kimi        # keep only matching models
 opencode -m omniroute/glm/glm-5.2 "..."          # export OMNIROUTE_API_KEY first
 ```
@@ -325,8 +325,8 @@ omniroute contexts current         # the active server, auth status, scope
 
 ```text
   | Name    | Base URL                  | Auth  | Scope | Description
-● | vps     | http://100.67.86.91:20128 | token | admin | Remote OmniRoute (…)
-  | default | http://localhost:20128    | ✗     |       |
+● | vps     | http://100.67.86.91:20133 | token | admin | Remote OmniRoute (…)
+  | default | http://localhost:20133    | ✗     |       |
 ```
 
 **Switch servers** — every subsequent command follows the active context:
@@ -342,7 +342,7 @@ omniroute tokens list              #   (runs against the local server)
 **Add a context manually** (instead of `connect`), inspect, or rename:
 
 ```bash
-omniroute contexts add staging --url https://staging.example.com:20128 \
+omniroute contexts add staging --url https://staging.example.com:20133 \
   --access-token oma_live_xxxx --scope write --description "staging box"
 omniroute contexts show staging    # full details for one context
 omniroute contexts rename staging stg

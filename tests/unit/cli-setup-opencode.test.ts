@@ -72,7 +72,7 @@ describe("omniroute setup opencode", () => {
     const r = await runSetupOpenCodeCommand({
       configDir: CONFIG_DIR,
       // Commander turns `--base-url` into `baseUrl` — the runner must accept it.
-      baseUrl: "http://10.0.0.5:20128",
+      baseUrl: "http://10.0.0.5:20133",
       nonInteractive: true,
     });
     assert.equal(r.exitCode, 0);
@@ -89,7 +89,7 @@ describe("omniroute setup opencode", () => {
     assert.equal(options.providerId, "omniroute");
     assert.equal(
       options.baseURL,
-      "http://10.0.0.5:20128",
+      "http://10.0.0.5:20133",
       "--base-url flag must reach the registered entry"
     );
   });
@@ -97,7 +97,7 @@ describe("omniroute setup opencode", () => {
   it("is idempotent: re-running updates the entry in place instead of duplicating it", async () => {
     const r = await runSetupOpenCodeCommand({
       configDir: CONFIG_DIR,
-      baseUrl: "http://10.0.0.9:20128",
+      baseUrl: "http://10.0.0.9:20133",
       nonInteractive: true,
     });
     assert.equal(r.exitCode, 0);
@@ -110,7 +110,7 @@ describe("omniroute setup opencode", () => {
     assert.equal(omniEntries.length, 1, "re-run must not duplicate the entry");
     assert.equal(
       omniEntries[0][1].baseURL,
-      "http://10.0.0.9:20128",
+      "http://10.0.0.9:20133",
       "re-run updates baseURL in place"
     );
   });

@@ -37,7 +37,7 @@ lastUpdated: 2026-06-28
 - `@omniroute/open-sse` → `open-sse/index.ts`
 - `@omniroute/open-sse/*` → `open-sse/*`
 
-預設 HTTP 埠：**`20128`**（API 與儀表板共用同一個程序。資料
+預設 HTTP 埠：**`20133`**（API 與儀表板共用同一個程序。資料
 目錄由 `DATA_DIR` 環境變數指定，預設為 `~/.omniroute/`）。
 
 ---

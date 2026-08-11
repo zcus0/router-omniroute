@@ -110,14 +110,14 @@ Filtr `status` w `GET /api/plugins` przyjmuje jedną z wartości
 ### Lista zainstalowanych wtyczek
 
 ```bash
-curl http://localhost:20128/api/plugins \
+curl http://localhost:20133/api/plugins \
   -H "Cookie: auth_token=..."
 ```
 
 ### Instalacja ze ścieżki lokalnej
 
 ```bash
-curl -X POST http://localhost:20128/api/plugins \
+curl -X POST http://localhost:20133/api/plugins \
   -H "Cookie: auth_token=..." \
   -H "Content-Type: application/json" \
   -d '{ "path": "/absolute/path/to/my-plugin" }'
@@ -131,14 +131,14 @@ wierszem zainstalowanej wtyczki.
 ### Przeglądanie marketplace
 
 ```bash
-curl http://localhost:20128/api/plugins/marketplace \
+curl http://localhost:20133/api/plugins/marketplace \
   -H "Cookie: auth_token=..."
 ```
 
 ### Aktualizacja konfiguracji wtyczki
 
 ```bash
-curl -X PUT http://localhost:20128/api/plugins/my-plugin/config \
+curl -X PUT http://localhost:20133/api/plugins/my-plugin/config \
   -H "Cookie: auth_token=..." \
   -H "Content-Type: application/json" \
   -d '{ "config": { "level": "debug", "maxItems": 100 } }'

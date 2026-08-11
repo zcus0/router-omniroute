@@ -52,7 +52,7 @@ obsługiwać każdy sidecar osobno.
 | `ts`        | `in-process` | —              | `ts` (native)        | —             | —            |
 | `bifrost`   | `external`¹  | —¹             | `bifrost` / `auto`   | `/health`     | —            |
 | `cliproxy`  | `supervised` | `cliproxy`     | — (provider)         | `/v1/models`  | 8317         |
-| `9router`   | `supervised` | `9router`      | — (provider)         | `/api/health` | 20130        |
+| `9router`   | `supervised` | `9router`      | — (provider)         | `/api/health` | 20133        |
 | `vibeproxy` | `external`   | —              | — (provider adapter) | `/v1/models`  | —            |
 
 ¹ Promocja Bifrost do osadzonej usługi `supervised` (instalowalnej/uruchamialnej

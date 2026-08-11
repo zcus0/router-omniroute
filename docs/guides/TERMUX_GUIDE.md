@@ -54,7 +54,7 @@ npx omniroute
 The dashboard listens on:
 
 ```text
-http://localhost:20128
+http://localhost:20133
 ```
 
 Open that URL in the Android browser. If you run clients inside Termux, use the same host and port as the OpenAI-compatible base URL.
@@ -98,13 +98,13 @@ ip addr show wlan0
 Then open the dashboard from another device:
 
 ```text
-http://PHONE_IP:20128
+http://PHONE_IP:20133
 ```
 
 For example:
 
 ```text
-http://192.168.1.50:20128
+http://192.168.1.50:20133
 ```
 
 Keep the phone and client on the same trusted network. If you expose OmniRoute outside the phone, enable API keys and dashboard authentication.
@@ -171,7 +171,7 @@ npx -y omniroute@latest
 Check what is listening on the default port:
 
 ```bash
-ss -ltnp | grep 20128
+ss -ltnp | grep 20133
 ```
 
 Stop the old process:
@@ -185,7 +185,7 @@ pkill -f omniroute
 Verify both devices are on the same WiFi network, then test from Termux:
 
 ```bash
-curl http://localhost:20128
+curl http://localhost:20133
 ```
 
 If local access works but LAN access does not, check Android hotspot/WiFi isolation and any firewall or VPN profile on the phone.

@@ -52,7 +52,7 @@ describe("syncServiceModels", () => {
     ];
     globalThis.fetch = makeFetch(200, { data: models }) as typeof fetch;
 
-    const count = await syncServiceModels("tool-success", "http://127.0.0.1:20130", "nr_test");
+    const count = await syncServiceModels("tool-success", "http://127.0.0.1:20133", "nr_test");
 
     assert.equal(count, 2);
     const stored = getServiceModels("tool-success");
@@ -71,7 +71,7 @@ describe("syncServiceModels", () => {
       ],
     }) as typeof fetch;
 
-    await syncServiceModels("9router-prefix-test", "http://127.0.0.1:20130", "nr_test");
+    await syncServiceModels("9router-prefix-test", "http://127.0.0.1:20133", "nr_test");
 
     const stored = getServiceModels("9router-prefix-test");
     const available = stored.filter((m) => m.available !== false);
@@ -93,7 +93,7 @@ describe("syncServiceModels", () => {
       data: [{ id: "9router/cx/gpt-5-mini", object: "model" }],
     }) as typeof fetch;
 
-    await syncServiceModels("9router", "http://127.0.0.1:20130", "nr_test");
+    await syncServiceModels("9router", "http://127.0.0.1:20133", "nr_test");
 
     const stored = getServiceModels("9router");
     const available = stored.filter((m) => m.available !== false);
@@ -110,7 +110,7 @@ describe("syncServiceModels", () => {
       data: [{ id: "cx/gpt-5-mini" }, { id: "auto/sonnet" }],
     }) as typeof fetch;
 
-    await syncServiceModels("9router-getmodels-test", "http://127.0.0.1:20130", "nr_test");
+    await syncServiceModels("9router-getmodels-test", "http://127.0.0.1:20133", "nr_test");
 
     const stored = getServiceModels("9router-getmodels-test");
     assert.ok(
@@ -123,7 +123,7 @@ describe("syncServiceModels", () => {
     const models = [{ id: "9r/model-a" }, { id: "9r/model-b" }];
     globalThis.fetch = makeFetch(200, models) as typeof fetch;
 
-    const count = await syncServiceModels("tool-arr", "http://127.0.0.1:20130", "nr_test");
+    const count = await syncServiceModels("tool-arr", "http://127.0.0.1:20133", "nr_test");
 
     assert.equal(count, 2);
   });
@@ -133,7 +133,7 @@ describe("syncServiceModels", () => {
       data: [{ id: "valid" }, { name: "no-id" }, null, 42],
     }) as typeof fetch;
 
-    const count = await syncServiceModels("9router", "http://127.0.0.1:20130", "nr_test");
+    const count = await syncServiceModels("9router", "http://127.0.0.1:20133", "nr_test");
 
     assert.equal(count, 1);
   });
@@ -141,7 +141,7 @@ describe("syncServiceModels", () => {
   it("returns -1 on non-2xx without throwing", async () => {
     globalThis.fetch = makeFetch(503, { error: "unavailable" }) as typeof fetch;
 
-    const count = await syncServiceModels("9router", "http://127.0.0.1:20130", "nr_test");
+    const count = await syncServiceModels("9router", "http://127.0.0.1:20133", "nr_test");
 
     assert.equal(count, -1);
   });
@@ -151,7 +151,7 @@ describe("syncServiceModels", () => {
       throw new Error("ECONNREFUSED");
     };
 
-    const count = await syncServiceModels("9router", "http://127.0.0.1:20130", "nr_test");
+    const count = await syncServiceModels("9router", "http://127.0.0.1:20133", "nr_test");
 
     assert.equal(count, -1);
   });
@@ -163,8 +163,8 @@ describe("scheduleServiceModelSync", () => {
     globalThis.fetch = makeFetch(200, { data: [{ id: "m1" }] }) as typeof fetch;
 
     assert.doesNotThrow(() => {
-      scheduleServiceModelSync("9router", "http://127.0.0.1:20130", "nr_test", 60_000);
-      scheduleServiceModelSync("9router", "http://127.0.0.1:20130", "nr_test", 60_000);
+      scheduleServiceModelSync("9router", "http://127.0.0.1:20133", "nr_test", 60_000);
+      scheduleServiceModelSync("9router", "http://127.0.0.1:20133", "nr_test", 60_000);
     });
   });
 
@@ -175,7 +175,7 @@ describe("scheduleServiceModelSync", () => {
       return new Response(JSON.stringify({ data: [] }), { status: 200 });
     };
 
-    scheduleServiceModelSync("9router", "http://127.0.0.1:20130", "nr_test", 60_000);
+    scheduleServiceModelSync("9router", "http://127.0.0.1:20133", "nr_test", 60_000);
 
     // Yield to the microtask queue so the immediate async sync can run.
     await new Promise((resolve) => setImmediate(resolve));
@@ -193,7 +193,7 @@ describe("stopServiceModelSync", () => {
   it("clears the timer after scheduling", async () => {
     globalThis.fetch = makeFetch(200, { data: [] }) as typeof fetch;
 
-    scheduleServiceModelSync("9router", "http://127.0.0.1:20130", "nr_test", 60_000);
+    scheduleServiceModelSync("9router", "http://127.0.0.1:20133", "nr_test", 60_000);
     stopServiceModelSync("9router");
 
     // Calling stop again after clear should be a no-op (no double-clear error).

@@ -74,7 +74,7 @@ const readAuthFile = async () => {
 // ── Check if a base_url points to OmniRoute ──────────────────────────────
 const isOmniRouteUrl = (baseUrl) => {
   if (!baseUrl) return false;
-  return baseUrl.includes(":20128") || baseUrl.includes(":3000") || baseUrl.includes("omniroute");
+  return baseUrl.includes(":20133") || baseUrl.includes(":3000") || baseUrl.includes("omniroute");
 };
 
 // ── Check if OmniRoute is configured ─────────────────────────────────────

@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "সংস্করণ",
     "versionHint": "“latest” অথবা একটি নির্দিষ্ট সংস্করণ লিখুন (উদাহরণস্বরূপ, 1.2.3)।",
     "servicePort": "পোর্ট",
-    "servicePortHint": "OmniRoute এবং 9Router-এর অবশ্যই আলাদা পোর্ট ব্যবহার করতে হবে। 9Router-এর ডিফল্ট পোর্ট হলো 20130।",
+    "servicePortHint": "OmniRoute এবং 9Router-এর অবশ্যই আলাদা পোর্ট ব্যবহার করতে হবে। 9Router-এর ডিফল্ট পোর্ট হলো 20133।",
     "installationFailed": "ইনস্টলেশন ব্যর্থ হয়েছে (HTTP {status})",
     "installationSucceeded": "9Router সফলভাবে ইনস্টল হয়েছে। চালু হচ্ছে…",
     "networkInstallFailed": "নেটওয়ার্ক ত্রুটি — ইনস্টল এন্ডপয়েন্টে পৌঁছানো যায়নি",

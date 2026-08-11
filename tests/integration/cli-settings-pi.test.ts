@@ -76,7 +76,7 @@ test("pi-settings POST: 400 when model is missing", async () => {
     new Request("http://localhost/api/cli-tools/pi-settings", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ baseUrl: "http://localhost:20128", apiKey: "sk-test" }),
+      body: JSON.stringify({ baseUrl: "http://localhost:20133", apiKey: "sk-test" }),
     })
   );
   assert.equal(res.status, 400, `Expected 400, got ${res.status}`);
@@ -95,7 +95,7 @@ test("pi-settings POST: writes config.json with valid body", async () => {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          baseUrl: "http://localhost:20128",
+          baseUrl: "http://localhost:20133",
           apiKey: "sk-test-pi-key",
           model: "gpt-5.4-mini",
         }),
@@ -112,7 +112,7 @@ test("pi-settings POST: writes config.json with valid body", async () => {
       if (fs.existsSync(configPath)) {
         const written = JSON.parse(fs.readFileSync(configPath, "utf-8"));
         assert.equal(written._managedBy, "omniroute");
-        assert.ok(written.baseUrl.includes("localhost:20128"));
+        assert.ok(written.baseUrl.includes("localhost:20133"));
         assert.equal(written.model, "gpt-5.4-mini");
       }
     }
@@ -136,7 +136,7 @@ test("pi-settings DELETE: removes OmniRoute fields from existing config", async 
       path.join(piDir, "config.json"),
       JSON.stringify({
         _managedBy: "omniroute",
-        baseUrl: "http://localhost:20128",
+        baseUrl: "http://localhost:20133",
         apiKey: "sk-test",
         model: "gpt-5",
       })

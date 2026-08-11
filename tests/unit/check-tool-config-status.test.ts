@@ -33,7 +33,7 @@ async function writeCodexConfig(opts: {
   const configPath = path.join(tmpDir, "config.toml");
 
   const tomlContent = opts.hasOmniRoute
-    ? `[openai]\nbase_url = "http://localhost:20128/v1"\napi_key_env = "OPENAI_API_KEY"\n`
+    ? `[openai]\nbase_url = "http://localhost:20133/v1"\napi_key_env = "OPENAI_API_KEY"\n`
     : `[openai]\nbase_url = "https://api.openai.com/v1"\n`;
 
   await fs.writeFile(configPath, tomlContent, "utf-8");
@@ -55,7 +55,7 @@ async function writeCodexConfig(opts: {
 test("claude: returns 'configured' when ANTHROPIC_BASE_URL is set", async () => {
   const configPath = await writeTempFile(
     "settings.json",
-    JSON.stringify({ env: { ANTHROPIC_BASE_URL: "http://localhost:20128" } })
+    JSON.stringify({ env: { ANTHROPIC_BASE_URL: "http://localhost:20133" } })
   );
   const result = await checkToolConfigStatus("claude", configPath);
   assert.equal(result, "configured");
@@ -101,7 +101,7 @@ test("codex: returns 'not_configured' when TOML does not mention OmniRoute", asy
 test("hermes: returns 'configured' when config contains OmniRoute", async () => {
   const configPath = await writeTempFile(
     "hermes.toml",
-    `[openai]\nbase_url = "http://localhost:20128/v1"\n`
+    `[openai]\nbase_url = "http://localhost:20133/v1"\n`
   );
   const result = await checkToolConfigStatus("hermes", configPath);
   assert.equal(result, "configured");
@@ -121,7 +121,7 @@ test("hermes: returns 'not_configured' when config points elsewhere", async () =
 test("droid: returns 'configured' when JSON config contains sk_omniroute marker", async () => {
   const configPath = await writeTempFile(
     "droid.json",
-    JSON.stringify({ apiKey: "sk_omniroute_somekey", baseUrl: "http://localhost:20128/v1" })
+    JSON.stringify({ apiKey: "sk_omniroute_somekey", baseUrl: "http://localhost:20133/v1" })
   );
   const result = await checkToolConfigStatus("droid", configPath);
   assert.equal(result, "configured");
@@ -141,7 +141,7 @@ test("cline: returns 'configured' when openAiBaseUrl is set with openai provider
     "cline.json",
     JSON.stringify({
       actModeApiProvider: "openai",
-      openAiBaseUrl: "http://localhost:20128/v1",
+      openAiBaseUrl: "http://localhost:20133/v1",
     })
   );
   const result = await checkToolConfigStatus("cline", configPath);
@@ -168,7 +168,7 @@ test("qwen: returns 'configured' only for an OmniRoute-managed model entry", asy
           {
             id: "model-id",
             envKey: "OMNIROUTE_API_KEY",
-            baseUrl: "http://localhost:20128/v1",
+            baseUrl: "http://localhost:20133/v1",
           },
         ],
       },

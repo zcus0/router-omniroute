@@ -134,7 +134,7 @@ async function renderExpanded() {
         activeProviders={[]}
         modelMappings={{}}
         onModelMappingChange={() => {}}
-        baseUrl="http://localhost:20128"
+        baseUrl="http://localhost:20133"
         hasActiveProviders={false}
         apiKeys={[]}
         cloudEnabled={false}

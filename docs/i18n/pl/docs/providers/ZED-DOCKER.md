@@ -87,7 +87,7 @@ services:
       # - "${HOME}/Library/Application Support/Zed:/host-zed-config:ro"
     environment:
       # Future: ZED_CONFIG_PATH=/host-zed-config
-      PORT: "20128"
+      PORT: "20133"
 ```
 
 Uwaga: nadpisanie zmiennej środowiskowej `ZED_CONFIG_PATH` nie jest jeszcze zaimplementowane. Ten

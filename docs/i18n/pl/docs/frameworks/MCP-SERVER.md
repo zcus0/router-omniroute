@@ -21,7 +21,7 @@ omniroute --mcp
 Albo przez transport open-sse:
 
 ```bash
-# HTTP streamable transport (port 20130)
+# HTTP streamable transport (port 20133)
 omniroute --dev  # MCP auto-starts on /mcp endpoint
 ```
 
@@ -193,15 +193,15 @@ Skonfiguruj token integracji Notion w zakładce **Context Sources** w Endpoint d
 
 ```bash
 # Set token
-curl -X POST http://localhost:20128/api/settings/notion \
+curl -X POST http://localhost:20133/api/settings/notion \
   -H "Content-Type: application/json" \
   -d '{"token": "ntn_..."}'
 
 # Check status
-curl http://localhost:20128/api/settings/notion
+curl http://localhost:20133/api/settings/notion
 
 # Disconnect
-curl -X DELETE http://localhost:20128/api/settings/notion
+curl -X DELETE http://localhost:20133/api/settings/notion
 ```
 
 | Tool                         | Scopes         | Description                                                      |
@@ -342,7 +342,7 @@ istniejący łańcuch `meta`/env bez zmian. To NIE zmienia domyślnej wartości 
 
 | Variable                                | Default                            | Purpose                                                                                                       |
 | :-------------------------------------- | :--------------------------------- | :------------------------------------------------------------------------------------------------------------ |
-| `OMNIROUTE_BASE_URL`                    | `http://localhost:20128`           | Bazowy URL używany przez serwer MCP przy wywołaniach wewnętrznych API OmniRoute                               |
+| `OMNIROUTE_BASE_URL`                    | `http://localhost:20133`           | Bazowy URL używany przez serwer MCP przy wywołaniach wewnętrznych API OmniRoute                               |
 | `OMNIROUTE_API_KEY`                     | (empty)                            | Klucz API przekazywany jako `Authorization: Bearer` do wewnętrznych wywołań API                               |
 | `OMNIROUTE_MCP_ENFORCE_SCOPES`          | `false` (only `"true"` enables it) | Po włączeniu brakujące scope'y odmawiają wywołań tooli i logują `scope_denied:<reason>` w audycie             |
 | `OMNIROUTE_MCP_SCOPES`                  | (empty)                            | Lista scope'ów rozdzielona przecinkami uważanych domyślnie za „dostępne” (gdy caller nie podaje własnych)     |

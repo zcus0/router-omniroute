@@ -42,7 +42,7 @@ Aliasy ścieżek (`tsconfig.json`):
 - `@omniroute/open-sse` → `open-sse/index.ts`
 - `@omniroute/open-sse/*` → `open-sse/*`
 
-Domyślny port HTTP: **`20128`** (API i dashboard współdzielą ten sam proces). Katalog
+Domyślny port HTTP: **`20133`** (API i dashboard współdzielą ten sam proces). Katalog
 danych to zmienna środowiskowa `DATA_DIR`, domyślnie `~/.omniroute/`.
 
 ---

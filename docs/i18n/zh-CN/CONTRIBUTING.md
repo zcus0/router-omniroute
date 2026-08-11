@@ -39,8 +39,8 @@ echo "API_KEY_SECRET=$(openssl rand -hex 32)" >> .env
 
 | 变量                     | 开发环境默认值           | 说明               |
 | ------------------------ | ------------------------ | ------------------ |
-| `PORT`                   | `20128`                  | 服务器端口         |
-| `NEXT_PUBLIC_BASE_URL`   | `http://localhost:20128` | 前端 Base URL      |
+| `PORT`                   | `20133`                  | 服务器端口         |
+| `NEXT_PUBLIC_BASE_URL`   | `http://localhost:20133` | 前端 Base URL      |
 | `JWT_SECRET`             | （通过上方命令生成）     | JWT 签名密钥       |
 | `INITIAL_PASSWORD`       | `CHANGEME`               | 首次登录密码       |
 | `APP_LOG_LEVEL`          | `info`                   | 日志详细级别       |
@@ -70,7 +70,7 @@ npm run start
 npm run build:release   # rm -rf .build dist && build + 写入 dist/BUILD_SHA
 
 # 常用端口配置
-PORT=20128 NEXT_PUBLIC_BASE_URL=http://localhost:20128 npm run dev
+PORT=20133 NEXT_PUBLIC_BASE_URL=http://localhost:20133 npm run dev
 ```
 
 ### 构建产物布局
@@ -99,8 +99,8 @@ npm run build
 
 默认地址：
 
-- **控制台**：`http://localhost:20128/dashboard`
-- **API**：`http://localhost:20128/v1`
+- **控制台**：`http://localhost:20133/dashboard`
+- **API**：`http://localhost:20133/v1`
 
 ---
 

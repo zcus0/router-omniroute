@@ -21,7 +21,7 @@ omniroute --mcp
 Or via the open-sse transport:
 
 ```bash
-# HTTP streamable transport (port 20130)
+# HTTP streamable transport (port 20133)
 omniroute --dev  # MCP auto-starts on /mcp endpoint
 ```
 
@@ -193,15 +193,15 @@ Configure your Notion integration token from the **Context Sources** tab in the 
 
 ```bash
 # Set token
-curl -X POST http://localhost:20128/api/settings/notion \
+curl -X POST http://localhost:20133/api/settings/notion \
   -H "Content-Type: application/json" \
   -d '{"token": "ntn_..."}'
 
 # Check status
-curl http://localhost:20128/api/settings/notion
+curl http://localhost:20133/api/settings/notion
 
 # Disconnect
-curl -X DELETE http://localhost:20128/api/settings/notion
+curl -X DELETE http://localhost:20133/api/settings/notion
 ```
 
 | Tool                         | Scopes         | Description                                                    |
@@ -342,7 +342,7 @@ per-key path take precedence once it is. stdio has no per-caller identity (see
 
 | Variable                                | Default                            | Purpose                                                                                                                  |
 | :-------------------------------------- | :--------------------------------- | :----------------------------------------------------------------------------------------------------------------------- |
-| `OMNIROUTE_BASE_URL`                    | `http://localhost:20128`           | Base URL the MCP server uses when calling OmniRoute internal APIs                                                        |
+| `OMNIROUTE_BASE_URL`                    | `http://localhost:20133`           | Base URL the MCP server uses when calling OmniRoute internal APIs                                                        |
 | `OMNIROUTE_API_KEY`                     | (empty)                            | API key forwarded as `Authorization: Bearer` to internal API calls                                                       |
 | `OMNIROUTE_MCP_ENFORCE_SCOPES`          | `false` (only `"true"` enables it) | When enabled, missing scopes deny tool calls and log `scope_denied:<reason>` in audit log                                |
 | `OMNIROUTE_MCP_SCOPES`                  | (empty)                            | Comma-separated allowlist of scopes considered "available" by default (used when caller does not provide its own scopes) |

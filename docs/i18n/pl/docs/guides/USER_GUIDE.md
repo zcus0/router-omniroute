@@ -265,7 +265,7 @@ Cost: $0 forever!
 
 ```
 Settings → Models → Advanced:
-  OpenAI API Base URL: http://localhost:20128/v1
+  OpenAI API Base URL: http://localhost:20133/v1
   OpenAI API Key: [from omniroute dashboard]
   Model: cc/claude-opus-4-7
 ```
@@ -277,7 +277,7 @@ Edytuj `~/.claude/settings.json`:
 ```json
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "http://localhost:20128",
+    "ANTHROPIC_BASE_URL": "http://localhost:20133",
     "ANTHROPIC_AUTH_TOKEN": "your-omniroute-api-key"
   }
 }
@@ -288,7 +288,7 @@ Użyj tutaj root endpointu zgodnego z Claude. Nie dopisuj `/v1` do `ANTHROPIC_BA
 ### Codex CLI
 
 ```bash
-export OPENAI_BASE_URL="http://localhost:20128"
+export OPENAI_BASE_URL="http://localhost:20133"
 export OPENAI_API_KEY="your-omniroute-api-key"
 codex "your prompt"
 ```
@@ -307,7 +307,7 @@ Edytuj `~/.openclaw/openclaw.json`:
   "models": {
     "providers": {
       "omniroute": {
-        "baseUrl": "http://localhost:20128/v1",
+        "baseUrl": "http://localhost:20133/v1",
         "apiKey": "your-omniroute-api-key",
         "api": "openai-completions",
         "models": [{ "id": "if/kimi-k2.7-code", "name": "Kimi K2.7 Code" }]
@@ -323,7 +323,7 @@ Edytuj `~/.openclaw/openclaw.json`:
 
 ```
 Provider: OpenAI Compatible
-Base URL: http://localhost:20128/v1
+Base URL: http://localhost:20133/v1
 API Key: [from dashboard]
 Model: cc/claude-opus-4-7
 ```
@@ -371,10 +371,10 @@ cd OmniRoute && npm install && npm run build
 export JWT_SECRET="your-secure-secret-change-this"
 export INITIAL_PASSWORD="your-password"
 export DATA_DIR="/var/lib/omniroute"
-export PORT="20128"
+export PORT="20133"
 export HOSTNAME="0.0.0.0"
 export NODE_ENV="production"
-export NEXT_PUBLIC_BASE_URL="http://localhost:20128"
+export NEXT_PUBLIC_BASE_URL="http://localhost:20133"
 export API_KEY_SECRET="endpoint-proxy-api-key-secret"
 
 npm run start
@@ -425,7 +425,7 @@ module.exports = {
 docker build -t omniroute:cli .
 
 # Portable mode (recommended)
-docker run -d --name omniroute -p 20128:20128 --env-file ./.env -v omniroute-data:/app/data omniroute:cli
+docker run -d --name omniroute -p 20133:20133 --env-file ./.env -v omniroute-data:/app/data omniroute:cli
 ```
 
 Dla trybu zintegrowanego z hostem i binariami CLI zobacz sekcję Docker w głównej dokumentacji.
@@ -514,7 +514,7 @@ do_install() {
 
 	cat > "${WRKDIR}/omniroute" <<'EOF'
 #!/bin/sh
-export PORT="${PORT:-20128}"
+export PORT="${PORT:-20133}"
 export DATA_DIR="${DATA_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/omniroute}"
 export APP_LOG_TO_FILE="${APP_LOG_TO_FILE:-false}"
 mkdir -p "${DATA_DIR}"
@@ -537,10 +537,10 @@ post_install() {
 | `JWT_SECRET`                            | `omniroute-default-secret-change-me` | Sekret podpisu JWT (**zmień w produkcji**)                                                                               |
 | `INITIAL_PASSWORD`                      | `CHANGEME`                           | Hasło pierwszego logowania                                                                                               |
 | `DATA_DIR`                              | `~/.omniroute`                       | Katalog danych (db, usage, logi)                                                                                         |
-| `PORT`                                  | domyślne frameworka                  | Port usługi (`20128` w przykładach)                                                                                      |
+| `PORT`                                  | domyślne frameworka                  | Port usługi (`20133` w przykładach)                                                                                      |
 | `HOSTNAME`                              | domyślne frameworka                  | Host nasłuchiwania (Docker domyślnie `0.0.0.0`)                                                                          |
 | `NODE_ENV`                              | domyślne runtime                     | Ustaw `production` przy wdrożeniu                                                                                        |
-| `NEXT_PUBLIC_BASE_URL`                  | `http://localhost:20128`             | Publiczny bazowy URL widoczny w dashboardzie i na serwerze (zastępuje legacy `BASE_URL`)                                 |
+| `NEXT_PUBLIC_BASE_URL`                  | `http://localhost:20133`             | Publiczny bazowy URL widoczny w dashboardzie i na serwerze (zastępuje legacy `BASE_URL`)                                 |
 | `NEXT_PUBLIC_CLOUD_URL`                 | `https://omniroute.dev`              | Bazowy URL endpointu cloud sync (zastępuje legacy `CLOUD_URL`)                                                           |
 | `API_KEY_SECRET`                        | `endpoint-proxy-api-key-secret`      | Sekret HMAC dla generowanych kluczy API                                                                                  |
 | `REQUIRE_API_KEY`                       | `false`                              | Wymuszaj klucz API Bearer na `/v1/*`                                                                                     |
@@ -624,12 +624,12 @@ Dodaj dowolne ID modelu do dowolnego providera bez czekania na aktualizację apl
 
 ```bash
 # Via API
-curl -X POST http://localhost:20128/api/provider-models \
+curl -X POST http://localhost:20133/api/provider-models \
   -H "Content-Type: application/json" \
   -d '{"provider": "openai", "modelId": "gpt-5.2", "modelName": "GPT-5.2"}'
 
-# List: curl http://localhost:20128/api/provider-models?provider=openai
-# Remove: curl -X DELETE "http://localhost:20128/api/provider-models?provider=openai&model=gpt-5.2"
+# List: curl http://localhost:20133/api/provider-models?provider=openai
+# Remove: curl -X DELETE "http://localhost:20133/api/provider-models?provider=openai&model=gpt-5.2"
 ```
 
 Albo użyj Dashboard: **Providers → [Provider] → Custom Models**.
@@ -649,14 +649,14 @@ Dla łańcuchów wzajemnych lub multi-hop włącz opcjonalną ochronę przed pę
 ```bash
 # gateway-a
 OMNIROUTE_INSTANCE_ID=gateway-a
-OMNIROUTE_PEER_URLS=http://gateway-b:20128/v1
+OMNIROUTE_PEER_URLS=http://gateway-b:20133/v1
 OMNIROUTE_PEER_MAX_HOPS=4
 ```
 
 ```bash
 # gateway-b
 OMNIROUTE_INSTANCE_ID=gateway-b
-OMNIROUTE_PEER_URLS=http://gateway-a:20128/v1
+OMNIROUTE_PEER_URLS=http://gateway-a:20133/v1
 OMNIROUTE_PEER_MAX_HOPS=4
 ```
 
@@ -674,9 +674,9 @@ do wielu uruchomionych instancji OmniRoute.
 Kieruj żądania bezpośrednio do wybranego providera z walidacją modelu:
 
 ```bash
-POST http://localhost:20128/v1/providers/openai/chat/completions
-POST http://localhost:20128/v1/providers/openai/embeddings
-POST http://localhost:20128/v1/providers/fireworks/images/generations
+POST http://localhost:20133/v1/providers/openai/chat/completions
+POST http://localhost:20133/v1/providers/openai/embeddings
+POST http://localhost:20133/v1/providers/fireworks/images/generations
 ```
 
 Prefiks providera jest dodawany automatycznie, jeśli brakuje. Niedopasowane modele zwracają `400`.
@@ -685,15 +685,15 @@ Prefiks providera jest dodawany automatycznie, jeśli brakuje. Niedopasowane mod
 
 ```bash
 # Set global proxy
-curl -X PUT http://localhost:20128/api/settings/proxy \
+curl -X PUT http://localhost:20133/api/settings/proxy \
   -d '{"global": {"type":"http","host":"proxy.example.com","port":"8080"}}'
 
 # Per-provider proxy
-curl -X PUT http://localhost:20128/api/settings/proxy \
+curl -X PUT http://localhost:20133/api/settings/proxy \
   -d '{"providers": {"openai": {"type":"socks5","host":"proxy.example.com","port":"1080"}}}'
 
 # Test proxy
-curl -X POST http://localhost:20128/api/settings/proxy/test \
+curl -X POST http://localhost:20133/api/settings/proxy/test \
   -d '{"proxy":{"type":"socks5","host":"proxy.example.com","port":"1080"}}'
 ```
 
@@ -702,7 +702,7 @@ curl -X POST http://localhost:20128/api/settings/proxy/test \
 ### API katalogu modeli
 
 ```bash
-curl http://localhost:20128/api/models/catalog
+curl http://localhost:20133/api/models/catalog
 ```
 
 Zwraca modele pogrupowane według providera z typami (`chat`, `embedding`, `image`).
@@ -869,13 +869,13 @@ Zarządzaj kopiami bazy w **Dashboard → Settings → System & Storage**.
 
 ```bash
 # API: Export database
-curl -o backup.sqlite http://localhost:20128/api/db-backups/export
+curl -o backup.sqlite http://localhost:20133/api/db-backups/export
 
 # API: Export all (full archive)
-curl -o backup.tar.gz http://localhost:20128/api/db-backups/exportAll
+curl -o backup.tar.gz http://localhost:20133/api/db-backups/exportAll
 
 # API: Import database
-curl -X POST http://localhost:20128/api/db-backups/import \
+curl -X POST http://localhost:20133/api/db-backups/import \
   -F "file=@backup.sqlite"
 ```
 
@@ -921,12 +921,12 @@ Dostęp: **Dashboard → Costs**.
 
 ```bash
 # API: Set a budget
-curl -X POST http://localhost:20128/api/usage/budget \
+curl -X POST http://localhost:20133/api/usage/budget \
   -H "Content-Type: application/json" \
   -d '{"keyId": "key-123", "limit": 50.00, "period": "monthly"}'
 
 # API: Get current budget status
-curl http://localhost:20128/api/usage/budget
+curl http://localhost:20133/api/usage/budget
 ```
 
 **Śledzenie kosztów:** Każde żądanie loguje użycie tokenów i liczy koszt według tabeli cen. Podziały w **Dashboard → Usage** według providera, modelu i klucza API.
@@ -943,7 +943,7 @@ Authorization: Bearer your-api-key
 Content-Type: multipart/form-data
 
 # Example with curl
-curl -X POST http://localhost:20128/v1/audio/transcriptions \
+curl -X POST http://localhost:20133/v1/audio/transcriptions \
   -H "Authorization: Bearer your-api-key" \
   -F "file=@audio.mp3" \
   -F "model=deepgram/nova-3"
@@ -1047,7 +1047,7 @@ OmniRoute ma wbudowany **auto-router oparty na score**, który wybiera najlepszy
 Przykład:
 
 ```bash
-curl -X POST http://localhost:20128/v1/chat/completions \
+curl -X POST http://localhost:20133/v1/chat/completions \
   -H "Authorization: Bearer $OMNIROUTE_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -1067,8 +1067,8 @@ OmniRoute jest jednocześnie **serwerem MCP** (Model Context Protocol) i **serwe
 
 ### Transporty MCP
 
-- **SSE**: `http://localhost:20128/api/mcp/sse`
-- **Streamable HTTP**: `http://localhost:20128/api/mcp/stream`
+- **SSE**: `http://localhost:20133/api/mcp/sse`
+- **Streamable HTTP**: `http://localhost:20133/api/mcp/stream`
 - **stdio**: `omniroute --mcp` (dla wtyczek IDE preferujących stdio)
 
 ### Połącz Claude Desktop
@@ -1088,7 +1088,7 @@ Edytuj `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)
 
 ### Połącz Cursor / Continue / VS Code MCP
 
-Użyj URL SSE `http://localhost:20128/api/mcp/sse` oraz klucza API Bearer wygenerowanego w **Dashboard → API Keys**.
+Użyj URL SSE `http://localhost:20133/api/mcp/sse` oraz klucza API Bearer wygenerowanego w **Dashboard → API Keys**.
 
 ### Zakresy (scopes)
 
@@ -1154,24 +1154,24 @@ Wygeneruj klucz w **Dashboard → API Keys → New Key → Scope: manage**, nast
 
 ```bash
 # List providers
-curl http://localhost:20128/api/providers \
+curl http://localhost:20133/api/providers \
   -H "Authorization: Bearer $OMNIROUTE_MANAGE_KEY"
 
 # Add a provider connection
-curl -X POST http://localhost:20128/api/providers \
+curl -X POST http://localhost:20133/api/providers \
   -H "Authorization: Bearer $OMNIROUTE_MANAGE_KEY" \
   -H "Content-Type: application/json" \
   -d '{ "provider": "openai", "apiKey": "sk-...", "name": "main" }'
 
 # Create a combo
-curl -X POST http://localhost:20128/api/combos \
+curl -X POST http://localhost:20133/api/combos \
   -H "Authorization: Bearer $OMNIROUTE_MANAGE_KEY" \
   -H "Content-Type: application/json" \
   -d '{ "name": "premium", "strategy": "priority", "models": [{ "model": "cc/claude-opus-4-7" }, { "model": "glm/glm-5.1" }] }'
 
 # List/create API keys
-curl http://localhost:20128/api/keys -H "Authorization: Bearer $OMNIROUTE_MANAGE_KEY"
-curl -X POST http://localhost:20128/api/keys -H "Authorization: Bearer $OMNIROUTE_MANAGE_KEY" \
+curl http://localhost:20133/api/keys -H "Authorization: Bearer $OMNIROUTE_MANAGE_KEY"
+curl -X POST http://localhost:20133/api/keys -H "Authorization: Bearer $OMNIROUTE_MANAGE_KEY" \
   -d '{ "name": "ci-bot", "scopes": ["chat"] }'
 ```
 
@@ -1255,7 +1255,7 @@ Wyjście → `electron/dist-electron/`
 
 | Zmienna               | Domyślnie | Opis                               |
 | --------------------- | --------- | ---------------------------------- |
-| `OMNIROUTE_PORT`      | `20128`   | Port serwera                       |
+| `OMNIROUTE_PORT`      | `20133`   | Port serwera                       |
 | `OMNIROUTE_MEMORY_MB` | `512`     | Limit sterty Node.js (64–16384 MB) |
 
 📖 Pełna dokumentacja: [`electron/README.md`](../../electron/README.md)

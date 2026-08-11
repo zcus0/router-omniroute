@@ -91,11 +91,11 @@ OmniRoute uses **SQLite** (via `better-sqlite3`) for all persistence. These vari
 
 | Variable              | Default      | Source File                | Description                                                                            |
 | --------------------- | ------------ | -------------------------- | -------------------------------------------------------------------------------------- |
-| `PORT`                | `20128`      | `src/lib/runtime/ports.ts` | Primary port for both Dashboard UI and API endpoints (single-port mode).               |
+| `PORT`                | `20133`      | `src/lib/runtime/ports.ts` | Primary port for both Dashboard UI and API endpoints (single-port mode).               |
 | `API_PORT`            | _(unset)_    | `src/lib/runtime/ports.ts` | When set, serves the `/v1/*` proxy API on this separate port.                          |
 | `API_HOST`            | `0.0.0.0`    | `src/lib/runtime/ports.ts` | Bind address for the API port.                                                         |
 | `DASHBOARD_PORT`      | _(unset)_    | `src/lib/runtime/ports.ts` | When set, serves the Dashboard UI on this separate port.                               |
-| `PROD_DASHBOARD_PORT` | `20130`      | `docker-compose.prod.yml`  | Host-side published port for the Dashboard in Docker production mode.                  |
+| `PROD_DASHBOARD_PORT` | `20133`      | `docker-compose.prod.yml`  | Host-side published port for the Dashboard in Docker production mode.                  |
 | `PROD_API_PORT`       | `20131`      | `docker-compose.prod.yml`  | Host-side published port for the API in Docker production mode.                        |
 | `OMNIROUTE_PORT`      | _(unset)_    | `src/lib/runtime/ports.ts` | Takes precedence over `PORT` when running inside Electron or other wrappers.           |
 | `NODE_ENV`            | `production` | Next.js core               | Controls logging verbosity, caching, error detail exposure, and Next.js optimizations. |
@@ -104,17 +104,17 @@ OmniRoute uses **SQLite** (via `better-sqlite3`) for all persistence. These vari
 
 ```
 ┌─────────────────────────── Single Port (default) ──────────────────────────┐
-│  PORT=20128                                                                 │
-│  → Dashboard: http://localhost:20128                                        │
-│  → API:       http://localhost:20128/v1/chat/completions                    │
+│  PORT=20133                                                                 │
+│  → Dashboard: http://localhost:20133                                        │
+│  → API:       http://localhost:20133/v1/chat/completions                    │
 └─────────────────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────── Split Ports ─────────────────────────────────────┐
-│  DASHBOARD_PORT=20128                                                       │
-│  API_PORT=20129                                                             │
+│  DASHBOARD_PORT=20133                                                       │
+│  API_PORT=20133                                                             │
 │  API_HOST=0.0.0.0                                                           │
-│  → Dashboard: http://localhost:20128                                        │
-│  → API:       http://0.0.0.0:20129/v1/chat/completions                     │
+│  → Dashboard: http://localhost:20133                                        │
+│  → API:       http://0.0.0.0:20133/v1/chat/completions                     │
 │  Use case: Expose API to LAN while restricting Dashboard to localhost.      │
 └─────────────────────────────────────────────────────────────────────────────┘
 
@@ -194,10 +194,10 @@ OmniRoute provides a two-layer defense: request-side injection scanning and resp
 
 | Variable                | Default                  | Source File                                 | Description                                                                                                     |
 | ----------------------- | ------------------------ | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `BASE_URL`              | `http://localhost:20128` | `src/lib/cloudSync.ts`                      | Server-side URL for internal sync jobs to call `/api/sync/cloud`.                                               |
+| `BASE_URL`              | `http://localhost:20133` | `src/lib/cloudSync.ts`                      | Server-side URL for internal sync jobs to call `/api/sync/cloud`.                                               |
 | `CLOUD_URL`             | _(empty)_                | `src/lib/cloudSync.ts`                      | Cloud relay endpoint URL (premium feature).                                                                     |
 | `CLOUD_SYNC_TIMEOUT_MS` | `12000`                  | `src/lib/cloudSync.ts`                      | HTTP timeout for cloud sync requests.                                                                           |
-| `NEXT_PUBLIC_BASE_URL`  | `http://localhost:20128` | OAuth, Dashboard, sync                      | Public-facing URL for OAuth redirect_uri, Dashboard links. **Must match your public URL behind reverse proxy.** |
+| `NEXT_PUBLIC_BASE_URL`  | `http://localhost:20133` | OAuth, Dashboard, sync                      | Public-facing URL for OAuth redirect_uri, Dashboard links. **Must match your public URL behind reverse proxy.** |
 | `NEXT_PUBLIC_CLOUD_URL` | _(empty)_                | Client-side                                 | Client-side mirror of `CLOUD_URL`.                                                                              |
 | `NEXT_PUBLIC_APP_URL`   | _(unset)_                | `src/shared/services/cloudSyncScheduler.ts` | Legacy fallback for `NEXT_PUBLIC_BASE_URL`.                                                                     |
 
@@ -591,7 +591,7 @@ Allow users to report issues directly from the Dashboard.
 JWT_SECRET=$(openssl rand -base64 48)
 API_KEY_SECRET=$(openssl rand -hex 32)
 INITIAL_PASSWORD=dev123
-PORT=20128
+PORT=20133
 NODE_ENV=development
 ```
 
@@ -603,13 +603,13 @@ API_KEY_SECRET=<generated>
 INITIAL_PASSWORD=<generated>
 STORAGE_ENCRYPTION_KEY=<generated>
 DATA_DIR=/data
-PORT=20128
-API_PORT=20129
+PORT=20133
+API_PORT=20133
 NODE_ENV=production
 AUTH_COOKIE_SECURE=true
 REQUIRE_API_KEY=true
 NEXT_PUBLIC_BASE_URL=https://omniroute.example.com
-BASE_URL=http://localhost:20128
+BASE_URL=http://localhost:20133
 OMNIROUTE_MEMORY_MB=512
 CORS_ORIGIN=https://your-frontend.example.com
 ```
@@ -631,11 +631,11 @@ APP_LOG_TO_FILE=false
 JWT_SECRET=<generated>
 API_KEY_SECRET=<generated>
 STORAGE_ENCRYPTION_KEY=<generated>
-PORT=20128
+PORT=20133
 AUTH_COOKIE_SECURE=true
 REQUIRE_API_KEY=true
 NEXT_PUBLIC_BASE_URL=https://omniroute.example.com
-BASE_URL=http://127.0.0.1:20128
+BASE_URL=http://127.0.0.1:20133
 CORS_ORIGIN=https://omniroute.example.com
 ENABLE_TLS_FINGERPRINT=true
 CLI_COMPAT_ALL=1

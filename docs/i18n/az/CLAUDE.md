@@ -10,7 +10,7 @@ Bu fayl, bu depo ilə işləyərkən Claude Code (claude.ai/code) üçün rəhb�
 
 ```bash
 npm install                    # Asılılıqları quraşdırın (auto-generates .env from .env.example)
-npm run dev                    # Dev server http://localhost:20128
+npm run dev                    # Dev server http://localhost:20133
 npm run build                  # İstehsal üçün qurma (Next.js 16 müstəqil)
 npm run lint                   # ESLint (0 səhv gözlənilir; xəbərdarlıqlar mövcuddur)
 npm run typecheck:core         # TypeScript yoxlaması (təmiz olmalıdır)
@@ -379,7 +379,7 @@ git push -u origin feat/your-feature
 - **İcra mühiti**: Node.js ≥20.20.2 <21 || ≥22.22.2 <23 || ≥24 <25, ES Modulları
 - **TypeScript**: 5.9+, hədəf ES2022, modul esnext, resolution bundler
 - **Yol aliasları**: `@/*` → `src/`, `@omniroute/open-sse` → `open-sse/`, `@omniroute/open-sse/*` → `open-sse/*`
-- **Default port**: 20128 (API + dashboard eyni portda)
+- **Default port**: 20133 (API + dashboard eyni portda)
 - **Məlumat qovluğu**: `DATA_DIR` env var, varsayılan `~/.omniroute/`
 - **Əsas env var-lar**: `PORT`, `JWT_SECRET`, `API_KEY_SECRET`, `INITIAL_PASSWORD`, `REQUIRE_API_KEY`, `APP_LOG_LEVEL`
 - Quraşdırma: `cp .env.example .env` sonra `JWT_SECRET` (`openssl rand -base64 48`) və `API_KEY_SECRET` (`openssl rand -hex 32`) yaradın

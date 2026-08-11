@@ -862,7 +862,7 @@ Summarization jest **ręczne / opt-in** — ustawienie `autoSummarize` jest `fal
 więc nic nie jest kompaktowane automatycznie. Wyzwól przez API:
 
 ```bash
-curl -X POST http://localhost:20128/api/memory/summarize \
+curl -X POST http://localhost:20133/api/memory/summarize \
   -H "Authorization: Bearer $OMNIROUTE_KEY"
 ```
 
@@ -877,6 +877,6 @@ Aby zostawić wyłączone, po prostu trzymaj `autoSummarize` na domyślnym (`fal
 
 ```bash
 # Cron-style: summarize at 3am daily
-0 3 * * * curl -X POST http://localhost:20128/api/memory/summarize \
+0 3 * * * curl -X POST http://localhost:20133/api/memory/summarize \
   -H "Authorization: Bearer $OMNIROUTE_KEY"
 ```

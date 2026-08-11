@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "Versiune",
     "versionHint": "Introdu „latest” sau o versiune specifică (de exemplu, 1.2.3).",
     "servicePort": "Port",
-    "servicePortHint": "OmniRoute și 9Router trebuie să folosească porturi diferite. Portul implicit pentru 9Router este 20130.",
+    "servicePortHint": "OmniRoute și 9Router trebuie să folosească porturi diferite. Portul implicit pentru 9Router este 20133.",
     "installationFailed": "Instalarea a eșuat (HTTP {status})",
     "installationSucceeded": "9Router s-a instalat cu succes. Se pornește…",
     "networkInstallFailed": "Eroare de rețea — nu s-a putut accesa endpoint-ul de instalare",

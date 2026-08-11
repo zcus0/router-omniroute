@@ -27,7 +27,7 @@ export async function GET(request: Request = new Request("http://localhost/")): 
       tool: TOOL,
       state: liveStatus?.state ?? row?.status ?? "unknown",
       pid: liveStatus?.pid ?? null,
-      port: liveStatus?.port ?? row?.port ?? 20130,
+      port: liveStatus?.port ?? row?.port ?? 20133,
       health: liveStatus?.health ?? "unknown",
       startedAt: liveStatus?.startedAt ?? null,
       lastError: liveStatus?.lastError ?? row?.errorMessage ?? null,

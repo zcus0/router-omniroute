@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "వెర్షన్",
     "versionHint": "“latest” లేదా నిర్దిష్ట వెర్షన్‌ను నమోదు చేయండి (ఉదాహరణకు, 1.2.3).",
     "servicePort": "పోర్ట్",
-    "servicePortHint": "OmniRoute మరియు 9Router వేర్వేరు పోర్ట్‌లను ఉపయోగించాలి. డిఫాల్ట్ 9Router పోర్ట్ 20130.",
+    "servicePortHint": "OmniRoute మరియు 9Router వేర్వేరు పోర్ట్‌లను ఉపయోగించాలి. డిఫాల్ట్ 9Router పోర్ట్ 20133.",
     "installationFailed": "ఇన్‌స్టాలేషన్ విఫలమైంది (HTTP {status})",
     "installationSucceeded": "9Router విజయవంతంగా ఇన్‌స్టాల్ చేయబడింది. ప్రారంభమవుతోంది…",
     "networkInstallFailed": "నెట్‌వర్క్ ఎర్రర్ — ఇన్‌స్టాల్ ఎండ్‌పాయింట్‌ను చేరుకోలేకపోయింది",

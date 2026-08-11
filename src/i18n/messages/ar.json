@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "عنوان URL الأساسي",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "مفتاح API",
@@ -8230,7 +8230,7 @@
     "version": "الإصدار",
     "versionHint": "أدخل “latest” أو إصدارًا محددًا (على سبيل المثال، 1.2.3).",
     "servicePort": "المنفذ",
-    "servicePortHint": "يجب أن يستخدم OmniRoute و9Router منافذ مختلفة. المنفذ الافتراضي لـ 9Router هو 20130.",
+    "servicePortHint": "يجب أن يستخدم OmniRoute و9Router منافذ مختلفة. المنفذ الافتراضي لـ 9Router هو 20133.",
     "installationFailed": "فشل التثبيت (HTTP {status})",
     "installationSucceeded": "تم تثبيت 9Router بنجاح. جاري بدء التشغيل…",
     "networkInstallFailed": "خطأ في الشبكة — تعذر الوصول إلى نقطة نهاية التثبيت",

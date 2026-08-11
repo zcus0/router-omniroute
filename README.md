@@ -169,11 +169,11 @@
 
 </div>
 
-<img src="./docs/diagrams/works-zero-config.svg" width="100%" alt="Works the second you install it — zero config. Three steps: 1. Install — npm i -g omniroute, server boots on localhost:20128. 2. Point your tool at http://localhost:20128/v1 — any OpenAI-compatible tool (Claude Code, Cursor, Cline). 3. It answers — call model auto for an instant reply, with no API key, no signup, no configuration. Keyless free providers OpenCode Free and Felo are pre-wired into the auto combo, so a fresh install responds out of the box."/>
+<img src="./docs/diagrams/works-zero-config.svg" width="100%" alt="Works the second you install it — zero config. Three steps: 1. Install — npm i -g omniroute, server boots on localhost:20133. 2. Point your tool at http://localhost:20133/v1 — any OpenAI-compatible tool (Claude Code, Cursor, Cline). 3. It answers — call model auto for an instant reply, with no API key, no signup, no configuration. Keyless free providers OpenCode Free and Felo are pre-wired into the auto combo, so a fresh install responds out of the box."/>
 
 ```bash
 # Fresh install, zero credentials — `auto` already works:
-curl http://localhost:20128/v1/chat/completions \
+curl http://localhost:20133/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{"model":"auto","messages":[{"role":"user","content":"Hello!"}]}'
 ```
@@ -205,7 +205,7 @@ curl http://localhost:20128/v1/chat/completions \
 
 <div align="center">
 
-<img src="./docs/diagrams/tier-cascade.svg" width="100%" alt="OmniRoute request flow: your IDE or CLI (Claude Code, Cursor, Cline…) calls one local endpoint (http://localhost:20128/v1); the OmniRoute Smart Router (RTK + Caveman compression, 19 routing strategies, circuit breakers, TLS stealth, MCP, A2A, guardrails) auto-falls back across 4 provider tiers — Tier 1 Subscription (Claude Code, Codex, Copilot), quota out? Tier 2 API Key (DeepSeek, Groq, xAI), budget hit? Tier 3 Cheap (GLM $0.5, MiniMax $0.2), budget hit? Tier 4 Free (Kiro, Qoder, Pollinations) — always on."/>
+<img src="./docs/diagrams/tier-cascade.svg" width="100%" alt="OmniRoute request flow: your IDE or CLI (Claude Code, Cursor, Cline…) calls one local endpoint (http://localhost:20133/v1); the OmniRoute Smart Router (RTK + Caveman compression, 19 routing strategies, circuit breakers, TLS stealth, MCP, A2A, guardrails) auto-falls back across 4 provider tiers — Tier 1 Subscription (Claude Code, Codex, Copilot), quota out? Tier 2 API Key (DeepSeek, Groq, xAI), budget hit? Tier 3 Cheap (GLM $0.5, MiniMax $0.2), budget hit? Tier 4 Free (Kiro, Qoder, Pollinations) — always on."/>
 
 </div>
 
@@ -525,7 +525,7 @@ Pix copia-e-cola:
 
 ## 🤖 Compatible CLIs & Coding Agents
 
-> One config — `http://localhost:20128/v1` — and **every** AI IDE or CLI runs on free & low-cost models.
+> One config — `http://localhost:20133/v1` — and **every** AI IDE or CLI runs on free & low-cost models.
 
 <div align="center">
 <table>
@@ -690,7 +690,7 @@ Pix copia-e-cola:
 ### ⌨️ A real CLI (not just `start`)
 
 ```bash
-omniroute               # serve gateway + dashboard (port 20128)
+omniroute               # serve gateway + dashboard (port 20133)
 omniroute chat          # interactive TUI chat client (slash: /model /combo /skill /memory)
 omniroute setup         # guided first-run wizard
 omniroute doctor        # diagnose providers, ports, native deps
@@ -720,7 +720,7 @@ Tokens are scoped `read` / `write` / `admin`; process-spawning routes stay loopb
 
 ### 🤝 Connect an agent — and it controls OmniRoute itself
 
-Expose OmniRoute over **MCP**, **A2A**, a **REST API**, **webhooks** or a **remote CLI** — any capable agent (or your own code) gets the keys to the whole gateway: routing, providers, combos, cache, compression, memory — autonomously. HTTP endpoints below are served under `http://localhost:20128`.
+Expose OmniRoute over **MCP**, **A2A**, a **REST API**, **webhooks** or a **remote CLI** — any capable agent (or your own code) gets the keys to the whole gateway: routing, providers, combos, cache, compression, memory — autonomously. HTTP endpoints below are served under `http://localhost:20133`.
 
 <table>
   <tr><th align="left">Interface</th><th align="left">Endpoint / command</th><th align="left">Use it for</th></tr>
@@ -735,7 +735,7 @@ Expose OmniRoute over **MCP**, **A2A**, a **REST API**, **webhooks** or a **remo
 
 ```bash
 # Give Claude Code the full OmniRoute toolset over MCP:
-claude mcp add-server omniroute --type http --url http://localhost:20128/api/mcp/stream
+claude mcp add-server omniroute --type http --url http://localhost:20133/api/mcp/stream
 ```
 
 <sub>📖 [MCP Server](docs/frameworks/MCP-SERVER.md) · [A2A Server](docs/frameworks/A2A-SERVER.md) · [Agent Protocols](docs/frameworks/AGENT_PROTOCOLS_GUIDE.md)</sub>
@@ -846,7 +846,7 @@ omniroute
 
 > 💡 See `npm warn ERESOLVE` or peer-dep warnings? [They're harmless](docs/getting-started/TROUBLESHOOTING.md#npm-install-warnings-eresolve--peer--deprecated).
 
-Dashboard at `http://localhost:20128` · API at `http://localhost:20128/v1`.
+Dashboard at `http://localhost:20133` · API at `http://localhost:20133/v1`.
 
 **2) Connect a FREE provider (no signup)**
 
@@ -855,7 +855,7 @@ Dashboard → **Providers** → connect **Kiro AI** (free Claude, ~50 credits/mo
 **3) Point your coding tool**
 
 ```txt
-Base URL: http://localhost:20128/v1
+Base URL: http://localhost:20133/v1
 API Key:  [copy from Dashboard → Endpoints]
 Model:    auto            (zero-config smart routing — or any provider/model)
 ```
@@ -863,7 +863,7 @@ Model:    auto            (zero-config smart routing — or any provider/model)
 **4) Verify it's working**
 
 ```bash
-curl http://localhost:20128/v1/models -H "Authorization: Bearer YOUR_KEY"
+curl http://localhost:20133/v1/models -H "Authorization: Bearer YOUR_KEY"
 ```
 
 You should see your connected models listed. 🎉 That's it — start coding, and OmniRoute auto-routes & falls back for you.
@@ -871,12 +871,12 @@ You should see your connected models listed. 🎉 That's it — start coding, an
 If your client cannot send custom headers, OmniRoute also exposes tokenized compatibility aliases:
 
 ```txt
-OpenAI catalog:   http://localhost:20128/vscode/YOUR_KEY/
-OpenAI models:    http://localhost:20128/vscode/YOUR_KEY/models
-OpenAI chat:      http://localhost:20128/vscode/YOUR_KEY/chat/completions
-OpenAI responses: http://localhost:20128/vscode/YOUR_KEY/responses
-Ollama chat:      http://localhost:20128/vscode/YOUR_KEY/api/chat
-Ollama tags:      http://localhost:20128/vscode/YOUR_KEY/api/tags
+OpenAI catalog:   http://localhost:20133/vscode/YOUR_KEY/
+OpenAI models:    http://localhost:20133/vscode/YOUR_KEY/models
+OpenAI chat:      http://localhost:20133/vscode/YOUR_KEY/chat/completions
+OpenAI responses: http://localhost:20133/vscode/YOUR_KEY/responses
+Ollama chat:      http://localhost:20133/vscode/YOUR_KEY/api/chat
+Ollama tags:      http://localhost:20133/vscode/YOUR_KEY/api/tags
 ```
 
 Use these only for clients that cannot attach `Authorization: Bearer ...`. Header auth remains the preferred mode.
@@ -889,7 +889,7 @@ Use these only for clients that cannot attach `Authorization: Bearer ...`. Heade
 
 ```bash
 docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
-  -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data diegosouzapw/omniroute:latest
+  -p 127.0.0.1:20133:20133 -v omniroute-data:/app/data diegosouzapw/omniroute:latest
 ```
 
 > **Pre-release Docker channel:** `diegosouzapw/omniroute:next` and
@@ -902,7 +902,7 @@ docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
 
 ```bash
 cp .env.example .env && npm install
-PORT=20128 npm run dev
+PORT=20133 npm run dev
 ```
 
 **📦 pnpm**

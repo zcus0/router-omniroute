@@ -31,7 +31,7 @@ test("resolveCodexSpawn: non-Windows platforms spawn the bare binary without a s
 });
 
 test("quoteCodexArgs leaves argv untouched off Windows (no shell, no quoting)", () => {
-  const args = [...buildCodexProviderArgs("http://localhost:20128"), "explain this repo"];
+  const args = [...buildCodexProviderArgs("http://localhost:20133"), "explain this repo"];
   assert.deepEqual(quoteCodexArgs(args, "linux"), args);
 });
 
@@ -39,7 +39,7 @@ test("quoteCodexArgs leaves argv untouched off Windows (no shell, no quoting)", 
 // invocation, not just the ones with a multi-word user argument: their TOML
 // values are quoted, and cmd.exe eats those quotes when the line is unescaped.
 test("quoteCodexArgs escapes the injected -c provider flags on win32", () => {
-  const input = buildCodexProviderArgs("http://localhost:20128");
+  const input = buildCodexProviderArgs("http://localhost:20133");
   const quoted = quoteCodexArgs(input, "win32");
   assert.equal(quoted.length, input.length);
   for (const [i, arg] of quoted.entries()) {
@@ -56,8 +56,8 @@ test("quoteCodexArgs: exact win32 encoding (golden)", () => {
   const golden: Array<[string, string]> = [
     ["-c", '^^^"-c^^^"'],
     [
-      'model_providers.omniroute.base_url="http://localhost:20128/v1"',
-      '^^^"model_providers.omniroute.base_url=\\^^^"http://localhost:20128/v1\\^^^"^^^"',
+      'model_providers.omniroute.base_url="http://localhost:20133/v1"',
+      '^^^"model_providers.omniroute.base_url=\\^^^"http://localhost:20133/v1\\^^^"^^^"',
     ],
     [
       "model_providers.omniroute.requires_openai_auth=false",
@@ -97,7 +97,7 @@ test(
       writeFileSync(probe, ["@echo off", 'node "%~dp0argv.mjs" %*'].join("\r\n") + "\r\n");
 
       const args = [
-        ...buildCodexProviderArgs("http://localhost:20128"),
+        ...buildCodexProviderArgs("http://localhost:20133"),
         "--profile",
         "auto-best-coding",
         "In one short line: say BANANA",

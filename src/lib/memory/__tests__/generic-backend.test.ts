@@ -509,7 +509,7 @@ describe("GenericMemoryBackend", () => {
 
   describe("SSRF prevention", () => {
     test("blocks requests to loopback IPv4 (127.0.0.1)", async () => {
-      const b = createBackend({ baseUrl: "http://127.0.0.1:20128" });
+      const b = createBackend({ baseUrl: "http://127.0.0.1:20133" });
       const result = await b.health();
       expect(result.ok).toBe(false);
       expect(result.error).toContain("SSRF guard");
@@ -537,7 +537,7 @@ describe("GenericMemoryBackend", () => {
     });
 
     test("blocks requests to loopback IPv6 (::1)", async () => {
-      const b = createBackend({ baseUrl: "http://[::1]:20128" });
+      const b = createBackend({ baseUrl: "http://[::1]:20133" });
       const result = await b.health();
       expect(result.ok).toBe(false);
       expect(result.error).toContain("SSRF guard");
@@ -569,7 +569,7 @@ describe("GenericMemoryBackend", () => {
     });
 
     test("SSRF guard fires during create() via request()", async () => {
-      const b = createBackend({ baseUrl: "http://127.0.0.1:20128" });
+      const b = createBackend({ baseUrl: "http://127.0.0.1:20133" });
       // Mock the fetch so health fails (SSRF guard) — but the CRUD method
       // calls initialize() first, which calls health(), which should throw
       vi.spyOn(globalThis, "fetch").mockResolvedValue(

@@ -103,7 +103,7 @@ export async function runServe(opts = {}) {
   const { getNodeRuntimeSupport, getNodeRuntimeWarning } =
     await import("../../nodeRuntimeSupport.mjs");
 
-  const port = parsePort(opts.port ?? process.env.PORT ?? "20128", 20128);
+  const port = parsePort(opts.port ?? process.env.PORT ?? "20133", 20133);
   const apiPort = parsePort(process.env.API_PORT ?? String(port), port);
   const dashboardPort = parsePort(process.env.DASHBOARD_PORT ?? String(port), port);
   const noOpen = opts.open === false;

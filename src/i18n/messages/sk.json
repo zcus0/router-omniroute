@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "Verzia",
     "versionHint": "Zadajte „latest“ alebo konkrétnu verziu (napríklad 1.2.3).",
     "servicePort": "Port",
-    "servicePortHint": "OmniRoute a 9Router musia používať rôzne porty. Predvolený port pre 9Router je 20130.",
+    "servicePortHint": "OmniRoute a 9Router musia používať rôzne porty. Predvolený port pre 9Router je 20133.",
     "installationFailed": "Inštalácia zlyhala (HTTP {status})",
     "installationSucceeded": "9Router bol úspešne nainštalovaný. Spúšťa sa…",
     "networkInstallFailed": "Sieťová chyba — nepodarilo sa dosiahnuť inštalačný koncový bod",

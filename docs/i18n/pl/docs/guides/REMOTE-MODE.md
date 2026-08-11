@@ -52,8 +52,8 @@ your laptop                              remote OmniRoute (VPS)
 
 ```bash
 omniroute connect 192.168.0.15
-# Management password for http://192.168.0.15:20128: ********
-# ✔ Connected to http://192.168.0.15:20128 — context '192.168.0.15' (scope: admin)
+# Management password for http://192.168.0.15:20133: ********
+# ✔ Connected to http://192.168.0.15:20133 — context '192.168.0.15' (scope: admin)
 ```
 
 Przepływ z hasłem domyślnie wystawia token **admin** (masz hasło, więc
@@ -151,12 +151,12 @@ callback loopback wracał do serwera przez tunel:
 
 ```bash
 # On your LOCAL machine:
-ssh -L 20128:127.0.0.1:20128 user@your-vps
-# then open http://localhost:20128 in your LOCAL browser and connect Antigravity
-# normally — the 127.0.0.1:20128/callback redirect now reaches the VPS via SSH.
+ssh -L 20133:127.0.0.1:20133 user@your-vps
+# then open http://localhost:20133 in your LOCAL browser and connect Antigravity
+# normally — the 127.0.0.1:20133/callback redirect now reaches the VPS via SSH.
 ```
 
-Ponieważ trafiasz do dashboardu jako `localhost:20128`, zgoda Google
+Ponieważ trafiasz do dashboardu jako `localhost:20133`, zgoda Google
 kończy się, a callback trafia na serwer przez ten sam tunel —
 bez bloba. Trzymaj tunel otwarty, aż połączenie pokaże się jako aktywne.
 
@@ -184,7 +184,7 @@ zawsze odsyła przeglądarkę na ten sam zahardkodowany adres:
 
 `localhost` oznacza tam **maszynę z przeglądarką**, podczas gdy serwer callback PKCE
 OmniRoute nasłuchuje na loopbacku **serwera**. Otwórz dashboard pod adresem LAN
-jak `http://192.168.0.15:20128` i te dwa się nie spotkają: kod autoryzacji
+jak `http://192.168.0.15:20133` i te dwa się nie spotkają: kod autoryzacji
 trafia na `localhost:1455` Twojego laptopa, gdzie nic nie nasłuchuje,
 a provider kończy logowanie niepowodzeniem bez pokazania błędu.
 
@@ -195,19 +195,19 @@ zamiast pozwalać na ciche niepowodzenie logowania (#8046).
 
 ```bash
 # On the machine running the BROWSER:
-ssh -L 20128:127.0.0.1:20128 -L 1455:127.0.0.1:1455 <user>@192.168.0.15
-# then browse to http://localhost:20128 and connect Codex from there
+ssh -L 20133:127.0.0.1:20133 -L 1455:127.0.0.1:1455 <user>@192.168.0.15
+# then browse to http://localhost:20133 and connect Codex from there
 ```
 
 Wymagane są dwa forwardy; forward tylko jednego nadal zawodzi:
 
-- **`20128`** (port dashboardu) sprawia, że origin jest prawdziwym localhostem, co w ogóle
+- **`20133`** (port dashboardu) sprawia, że origin jest prawdziwym localhostem, co w ogóle
   powoduje, że OmniRoute uruchamia serwer callback PKCE — origin LAN nigdy
   nie wchodzi w tę gałąź.
 - **`1455`** (stały port callback providera) to miejsce, dokąd wraca przeglądarka;
   musi być tunelowane do loopbacku serwera.
 
-Zamień `1455` na `56121`/`56122` przy podłączaniu xAI lub Grok CLI, a `20128` na
+Zamień `1455` na `56121`/`56122` przy podłączaniu xAI lub Grok CLI, a `20133` na
 faktyczny port dashboardu. Trzymaj tunel otwarty, aż połączenie pokaże się jako
 aktywne.
 
@@ -277,7 +277,7 @@ kontekst albo `--remote <url> --api-key <key>`):
 
 ```bash
 # OpenCode (openai-compatible provider, all catalog models, remote VPS)
-omniroute setup-opencode --remote http://192.168.0.15:20128 --api-key oma_live_xxx
+omniroute setup-opencode --remote http://192.168.0.15:20133 --api-key oma_live_xxx
 omniroute setup-opencode --only glm,kimi        # keep only matching models
 opencode -m omniroute/glm/glm-5.2 "..."          # export OMNIROUTE_API_KEY first
 ```
@@ -302,8 +302,8 @@ omniroute contexts current         # the active server, auth status, scope
 
 ```text
   | Name    | Base URL                  | Auth  | Scope | Description
-● | vps     | http://100.67.86.91:20128 | token | admin | Remote OmniRoute (…)
-  | default | http://localhost:20128    | ✗     |       |
+● | vps     | http://100.67.86.91:20133 | token | admin | Remote OmniRoute (…)
+  | default | http://localhost:20133    | ✗     |       |
 ```
 
 **Przełączanie serwerów** — każde kolejne polecenie podąża za aktywnym kontekstem:
@@ -319,7 +319,7 @@ omniroute tokens list              #   (runs against the local server)
 **Dodaj kontekst ręcznie** (zamiast `connect`), podejrzyj lub zmień nazwę:
 
 ```bash
-omniroute contexts add staging --url https://staging.example.com:20128 \
+omniroute contexts add staging --url https://staging.example.com:20133 \
   --access-token oma_live_xxxx --scope write --description "staging box"
 omniroute contexts show staging    # full details for one context
 omniroute contexts rename staging stg

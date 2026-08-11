@@ -55,7 +55,7 @@ test("migration 071 — seeds 9router row with expected defaults", async () => {
   assert.ok(row !== null, "9router row should exist after migration");
   assert.equal(row.tool, "9router");
   assert.equal(row.status, "not_installed");
-  assert.equal(row.port, 20130);
+  assert.equal(row.port, 20133);
   assert.equal(row.autoStart, false);
   assert.equal(row.autoUpdate, true);
   assert.equal(row.providerExpose, true);
@@ -74,7 +74,7 @@ test("migration 071 — idempotent: applying twice produces no error and no doub
     db.exec(`INSERT OR IGNORE INTO version_manager
       (tool, status, port, auto_start, auto_update, provider_expose)
     VALUES
-      ('9router', 'not_installed', 20130, 0, 1, 1)`);
+      ('9router', 'not_installed', 20133, 0, 1, 1)`);
   });
 
   const rows = db

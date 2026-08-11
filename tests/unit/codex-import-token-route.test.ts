@@ -43,7 +43,7 @@ test.after(async () => {
 });
 
 async function postImportToken(body: unknown) {
-  const request = new Request("http://localhost:20128/api/oauth/codex/import-token", {
+  const request = new Request("http://localhost:20133/api/oauth/codex/import-token", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
@@ -115,7 +115,7 @@ test("import-token: undecodable token IS accepted when an explicit name is suppl
 });
 
 test("import-token: malformed JSON body is rejected with 400", async () => {
-  const request = new Request("http://localhost:20128/api/oauth/codex/import-token", {
+  const request = new Request("http://localhost:20133/api/oauth/codex/import-token", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: "{not json",

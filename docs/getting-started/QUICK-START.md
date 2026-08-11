@@ -23,7 +23,7 @@ npm install -g omniroute
 ### Option B: Docker
 
 ```bash
-docker run -d --name omniroute -p 20128:20128 diegosouzapw/omniroute:latest
+docker run -d --name omniroute -p 20133:20133 diegosouzapw/omniroute:latest
 ```
 
 ### Option C: From Source
@@ -43,7 +43,7 @@ npm run dev
 omniroute
 ```
 
-OmniRoute starts at `http://localhost:20128`. The dashboard opens automatically.
+OmniRoute starts at `http://localhost:20133`. The dashboard opens automatically.
 
 ---
 
@@ -53,7 +53,7 @@ You can use OmniRoute **without paying anything** by connecting a free provider.
 
 ### Option A: Kiro (Free Claude — No Credit Card)
 
-1. Open the dashboard at `http://localhost:20128`
+1. Open the dashboard at `http://localhost:20133`
 2. Go to **Providers** → **Add Provider**
 3. Select **Kiro AI**
 4. Click **Connect** (no API key needed!)
@@ -61,7 +61,7 @@ You can use OmniRoute **without paying anything** by connecting a free provider.
 
 ### Option B: OpenCode Free (No Auth)
 
-1. Open the dashboard at `http://localhost:20128`
+1. Open the dashboard at `http://localhost:20133`
 2. Go to **Providers** → **Add Provider**
 3. Select **OpenCode Free**
 4. Click **Connect** (no API key needed!)
@@ -69,7 +69,7 @@ You can use OmniRoute **without paying anything** by connecting a free provider.
 
 ### Option C: Pollinations (No Key Needed)
 
-1. Open the dashboard at `http://localhost:20128`
+1. Open the dashboard at `http://localhost:20133`
 2. Go to **Providers** → **Add Provider**
 3. Select **Pollinations**
 4. Click **Connect** (no API key needed!)
@@ -79,10 +79,10 @@ You can use OmniRoute **without paying anything** by connecting a free provider.
 
 ## Step 4: Verify It Works
 
-From [API Keys](http://localhost:20128/dashboard/api-manager), create a new key. Store this key since it will not appear again. Do note that this key is for tools to access OmniRoute, not to access upstream providers.
+From [API Keys](http://localhost:20133/dashboard/api-manager), create a new key. Store this key since it will not appear again. Do note that this key is for tools to access OmniRoute, not to access upstream providers.
 
 ```bash
-curl http://localhost:20128/v1/models -H "Authorization: Bearer YOUR_KEY"
+curl http://localhost:20133/v1/models -H "Authorization: Bearer YOUR_KEY"
 ```
 
 You should see your connected models listed.
@@ -94,7 +94,7 @@ You should see your connected models listed.
 In your IDE or CLI tool, set:
 
 ```
-Base URL: http://localhost:20128/v1
+Base URL: http://localhost:20133/v1
 API Key:  [copy from Dashboard → Endpoints]
 Model:    auto
 ```
@@ -110,7 +110,7 @@ That's it! Your IDE now uses OmniRoute with automatic provider selection.
   - name: OmniRoute - Auto
     provider: openai
     model: auto
-    apiBase: http://localhost:20128/v1
+    apiBase: http://localhost:20133/v1
     apiKey: <YOUR_KEY>
 ```
 
@@ -144,7 +144,7 @@ You can do this manually via `codex` and command line parameters to specify endp
 
 ### Confirm your tool is routing to OmniRoute
 
-You can see the details of the request by clicking [Monitoring/Logs](http://localhost:20128/dashboard/logs) from the left sidebar. Clicking through shows you more details. As a side note, you can see what info gets sent up from your favorite harness. This is helpful from an educational and debugging perspective.
+You can see the details of the request by clicking [Monitoring/Logs](http://localhost:20133/dashboard/logs) from the left sidebar. Clicking through shows you more details. As a side note, you can see what info gets sent up from your favorite harness. This is helpful from an educational and debugging perspective.
 
 ---
 
@@ -173,7 +173,7 @@ OmniRoute itself is **free and open-source**. You only pay for the providers you
 
 ### "Can I use it with Claude Code / Cursor / Copilot?"
 
-**Yes!** OmniRoute works with any tool that supports OpenAI format. Just set the base URL to `http://localhost:20128/v1`. See the [CLI Tools Guide](../reference/CLI-TOOLS.md) for specific setup instructions.
+**Yes!** OmniRoute works with any tool that supports OpenAI format. Just set the base URL to `http://localhost:20133/v1`. See the [CLI Tools Guide](../reference/CLI-TOOLS.md) for specific setup instructions.
 
 ### "What if a provider goes down?"
 

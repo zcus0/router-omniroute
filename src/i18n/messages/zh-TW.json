@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8231,7 +8231,7 @@
     "version": "版本",
     "versionHint": "輸入「latest」或特定版本（例如 1.2.3）。",
     "servicePort": "連接埠",
-    "servicePortHint": "OmniRoute 和 9Router 必須使用不同的連接埠。9Router 的預設連接埠為 20130。",
+    "servicePortHint": "OmniRoute 和 9Router 必須使用不同的連接埠。9Router 的預設連接埠為 20133。",
     "installationFailed": "安裝失敗（HTTP {status}）",
     "installationSucceeded": "9Router 安裝成功。正在啟動…",
     "networkInstallFailed": "網路錯誤 — 無法連線至安裝端點",

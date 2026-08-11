@@ -24,7 +24,7 @@ test("reportReadinessTimeout prints a diagnostic instead of staying silent (#632
     const fakeSupervisor = {
       getRecentLog: () => ["[server] booting...", "[server] waiting on migrations"],
     };
-    reportReadinessTimeout(20128, fakeSupervisor);
+    reportReadinessTimeout(20133, fakeSupervisor);
 
     const combined = logs.join("\n");
     assert.notEqual(combined.trim(), "", "must not silently produce zero output on a timeout");

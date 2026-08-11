@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "Versão",
     "versionHint": "Introduza “latest” ou uma versão específica (por exemplo, 1.2.3).",
     "servicePort": "Porta",
-    "servicePortHint": "O OmniRoute e o 9Router devem utilizar portas diferentes. A porta predefinida do 9Router é a 20130.",
+    "servicePortHint": "O OmniRoute e o 9Router devem utilizar portas diferentes. A porta predefinida do 9Router é a 20133.",
     "installationFailed": "A instalação falhou (HTTP {status})",
     "installationSucceeded": "9Router instalado com sucesso. A iniciar…",
     "networkInstallFailed": "Erro de rede — não foi possível alcançar o endpoint de instalação",

@@ -578,7 +578,7 @@ export async function startLiveDashboardServer(
 
   return new Promise((resolve, reject) => {
     // Reject on bind failure (e.g. EADDRINUSE when the API bridge already holds
-    // 20129) instead of crashing the process — the crash-loop of issue #6324.
+    // 20133) instead of crashing the process — the crash-loop of issue #6324.
     // The listener MUST be on `wss`, not `server`: ws re-emits the server's
     // "error" via wss.emit(), which throws synchronously when wss has no
     // listener — before any `server.on("error")` handler could run. The server

@@ -45,5 +45,5 @@ test("cloudSync.stub.ts: syncToCloud soft-fails with feature-disabled message", 
 test("ninerouter.stub.ts: install / resolveSpawnArgs throw FeatureDisabledError", async () => {
   const stub = await import("../../../src/lib/services/installers/ninerouter.stub.ts");
   await assert.rejects(() => stub.installNinerouter(), /9router-installer/);
-  assert.throws(() => stub.resolveSpawnArgs("api-key", 20130), /9router-installer/);
+  assert.throws(() => stub.resolveSpawnArgs("api-key", 20133), /9router-installer/);
 });

@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "גרסה",
     "versionHint": "הזן „latest“ או גרסה ספציפית (לדוגמה, 1.2.3).",
     "servicePort": "פורט",
-    "servicePortHint": "OmniRoute ו-9Router חייבים להשתמש בפורטים שונים. פורט ברירת המחדל של 9Router הוא 20130.",
+    "servicePortHint": "OmniRoute ו-9Router חייבים להשתמש בפורטים שונים. פורט ברירת המחדל של 9Router הוא 20133.",
     "installationFailed": "ההתקנה נכשלה (HTTP {status})",
     "installationSucceeded": "9Router הותקן בהצלחה. מופעל…",
     "networkInstallFailed": "שגיאת רשת — לא ניתן היה לגשת לנקודת הקצה של ההתקנה",

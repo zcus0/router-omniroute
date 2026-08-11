@@ -35,8 +35,8 @@ Kluczowe zmienne na potrzeby developmentu:
 
 | Zmienna                | Domyślna (dev)           | Opis                        |
 | ---------------------- | ------------------------ | --------------------------- |
-| `PORT`                 | `20128`                  | Port serwera                |
-| `NEXT_PUBLIC_BASE_URL` | `http://localhost:20128` | Bazowy URL frontendu        |
+| `PORT`                 | `20133`                  | Port serwera                |
+| `NEXT_PUBLIC_BASE_URL` | `http://localhost:20133` | Bazowy URL frontendu        |
 | `JWT_SECRET`           | (wygeneruj powyżej)      | Sekret do podpisywania JWT  |
 | `INITIAL_PASSWORD`     | `CHANGEME`               | Hasło pierwszego logowania  |
 | `APP_LOG_LEVEL`        | `info`                   | Poziom szczegółowości logów |
@@ -66,7 +66,7 @@ npm run start
 npm run build:release   # rm -rf .build dist && build + writes dist/BUILD_SHA
 
 # Common port configuration
-PORT=20128 NEXT_PUBLIC_BASE_URL=http://localhost:20128 npm run dev
+PORT=20133 NEXT_PUBLIC_BASE_URL=http://localhost:20133 npm run dev
 ```
 
 ### Układ artefaktów builda
@@ -95,8 +95,8 @@ npm run build
 
 Domyślne URL-e:
 
-- **Dashboard**: `http://localhost:20128/dashboard`
-- **API**: `http://localhost:20128/v1`
+- **Dashboard**: `http://localhost:20133/dashboard`
+- **API**: `http://localhost:20133/v1`
 
 ---
 

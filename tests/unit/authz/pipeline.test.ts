@@ -354,7 +354,7 @@ test("runAuthzPipeline accepts dashboard mutations from configured public origin
   process.env.NEXT_PUBLIC_BASE_URL = "https://gateway.example.test";
 
   const response = await pipeline.runAuthzPipeline(
-    request("http://omniroute:20128/api/providers/health-autopilot/actions", {
+    request("http://omniroute:20133/api/providers/health-autopilot/actions", {
       method: "POST",
       headers: {
         cookie: await dashboardCookie(),
@@ -374,11 +374,11 @@ test("runAuthzPipeline rejects dashboard mutations from dynamic public origins w
   await forceAuthRequired();
 
   const response = await pipeline.runAuthzPipeline(
-    request("http://127.0.0.1:20128/api/settings", {
+    request("http://127.0.0.1:20133/api/settings", {
       method: "PATCH",
       headers: {
         cookie: await dashboardCookie(),
-        host: "127.0.0.1:20128",
+        host: "127.0.0.1:20133",
         origin: "https://random-tunnel.example.test",
         "content-type": "application/json",
         "sec-fetch-site": "same-origin",
@@ -398,7 +398,7 @@ test("runAuthzPipeline accepts dashboard mutations from dynamic public origins w
 
   const cookie = await dashboardCookie();
   const issued = csrf.issueDashboardCsrfToken(
-    request("http://127.0.0.1:20128/api/auth/csrf", {
+    request("http://127.0.0.1:20133/api/auth/csrf", {
       headers: { cookie },
     })
   );
@@ -412,11 +412,11 @@ test("runAuthzPipeline accepts dashboard mutations from dynamic public origins w
     ["DELETE", "/api/webhooks/webhook-1"],
   ] as const) {
     const response = await pipeline.runAuthzPipeline(
-      request(`http://127.0.0.1:20128${path}`, {
+      request(`http://127.0.0.1:20133${path}`, {
         method,
         headers: {
           cookie,
-          host: "127.0.0.1:20128",
+          host: "127.0.0.1:20133",
           origin: "https://random-tunnel.example.test",
           "content-type": "application/json",
           [dashboardCsrfConstants.DASHBOARD_CSRF_HEADER]: issued.token,
@@ -437,18 +437,18 @@ test("runAuthzPipeline does not let CSRF bypass cross-site fetch metadata", asyn
 
   const cookie = await dashboardCookie();
   const issued = csrf.issueDashboardCsrfToken(
-    request("http://127.0.0.1:20128/api/auth/csrf", {
+    request("http://127.0.0.1:20133/api/auth/csrf", {
       headers: { cookie },
     })
   );
   assert.ok(issued);
 
   const response = await pipeline.runAuthzPipeline(
-    request("http://127.0.0.1:20128/api/settings", {
+    request("http://127.0.0.1:20133/api/settings", {
       method: "PATCH",
       headers: {
         cookie,
-        host: "127.0.0.1:20128",
+        host: "127.0.0.1:20133",
         origin: "https://random-tunnel.example.test",
         "content-type": "application/json",
         [dashboardCsrfConstants.DASHBOARD_CSRF_HEADER]: issued.token,
@@ -469,7 +469,7 @@ test("runAuthzPipeline rejects dashboard mutations from invalid browser origin",
   process.env.NEXT_PUBLIC_BASE_URL = "https://gateway.example.test";
 
   const response = await pipeline.runAuthzPipeline(
-    request("http://omniroute:20128/api/providers/health-autopilot/actions", {
+    request("http://omniroute:20133/api/providers/health-autopilot/actions", {
       method: "POST",
       headers: {
         cookie: await dashboardCookie(),

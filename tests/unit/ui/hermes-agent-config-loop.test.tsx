@@ -61,7 +61,7 @@ beforeEach(() => {
               default: {
                 model: "openai/gpt-4o",
                 provider: "omniroute",
-                base_url: "http://localhost:20128",
+                base_url: "http://localhost:20133",
               },
             },
           }),
@@ -91,7 +91,7 @@ function renderExpandedCard() {
       <HermesAgentToolCard
         tool={{ name: "Hermes Agent", description: "Hermes Agent" }}
         isExpanded={true}
-        baseUrl="http://localhost:20128"
+        baseUrl="http://localhost:20133"
         apiKeys={[{ id: "key-1" }]}
         activeProviders={[]}
         batchStatus={null}

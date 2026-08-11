@@ -8,7 +8,7 @@ Run:  pip install requests  (if not already installed)
 import requests
 
 # Your local OmniRoute server — started with: npx omniroute
-API_URL = "http://localhost:20128/v1/chat/completions"
+API_URL = "http://localhost:20133/v1/chat/completions"
 
 headers = {
     "Content-Type": "application/json",

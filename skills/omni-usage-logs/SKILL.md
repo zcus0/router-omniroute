@@ -19,7 +19,7 @@ All requests require a valid Bearer token or session cookie. Obtain a token via 
 Get usage analytics
 
 ```bash
-curl https://localhost:20128/api/usage/analytics \
+curl https://localhost:20133/api/usage/analytics \
   -H "Authorization: Bearer $OMNIROUTE_TOKEN"
 ```
 
@@ -28,7 +28,7 @@ curl https://localhost:20128/api/usage/analytics \
 Get call logs
 
 ```bash
-curl https://localhost:20128/api/usage/call-logs \
+curl https://localhost:20133/api/usage/call-logs \
   -H "Authorization: Bearer $OMNIROUTE_TOKEN"
 ```
 
@@ -37,7 +37,7 @@ curl https://localhost:20128/api/usage/call-logs \
 Get a specific call log
 
 ```bash
-curl https://localhost:20128/api/usage/call-logs/{id} \
+curl https://localhost:20133/api/usage/call-logs/{id} \
   -H "Authorization: Bearer $OMNIROUTE_TOKEN"
 ```
 
@@ -46,7 +46,7 @@ curl https://localhost:20128/api/usage/call-logs/{id} \
 Get usage for a specific connection
 
 ```bash
-curl https://localhost:20128/api/usage/{connectionId} \
+curl https://localhost:20133/api/usage/{connectionId} \
   -H "Authorization: Bearer $OMNIROUTE_TOKEN"
 ```
 
@@ -55,7 +55,7 @@ curl https://localhost:20128/api/usage/{connectionId} \
 Get usage history
 
 ```bash
-curl https://localhost:20128/api/usage/history \
+curl https://localhost:20133/api/usage/history \
   -H "Authorization: Bearer $OMNIROUTE_TOKEN"
 ```
 
@@ -64,7 +64,7 @@ curl https://localhost:20128/api/usage/history \
 Get usage logs
 
 ```bash
-curl https://localhost:20128/api/usage/logs \
+curl https://localhost:20133/api/usage/logs \
   -H "Authorization: Bearer $OMNIROUTE_TOKEN"
 ```
 
@@ -73,7 +73,7 @@ curl https://localhost:20128/api/usage/logs \
 Get proxy logs
 
 ```bash
-curl https://localhost:20128/api/usage/proxy-logs \
+curl https://localhost:20133/api/usage/proxy-logs \
   -H "Authorization: Bearer $OMNIROUTE_TOKEN"
 ```
 
@@ -82,7 +82,7 @@ curl https://localhost:20128/api/usage/proxy-logs \
 Get request logs
 
 ```bash
-curl https://localhost:20128/api/usage/request-logs \
+curl https://localhost:20133/api/usage/request-logs \
   -H "Authorization: Bearer $OMNIROUTE_TOKEN"
 ```
 
@@ -93,7 +93,7 @@ Get usage budget status
 Returns current budget limits and consumption.
 
 ```bash
-curl https://localhost:20128/api/usage/budget \
+curl https://localhost:20133/api/usage/budget \
   -H "Authorization: Bearer $OMNIROUTE_TOKEN"
 ```
 
@@ -104,7 +104,7 @@ Configure usage budget
 Set or update budget limits for usage tracking.
 
 ```bash
-curl -X POST https://localhost:20128/api/usage/budget \
+curl -X POST https://localhost:20133/api/usage/budget \
   -H "Authorization: Bearer $OMNIROUTE_TOKEN"
   -H "Content-Type: application/json" \
   -d '{}'
@@ -122,7 +122,7 @@ Only successful (`status = 200`) calls with a non-null cache column are counted.
 
 
 ```bash
-curl https://localhost:20128/api/usage/cache-health \
+curl https://localhost:20133/api/usage/cache-health \
   -H "Authorization: Bearer $OMNIROUTE_TOKEN"
 ```
 
@@ -133,7 +133,7 @@ Get per-model/provider latency statistics
 Aggregates `usage_history` rows into per-(provider, model) latency stats (avg/p50/p95/p99, std-dev, TTFT, tokens/sec) over a rolling window. Falls back from successful-only to all-sample rows when the successful count is below `minSamples`.
 
 ```bash
-curl https://localhost:20128/api/usage/model-latency-stats \
+curl https://localhost:20133/api/usage/model-latency-stats \
   -H "Authorization: Bearer $OMNIROUTE_TOKEN"
 ```
 

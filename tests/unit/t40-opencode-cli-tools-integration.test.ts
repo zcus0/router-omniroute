@@ -59,30 +59,30 @@ test("T40: OpenCode config path resolves per-platform", () => {
 
 test("T40: OpenCode config generator includes endpoint and selected API key", () => {
   const providerConfig = buildOpenCodeProviderConfig({
-    baseUrl: "http://localhost:20128/v1/",
+    baseUrl: "http://localhost:20133/v1/",
     apiKey: "sk_test_opencode",
     model: "claude-sonnet-4-5-thinking",
   });
-  assert.equal(providerConfig.options.baseURL, "http://localhost:20128/v1");
+  assert.equal(providerConfig.options.baseURL, "http://localhost:20133/v1");
   assert.equal(providerConfig.options.apiKey, "sk_test_opencode");
   assert.ok(providerConfig.models["claude-sonnet-4-5-thinking"]);
 
   const mergedConfig = mergeOpenCodeConfig(
     { provider: { custom: { name: "Custom Provider" } } },
     {
-      baseUrl: "http://localhost:20128/v1",
+      baseUrl: "http://localhost:20133/v1",
       apiKey: "sk_test_opencode",
       model: "claude-sonnet-4-5-thinking",
     }
   );
   assert.ok(mergedConfig.provider.custom);
-  assert.equal(mergedConfig.provider.omniroute.options.baseURL, "http://localhost:20128/v1");
+  assert.equal(mergedConfig.provider.omniroute.options.baseURL, "http://localhost:20133/v1");
   assert.equal(mergedConfig.provider.omniroute.options.apiKey, "sk_test_opencode");
 });
 
 test("T40: OpenCode config document uses current provider schema", () => {
   const configDocument = buildOpenCodeConfigDocument({
-    baseUrl: "http://localhost:20128/v1/",
+    baseUrl: "http://localhost:20133/v1/",
     apiKey: "sk_test_opencode",
     models: ["cc/claude-sonnet-4-20250514", "gg/gemini-2.5-pro"],
     modelLabels: {
@@ -94,7 +94,7 @@ test("T40: OpenCode config document uses current provider schema", () => {
   assert.equal(configDocument.$schema, "https://opencode.ai/config.json");
   assert.ok(configDocument.provider.omniroute);
   assert.equal(configDocument.provider.omniroute.npm, "@ai-sdk/openai-compatible");
-  assert.equal(configDocument.provider.omniroute.options.baseURL, "http://localhost:20128/v1");
+  assert.equal(configDocument.provider.omniroute.options.baseURL, "http://localhost:20133/v1");
   assert.equal(configDocument.provider.omniroute.options.apiKey, "sk_test_opencode");
   assert.deepEqual(Object.keys(configDocument.provider.omniroute.models), [
     "cc/claude-sonnet-4-20250514",
@@ -113,7 +113,7 @@ test("T40: OpenCode config document uses current provider schema", () => {
 
 test("T40: OpenCode explicit multi-model selection overrides fallback defaults", () => {
   const providerConfig = buildOpenCodeProviderConfig({
-    baseUrl: "http://localhost:20128/v1/",
+    baseUrl: "http://localhost:20133/v1/",
     apiKey: "sk_test_opencode",
     models: ["custom/provider-a", "custom/provider-b"],
     modelLabels: {
@@ -144,7 +144,7 @@ test("T40: OpenCode merge preserves unrelated config and updates only provider.o
       },
     },
     {
-      baseUrl: "http://localhost:20128/v1",
+      baseUrl: "http://localhost:20133/v1",
       apiKey: "sk_test_opencode",
       models: ["cx/gpt-5.6-sol"],
       modelLabels: { "cx/gpt-5.6-sol": "GPT-5.6 Sol" },

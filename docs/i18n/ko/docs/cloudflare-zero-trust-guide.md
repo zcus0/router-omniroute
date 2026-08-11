@@ -10,8 +10,8 @@ Este guia documenta o padrão ouro de infraestrutura de rede para proteger o **O
 
 Nós ativamos o OmniRoute em modo **Split-Port** através do PM2:
 
-- **Porta \`20128\`:** Roda **apenas a API** `/v1`.
-- **Porta \`20129\`:** Roda **apenas o Dashboard** Administrativo visual.
+- **Porta \`20133\`:** Roda **apenas a API** `/v1`.
+- **Porta \`20133\`:** Roda **apenas o Dashboard** Administrativo visual.
 
 Além disso, o serviço interno exige \`REQUIRE_API_KEY=true\`, o que significa que nenhum agente pode consumir os endpoints da API sem enviar um "Bearer Token" legítimo gerado na aba API Keys do Painel.
 
@@ -44,14 +44,14 @@ Ainda na tela do Tunnel recém-criado, vá para a aba **Public Hostnames** e adi
 - **Subdomain:** \`api\`
 - **Domain:** \`seuglobal.com.br\` (escolha seu domínio real)
 - **Service Type:** \`HTTP\`
-- **URL:** \`127.0.0.1:20128\` _(Porta interna da API)_
+- **URL:** \`127.0.0.1:20133\` _(Porta interna da API)_
 
 ### Rota 2: Painel Zero Trust (Fechado)
 
 - **Subdomain:** \`omniroute\` ou \`painel\`
 - **Domain:** \`seuglobal.com.br\`
 - **Service Type:** \`HTTP\`
-- **URL:** \`127.0.0.1:20129\` _(Porta interna do App/Visual)_
+- **URL:** \`127.0.0.1:20133\` _(Porta interna do App/Visual)_
 
 Neste momento, a conectividade "Física" está resolvida. Agora vamos blindar de verdade.
 
@@ -70,7 +70,7 @@ Nenhuma senha local protege melhor o seu painel do que remover totalmente o aces
 7. Em **Include**, no seletor de "Selector" escolha \`Emails\` e digite o seu email, por exemplo \`admin@spgeo.com.br\`.
 8. Salve (`Add application`).
 
-> **O que isso fez:** Se você tentar abrir \`omniroute.seuglobal.com.br\`, não cai mais na sua aplicação OmniRoute! Cai numa tela elegante da Cloudflare pedindo para digitar seu email. Somente se você (ou o email que você botou) for digitado lá, ele recebe no Outlook/Gmail um código de 6 dígitos temporário que libera o túnel até a porta \`20129\`.
+> **O que isso fez:** Se você tentar abrir \`omniroute.seuglobal.com.br\`, não cai mais na sua aplicação OmniRoute! Cai numa tela elegante da Cloudflare pedindo para digitar seu email. Somente se você (ou o email que você botou) for digitado lá, ele recebe no Outlook/Gmail um código de 6 dígitos temporário que libera o túnel até a porta \`20133\`.
 
 ---
 

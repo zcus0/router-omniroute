@@ -37,7 +37,7 @@ function createLog() {
 }
 
 function createRequest(model: string): Request {
-  return new Request("http://localhost:20128/v1/images/generations", {
+  return new Request("http://localhost:20133/v1/images/generations", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ model, prompt: "a cat" }),

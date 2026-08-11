@@ -12,7 +12,7 @@ function parsePort(value: string | undefined, fallback: number): number {
 }
 
 function resolvePort(optsPort: string | undefined, envPort: string | undefined): number {
-  return parsePort(optsPort ?? envPort ?? "20128", 20128);
+  return parsePort(optsPort ?? envPort ?? "20133", 20133);
 }
 
 test("dashboard port: uses --port flag when explicitly provided, overriding env", () => {
@@ -21,28 +21,28 @@ test("dashboard port: uses --port flag when explicitly provided, overriding env"
 });
 
 test("dashboard port: falls back to PORT env var when --port is not provided", () => {
-  const port = resolvePort(undefined, "20129");
-  assert.equal(port, 20129);
+  const port = resolvePort(undefined, "20133");
+  assert.equal(port, 20133);
 });
 
-test("dashboard port: falls back to 20128 when neither --port nor PORT env var is set", () => {
+test("dashboard port: falls back to 20133 when neither --port nor PORT env var is set", () => {
   const port = resolvePort(undefined, undefined);
-  assert.equal(port, 20128);
+  assert.equal(port, 20133);
 });
 
-test("dashboard port: invalid --port (non-numeric) falls back to 20128", () => {
+test("dashboard port: invalid --port (non-numeric) falls back to 20133", () => {
   const port = resolvePort("abc", undefined);
-  assert.equal(port, 20128);
+  assert.equal(port, 20133);
 });
 
-test("dashboard port: --port 0 (out of range) falls back to 20128", () => {
+test("dashboard port: --port 0 (out of range) falls back to 20133", () => {
   const port = resolvePort("0", undefined);
-  assert.equal(port, 20128);
+  assert.equal(port, 20133);
 });
 
-test("dashboard port: --port 70000 (out of range) falls back to 20128", () => {
+test("dashboard port: --port 70000 (out of range) falls back to 20133", () => {
   const port = resolvePort("70000", undefined);
-  assert.equal(port, 20128);
+  assert.equal(port, 20133);
 });
 
 test("dashboard URL generation: http://localhost:<port> built correctly for a custom port", () => {

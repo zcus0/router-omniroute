@@ -94,7 +94,7 @@ function startContainer(): { hostPort: number; netnsPath: string } {
     "--name",
     CONTAINER_NAME,
     "-p",
-    "127.0.0.1::20128",
+    "127.0.0.1::20133",
     "-v",
     `${DATA_DIR_HOST}:/app/data`,
     "--env-file",
@@ -102,7 +102,7 @@ function startContainer(): { hostPort: number; netnsPath: string } {
     IMAGE_TAG,
   ]);
 
-  const portOutput = run("podman", ["port", CONTAINER_NAME, "20128/tcp"]);
+  const portOutput = run("podman", ["port", CONTAINER_NAME, "20133/tcp"]);
   const hostPort = Number(portOutput.split(":").pop());
   if (!Number.isFinite(hostPort)) {
     throw new Error(`could not parse assigned host port from: ${portOutput}`);

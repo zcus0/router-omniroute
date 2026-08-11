@@ -14,7 +14,7 @@ const TEST_DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "omniroute-9router-m
 process.env.DATA_DIR = TEST_DATA_DIR;
 process.env.NODE_ENV = "test";
 process.env.DISABLE_SQLITE_AUTO_BACKUP = "true";
-process.env.NINEROUTER_PORT = "20130";
+process.env.NINEROUTER_PORT = "20133";
 
 // Must import db core first so the DB is initialised at the test path.
 const core = await import("../../../../src/lib/db/core.ts");

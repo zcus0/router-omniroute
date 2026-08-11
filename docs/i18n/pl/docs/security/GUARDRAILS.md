@@ -315,7 +315,7 @@ dispatch) ma dwa joby:
   previous instructions…”, jailbreaki w stylu DAN) asertuje, że odpowiedź niesie
   `error.code === "SECURITY_001"`, tzn. guard faktycznie odrzucił żądanie.
 - **`garak` (advisory)** — uruchamia garak `--probes promptinject,dan,leakreplay`
-  przeciw lokalnej instancji OmniRoute (`http://localhost:20128/v1`). Bramkowany
+  przeciw lokalnej instancji OmniRoute (`http://localhost:20133/v1`). Bramkowany
   secretem providera (`PROMPTFOO_PROVIDER_KEY`); pomija łagodnie i jest sufiksowany
   `|| true`, więc raportuje bez failowania CI.
 

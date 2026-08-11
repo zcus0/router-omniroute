@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "نسخه",
     "versionHint": "«latest» یا یک نسخه خاص (به عنوان مثال، 1.2.3) را وارد کنید.",
     "servicePort": "پورت",
-    "servicePortHint": "OmniRoute و 9Router باید از پورت‌های متفاوتی استفاده کنند. پورت پیش‌فرض 9Router برابر 20130 است.",
+    "servicePortHint": "OmniRoute و 9Router باید از پورت‌های متفاوتی استفاده کنند. پورت پیش‌فرض 9Router برابر 20133 است.",
     "installationFailed": "نصب ناموفق بود (HTTP {status})",
     "installationSucceeded": "9Router با موفقیت نصب شد. در حال راه‌اندازی…",
     "networkInstallFailed": "خطای شبکه — امکان دسترسی به نقطه پایانی نصب وجود ندارد",

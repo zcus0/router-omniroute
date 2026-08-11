@@ -10,8 +10,8 @@
 
 我们通过 PM2 以 **Split-Port** 模式启动了 OmniRoute：
 
-- **端口 `20128`：** 仅运行 **API** `/v1`。
-- **端口 `20129`：** 仅运行可视化管理 **Dashboard**。
+- **端口 `20133`：** 仅运行 **API** `/v1`。
+- **端口 `20133`：** 仅运行可视化管理 **Dashboard**。
 
 此外，内部服务要求 `REQUIRE_API_KEY=true`，这意味着任何代理程序都必须发送在管理面板 API Keys 标签页中生成的有效 "Bearer Token" 才能访问 API 端点。
 
@@ -44,14 +44,14 @@
 - **Subdomain：** `api`
 - **Domain：** `yourdomain.com`（选择您的实际域名）
 - **Service Type：** `HTTP`
-- **URL：** `127.0.0.1:20128` _（API 内部端口）_
+- **URL：** `127.0.0.1:20133` _（API 内部端口）_
 
 ### 路由 2：Zero Trust 管理面板（封闭）
 
 - **Subdomain：** `omniroute` 或 `panel`
 - **Domain：** `yourdomain.com`
 - **Service Type：** `HTTP`
-- **URL：** `127.0.0.1:20129` _（App/可视化内部端口）_
+- **URL：** `127.0.0.1:20133` _（App/可视化内部端口）_
 
 此时，"物理"连接已经解决。现在我们要真正加固它。
 
@@ -70,7 +70,7 @@
 7. 在 **Include** 中，"Selector" 选择 `Emails`，输入您的邮箱，例如 `admin@example.com`。
 8. 保存（`Add application`）。
 
-> **效果：** 如果您尝试打开 `omniroute.yourdomain.com`，将不再直接进入您的 OmniRoute 应用！而是跳转到一个精美的 Cloudflare 页面，要求输入邮箱地址。只有您（或您填写的邮箱）输入后，Outlook/Gmail 会收到一个 6 位临时验证码，验证通过后才会解除隧道限制，允许访问 `20129` 端口。
+> **效果：** 如果您尝试打开 `omniroute.yourdomain.com`，将不再直接进入您的 OmniRoute 应用！而是跳转到一个精美的 Cloudflare 页面，要求输入邮箱地址。只有您（或您填写的邮箱）输入后，Outlook/Gmail 会收到一个 6 位临时验证码，验证通过后才会解除隧道限制，允许访问 `20133` 端口。
 
 ---
 

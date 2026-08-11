@@ -43,7 +43,7 @@ OmniRoute 的常見問題與解決方案。
 | 問題                                                 | 解決方案                                                                                                                                   |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | 首次登入無法運作                                     | 在 `.env` 中設定 `INITIAL_PASSWORD`（無硬編碼預設值）                                                                                      |
-| 儀表板開啟在錯誤的連接埠                             | 設定 `PORT=20128` 和 `NEXT_PUBLIC_BASE_URL=http://localhost:20128`                                                                         |
+| 儀表板開啟在錯誤的連接埠                             | 設定 `PORT=20133` 和 `NEXT_PUBLIC_BASE_URL=http://localhost:20133`                                                                         |
 | 沒有日誌寫入磁碟                                     | 設定 `APP_LOG_TO_FILE=true`，並確認呼叫記錄捕捉功能已啟用                                                                                  |
 | EACCES：權限被拒                                     | 設定 `DATA_DIR=/path/to/writable/dir` 以覆蓋 `~/.omniroute`                                                                                |
 | 路由策略未儲存                                       | 更新至最新的 v3.x 版本（早期版本已修復 Zod schema 以確保設定持續性）                                                                       |
@@ -63,7 +63,7 @@ OmniRoute 的常見問題與解決方案。
 
 **這是誤判。沒有任何檔案受感染，也無需任何操作。**
 
-Avast 和 AVG 執行啟發式掃描，會將包含大量類似 HTTP 請求連結的純文字/Markdown 檔案標記為可疑。OmniRoute 的 `README.md` 隨 npm 套件一起發布（它列在 `package.json` → `files` 中），因此在全域安裝時會出現在 `node_modules/omniroute/README.md` — 而其中包含約 15 個 `http://localhost:20128/...` 的範例（MCP HTTP/SSE 端點、A2A `.well-known` URL 以及 `curl` 程式碼片段）。這樣的連結密度足以觸發啟發式掃描。
+Avast 和 AVG 執行啟發式掃描，會將包含大量類似 HTTP 請求連結的純文字/Markdown 檔案標記為可疑。OmniRoute 的 `README.md` 隨 npm 套件一起發布（它列在 `package.json` → `files` 中），因此在全域安裝時會出現在 `node_modules/omniroute/README.md` — 而其中包含約 15 個 `http://localhost:20133/...` 的範例（MCP HTTP/SSE 端點、A2A `.well-known` URL 以及 `curl` 程式碼片段）。這樣的連結密度足以觸發啟發式掃描。
 
 如果這個問題是最近才發生的：檔案的本質並未改變。README 增加了端點表格（新增了 MCP HTTP + SSE + A2A）和更多 `curl` 範例，使其超過了閾值。
 
@@ -230,7 +230,7 @@ OmniRoute 會自動刷新 Token。如果問題持續存在：
 
 ### 雲端同步錯誤
 
-1. 確認 `BASE_URL` 指向您執行的實例（例如 `http://localhost:20128`）
+1. 確認 `BASE_URL` 指向您執行的實例（例如 `http://localhost:20133`）
 2. 確認 `CLOUD_URL` 指向您的雲端端點（例如 `https://omniroute.dev`）
 3. 保持 `NEXT_PUBLIC_*` 的值與伺服器端的值一致
 
@@ -254,7 +254,7 @@ OmniRoute 會自動刷新 Token。如果問題持續存在：
 
 ### CLI 工具顯示未安裝
 
-1. 檢查執行環境欄位：`curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+1. 檢查執行環境欄位：`curl http://localhost:20133/api/cli-tools/runtime/codex | jq`
 2. 對於可攜帶模式：使用映像檔目標 `runner-cli`（內建 CLI）
 3. 對於主機掛載模式：設定 `CLI_EXTRA_PATHS` 並將主機 bin 目錄以唯讀方式掛載
 4. 如果 `installed=true` 且 `runnable=false`：二進位檔案已找到但健康檢查失敗
@@ -262,9 +262,9 @@ OmniRoute 會自動刷新 Token。如果問題持續存在：
 ### 快速執行環境驗證
 
 ```bash
-curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
-curl -s http://localhost:20128/api/cli-tools/claude-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
-curl -s http://localhost:20128/api/cli-tools/openclaw-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
+curl -s http://localhost:20133/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
+curl -s http://localhost:20133/api/cli-tools/claude-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
+curl -s http://localhost:20133/api/cli-tools/openclaw-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
 ```
 
 ---
@@ -292,10 +292,10 @@ curl -s http://localhost:20128/api/cli-tools/openclaw-settings | jq '{installed,
 
 ```bash
 # 健康狀態儀表板
-http://localhost:20128/dashboard/health
+http://localhost:20133/dashboard/health
 
 # API 健康狀態檢查
-curl http://localhost:20128/api/monitoring/health
+curl http://localhost:20133/api/monitoring/health
 ```
 
 ### 執行環境儲存

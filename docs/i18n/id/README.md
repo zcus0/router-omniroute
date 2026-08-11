@@ -152,7 +152,7 @@ _Hubungkan IDE atau alat CLI berbasis AI apa pun melalui OmniRoute — gateway A
     </tr>
   </table>
 
-<sub>📡 Semua agen terhubung melalui <code>http://localhost:20128/v1</code> atau <code>http://cloud.omniroute.online/v1</code> — satu konfigurasi, model dan kuota tak terbatas</sub>
+<sub>📡 Semua agen terhubung melalui <code>http://localhost:20133/v1</code> atau <code>http://cloud.omniroute.online/v1</code> — satu konfigurasi, model dan kuota tak terbatas</sub>
 
 ---
 
@@ -202,7 +202,7 @@ Perintah ini menghasilkan `system-info.txt` berisi versi Node.js, versi OmniRout
 │  Your CLI   │  (Claude Code, Codex, OpenClaw, Cursor, Cline...)
 │   Tool      │
 └──────┬──────┘
-       │ http://localhost:20128/v1
+       │ http://localhost:20133/v1
        ↓
 ┌─────────────────────────────────────────┐
 │           OmniRoute (Router Cerdas)       │
@@ -252,7 +252,7 @@ OpenAI menggunakan satu format, Claude (Anthropic) menggunakan format lain, Gemi
 
 **Cara OmniRoute menyelesaikannya:**
 
-- **Endpoint Terpadu** — Satu `http://localhost:20128/v1` berfungsi sebagai proxy untuk semua 100+ penyedia
+- **Endpoint Terpadu** — Satu `http://localhost:20133/v1` berfungsi sebagai proxy untuk semua 100+ penyedia
 - **Translasi Format** — Otomatis dan transparan: OpenAI ↔ Claude ↔ Gemini ↔ Responses API
 - **Sanitasi Respons** — Menghapus field non-standar (`x_groq`, `usage_breakdown`, `service_tier`) yang merusak OpenAI SDK v1.83+
 - **Normalisasi Peran** — Mengonversi `developer` → `system` untuk penyedia non-OpenAI; `system` → `user` untuk GLM/ERNIE
@@ -336,7 +336,7 @@ Penyedia AI bisa menjadi tidak stabil, mengembalikan kesalahan 5xx, atau mencapa
 - **Dashboard Alat CLI** — Halaman khusus dengan pengaturan satu klik untuk Claude Code, Codex CLI, OpenClaw, Kilo Code, Antigravity, Cline
 - **Generator Konfigurasi GitHub Copilot** — Menghasilkan `chatLanguageModels.json` untuk VS Code dengan pemilihan model massal
 - **Wizard Orientasi** — Pengaturan terpandu 4 langkah untuk pengguna pertama kali
-- **Satu endpoint, semua model** — Konfigurasi `http://localhost:20128/v1` sekali, akses 100+ penyedia
+- **Satu endpoint, semua model** — Konfigurasi `http://localhost:20133/v1` sekali, akses 100+ penyedia
 
 </details>
 
@@ -739,7 +739,7 @@ Outcome: deep fallback depth for deadline-critical workloads
 | 3    | Connect **Qwen** (Device Code)                         | qwen3-coder-plus, qwen3-coder-flash... — **unlimited**             |
 | 4    | `/dashboard/combos` → **Templat Tumpukan Gratis ($0)** | Round-robin semua penyedia gratis secara otomatis                  |
 
-**Arahkan IDE/CLI apa pun ke:** `http://localhost:20128/v1` · Kunci API: `any-string` · Selesai.
+**Arahkan IDE/CLI apa pun ke:** `http://localhost:20133/v1` · Kunci API: `any-string` · Selesai.
 
 > **Cakupan ekstra opsional (juga gratis):** Kunci API Groq (gratis 30 RPM), NVIDIA NIM (gratis 40 RPM, 70+ model), Cerebras (1 juta tok/hari), kunci API LongCat (50 juta token/hari!), Cloudflare Workers AI (10 ribu neuron/hari, 50+ model).
 
@@ -759,7 +759,7 @@ omniroute
 > omniroute
 > ```
 
-Dasbor terbuka di `http://localhost:20128` dan URL dasar API adalah `http://localhost:20128/v1`.
+Dasbor terbuka di `http://localhost:20133` dan URL dasar API adalah `http://localhost:20133/v1`.
 
 #### Arch Linux (AUR)
 
@@ -772,7 +772,7 @@ systemctl --user enable --now omniroute.service
 
 | Command                 | Description                                                     |
 | ----------------------- | --------------------------------------------------------------- |
-| `omniroute`             | Mulai server (`PORT=20128`, API dan dasbor pada port yang sama) |
+| `omniroute`             | Mulai server (`PORT=20133`, API dan dasbor pada port yang sama) |
 | `omniroute --port 3000` | Set canonical/API port to 3000                                  |
 | `omniroute --mcp`       | Mulai server MCP (stdio transport)                              |
 | `omniroute --no-open`   | Don't auto-open browser                                         |
@@ -781,9 +781,9 @@ systemctl --user enable --now omniroute.service
 Optional split-port mode:
 
 ```bash
-PORT=20128 DASHBOARD_PORT=20129 omniroute
-# API:       http://localhost:20128/v1
-# Dashboard: http://localhost:20129
+PORT=20133 DASHBOARD_PORT=20133 omniroute
+# API:       http://localhost:20133/v1
+# Dashboard: http://localhost:20133
 ```
 
 ### 2) Menghapus Instalasi
@@ -845,7 +845,7 @@ waktu tunggu juga lebih tinggi daripada waktu tunggu aliran/pengambilan OmniRout
 ### 3) Arahkan alat pengkodean Anda ke OmniRoute
 
 ```txt
-Base URL: http://localhost:20128/v1
+Base URL: http://localhost:20133/v1
 API Key:  [copy from Endpoint page]
 Model:    if/kimi-k2-thinking (or any provider/model prefix)
 ```
@@ -866,11 +866,11 @@ Kemudian sambungkan klien MCP Anda melalui `stdio` dan uji alat seperti:
 **A2A (untuk alur kerja agen-ke-agen):**
 
 ```bash
-curl http://localhost:20128/.well-known/agent.json
+curl http://localhost:20133/.well-known/agent.json
 ```
 
 ```bash
-curl -X POST http://localhost:20128/a2a \
+curl -X POST http://localhost:20133/a2a \
   -H 'content-type: application/json' \
   -d '{"jsonrpc":"2.0","id":"quickstart","method":"message/send","params":{"skill":"quota-management","messages":[{"role":"user","content":"Give me a short quota summary."}]}}'
 ```
@@ -888,7 +888,7 @@ Suite ini memvalidasi alur klien MCP dan A2A yang sebenarnya terhadap aplikasi y
 ```bash
 cp .env.example .env
 npm install
-PORT=20128 DASHBOARD_PORT=20129 NEXT_PUBLIC_BASE_URL=http://localhost:20129 npm run dev
+PORT=20133 DASHBOARD_PORT=20133 NEXT_PUBLIC_BASE_URL=http://localhost:20133 npm run dev
 ```
 
 <details>
@@ -982,7 +982,7 @@ do_install() {
 
 	cat > "${WRKDIR}/omniroute" <<'EOF'
 #!/bin/sh
-export PORT="${PORT:-20128}"
+export PORT="${PORT:-20133}"
 export DATA_DIR="${DATA_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/omniroute}"
 export APP_LOG_TO_FILE="${APP_LOG_TO_FILE:-false}"
 mkdir -p "${DATA_DIR}"
@@ -1011,7 +1011,7 @@ docker run -d \
   --name omniroute \
   --restart unless-stopped \
   --stop-timeout 40 \
-  -p 20128:20128 \
+  -p 20133:20133 \
   -v omniroute-data:/app/data \
   diegosouzapw/omniroute:latest
 ```
@@ -1027,7 +1027,7 @@ docker run -d \
   --restart unless-stopped \
   --stop-timeout 40 \
   --env-file .env \
-  -p 20128:20128 \
+  -p 20133:20133 \
   -v omniroute-data:/app/data \
   diegosouzapw/omniroute:latest
 ```
@@ -1068,7 +1068,7 @@ services:
     volumes:
       - omniroute-data:/app/data
     environment:
-      - PORT=20128
+      - PORT=20133
       - NEXT_PUBLIC_BASE_URL=https://your-domain.com
 
   caddy:
@@ -1078,7 +1078,7 @@ services:
     ports:
       - "80:80"
       - "443:443"
-    command: caddy reverse-proxy --from https://your-domain.com --to http://omniroute:20128
+    command: caddy reverse-proxy --from https://your-domain.com --to http://omniroute:20133
 
 volumes:
   omniroute-data:
@@ -1586,13 +1586,13 @@ API yang berguna untuk otomatisasi:
 Temukan agennya:
 
 ```bash
-curl http://localhost:20128/.well-known/agent.json
+curl http://localhost:20133/.well-known/agent.json
 ```
 
 Send a task:
 
 ```bash
-curl -X POST http://localhost:20128/a2a \
+curl -X POST http://localhost:20133/a2a \
   -H 'content-type: application/json' \
   -d '{"jsonrpc":"2.0","id":"setup-a2a","method":"message/send","params":{"skill":"quota-management","messages":[{"role":"user","content":"Summarize quota status."}]}}'
 ```
@@ -1851,7 +1851,7 @@ Cost: $0 forever!
 
 ```
 Settings → Models → Advanced:
-  OpenAI API Base URL: http://localhost:20128/v1
+  OpenAI API Base URL: http://localhost:20133/v1
   OpenAI API Key: [from OmniRoute dashboard]
   Model: cc/claude-opus-4-7
 ```
@@ -1863,7 +1863,7 @@ Gunakan halaman **Alat CLI** di dasbor untuk konfigurasi sekali klik, atau edit 
 ### Codex CLI
 
 ```bash
-export OPENAI_BASE_URL="http://localhost:20128"
+export OPENAI_BASE_URL="http://localhost:20133"
 export OPENAI_API_KEY="your-omniroute-api-key"
 
 codex "your prompt"
@@ -1884,7 +1884,7 @@ Dashboard → CLI Tools → OpenClaw → Select Model → Apply
   "models": {
     "providers": {
       "omniroute": {
-        "baseUrl": "http://127.0.0.1:20128/v1",
+        "baseUrl": "http://127.0.0.1:20133/v1",
         "apiKey": "sk_omniroute",
         "api": "openai-completions"
       }
@@ -1900,7 +1900,7 @@ Dashboard → CLI Tools → OpenClaw → Select Model → Apply
 ```
 Settings → API Configuration:
   Provider: OpenAI Compatible
-  Base URL: http://localhost:20128/v1
+  Base URL: http://localhost:20133/v1
   API Key: [from OmniRoute dashboard]
   Model: if/kimi-k2-thinking
 ```
@@ -1925,7 +1925,7 @@ opencode
       "npm": "@ai-sdk/openai-compatible",
       "name": "OmniRoute",
       "options": {
-        "baseURL": "http://localhost:20128/v1"
+        "baseURL": "http://localhost:20133/v1"
       },
       "models": {
         "cc/claude-sonnet-4-20250514": { "name": "Claude Sonnet 4" },
@@ -2045,7 +2045,7 @@ Di kolom **"URI pengalihan resmi"**, tambahkan:
 https://your-server.com/callback
 ```
 
-> Ganti `your-server.com` dengan domain atau IP server Anda (sertakan port jika diperlukan, misalnya `http://45.33.32.156:20128/callback`).
+> Ganti `your-server.com` dengan domain atau IP server Anda (sertakan port jika diperlukan, misalnya `http://45.33.32.156:20133/callback`).
 
 **4. Simpan dan salin kredensial**
 

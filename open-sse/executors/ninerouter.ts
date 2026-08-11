@@ -31,7 +31,7 @@ import { buildErrorBody } from "../utils/error.ts";
 import { getSupervisor } from "@/lib/services/registry";
 import { getOrCreateApiKey } from "@/lib/services/apiKey";
 
-const DEFAULT_PORT = 20130;
+const DEFAULT_PORT = 20133;
 const DEFAULT_HOST = "127.0.0.1";
 const HEALTH_CHECK_TIMEOUT_MS = 3_000;
 

@@ -16,4 +16,4 @@ ALTER TABLE version_manager ADD COLUMN last_sync_at TEXT;
 INSERT OR IGNORE INTO version_manager
   (tool, status, port, auto_start, auto_update, provider_expose)
 VALUES
-  ('9router', 'not_installed', 20130, 0, 1, 1);
+  ('9router', 'not_installed', 20133, 0, 1, 1);

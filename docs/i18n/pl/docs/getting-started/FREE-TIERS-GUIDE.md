@@ -83,7 +83,7 @@ Następnie użyj `model: "auto"`, a OmniRoute:
 
 ### Krok 1: Otwórz dashboard
 
-Wejdź na `http://localhost:20128` w przeglądarce.
+Wejdź na `http://localhost:20133` w przeglądarce.
 
 ### Krok 2: Przejdź do Providers
 

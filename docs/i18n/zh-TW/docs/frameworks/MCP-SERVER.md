@@ -21,7 +21,7 @@ omniroute --mcp
 或透過 open-sse 傳輸層：
 
 ```bash
-# HTTP 可串流傳輸（連接埠 20130）
+# HTTP 可串流傳輸（連接埠 20133）
 omniroute --dev  # MCP 會自動在 /mcp 端點啟動
 ```
 
@@ -181,15 +181,15 @@ CCR 條目僅存在於記憶體中，重新啟動後即消失。每個區塊限�
 
 ```bash
 # 設定代碼
-curl -X POST http://localhost:20128/api/settings/notion \
+curl -X POST http://localhost:20133/api/settings/notion \
   -H "Content-Type: application/json" \
   -d '{"token": "ntn_..."}'
 
 # 檢查狀態
-curl http://localhost:20128/api/settings/notion
+curl http://localhost:20133/api/settings/notion
 
 # 斷開連線
-curl -X DELETE http://localhost:20128/api/settings/notion
+curl -X DELETE http://localhost:20133/api/settings/notion
 ```
 
 | 工具                           | 範圍            | 說明                                                           |
@@ -292,7 +292,7 @@ MCP 工具透過 API 金鑰範圍進行認證。範圍強制執行集中於 `ope
 
 | 變數                                      | 預設值                             | 用途                                                                                                                        |
 | :---------------------------------------- | :--------------------------------- | :-------------------------------------------------------------------------------------------------------------------------- |
-| `OMNIROUTE_BASE_URL`                      | `http://localhost:20128`           | MCP 伺服器在呼叫 OmniRoute 內部 API 時使用的基礎 URL                                                                        |
+| `OMNIROUTE_BASE_URL`                      | `http://localhost:20133`           | MCP 伺服器在呼叫 OmniRoute 內部 API 時使用的基礎 URL                                                                        |
 | `OMNIROUTE_API_KEY`                       | （空）                             | 轉發為 `Authorization: <key>` 至內部 API 呼叫的 API 金鑰                                                                      |
 | `OMNIROUTE_MCP_ENFORCE_SCOPES`            | `false`（僅 `"true"` 啟用）          | 啟用時，缺少範圍會拒絕工具呼叫，並在稽核日誌中記錄 `scope_denied:<原因>`                                                      |
 | `OMNIROUTE_MCP_SCOPES`                    | （空）                             | 逗號分隔的範圍允許清單，視為預設「可用」（用於呼叫者未提供自身範圍時）                                                          |

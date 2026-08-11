@@ -10,14 +10,14 @@ import {
 
 const env = {
   OMNIROUTE_INSTANCE_ID: "gateway-a",
-  OMNIROUTE_PEER_URLS: "http://gateway-b:20128/v1,https://peer.example/api/v1/",
+  OMNIROUTE_PEER_URLS: "http://gateway-b:20133/v1,https://peer.example/api/v1/",
   OMNIROUTE_PEER_MAX_HOPS: "4",
 };
 
 test("peer routing stays disabled without an instance id", () => {
   const headers: Record<string, string> = {};
   assert.equal(
-    applyPeerTraceHeader(headers, null, "http://gateway-b:20128/v1/chat/completions", {
+    applyPeerTraceHeader(headers, null, "http://gateway-b:20133/v1/chat/completions", {
       ...env,
       OMNIROUTE_INSTANCE_ID: undefined,
     }),
@@ -31,14 +31,14 @@ test("peer routing stays disabled without an instance id", () => {
 });
 
 test("peer URL matching requires the configured origin and path boundary", () => {
-  assert.equal(isConfiguredOmniRoutePeer("http://gateway-b:20128/v1/chat/completions", env), true);
+  assert.equal(isConfiguredOmniRoutePeer("http://gateway-b:20133/v1/chat/completions", env), true);
   assert.equal(isConfiguredOmniRoutePeer("https://peer.example/api/v1/responses", env), true);
   assert.equal(
-    isConfiguredOmniRoutePeer("http://gateway-b:20128/v10/chat/completions", env),
+    isConfiguredOmniRoutePeer("http://gateway-b:20133/v10/chat/completions", env),
     false
   );
   assert.equal(
-    isConfiguredOmniRoutePeer("http://gateway-b.evil:20128/v1/chat/completions", env),
+    isConfiguredOmniRoutePeer("http://gateway-b.evil:20133/v1/chat/completions", env),
     false
   );
 });
@@ -48,7 +48,7 @@ test("outbound peer calls append the local instance to the existing trace", () =
   const applied = applyPeerTraceHeader(
     headers,
     { "x-omniroute-peer-trace": "edge,gateway-z" },
-    "http://gateway-b:20128/v1/chat/completions",
+    "http://gateway-b:20133/v1/chat/completions",
     env
   );
   assert.equal(applied, true);
@@ -148,7 +148,7 @@ test("handleChat rejects a reciprocal peer loop before provider routing", async 
   try {
     const { handleChat } = await import("../../src/sse/handlers/chat.ts");
     const response = await handleChat(
-      new Request("http://gateway-a:20128/v1/chat/completions", {
+      new Request("http://gateway-a:20133/v1/chat/completions", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

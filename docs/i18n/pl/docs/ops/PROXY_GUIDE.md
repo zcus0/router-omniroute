@@ -153,7 +153,7 @@ Rejestr proxy to tabela SQLite (`proxy_registry`), która przechowuje wszystkie 
 **Przez API:**
 
 ```bash
-curl -X POST http://localhost:20128/api/v1/management/proxies \
+curl -X POST http://localhost:20133/api/v1/management/proxies \
   -H "Content-Type: application/json" \
   -d '{
     "name": "US Proxy",
@@ -169,7 +169,7 @@ curl -X POST http://localhost:20128/api/v1/management/proxies \
 ### Aktualizacja proxy
 
 ```bash
-curl -X PATCH http://localhost:20128/api/v1/management/proxies \
+curl -X PATCH http://localhost:20133/api/v1/management/proxies \
   -H "Content-Type: application/json" \
   -d '{
     "id": "proxy-uuid-here",
@@ -184,33 +184,33 @@ curl -X PATCH http://localhost:20128/api/v1/management/proxies \
 
 ```bash
 # Fails if proxy is assigned to any scope
-curl -X DELETE "http://localhost:20128/api/v1/management/proxies?id=proxy-uuid"
+curl -X DELETE "http://localhost:20133/api/v1/management/proxies?id=proxy-uuid"
 
 # Force delete (removes assignments too)
-curl -X DELETE "http://localhost:20128/api/v1/management/proxies?id=proxy-uuid&force=1"
+curl -X DELETE "http://localhost:20133/api/v1/management/proxies?id=proxy-uuid&force=1"
 ```
 
 ### Listowanie proxy
 
 ```bash
-curl "http://localhost:20128/api/v1/management/proxies?limit=50&offset=0"
+curl "http://localhost:20133/api/v1/management/proxies?limit=50&offset=0"
 ```
 
 ### Przypisywanie proxy do zakresów
 
 ```bash
 # Assign to global scope
-curl -X PUT http://localhost:20128/api/settings/proxy \
+curl -X PUT http://localhost:20133/api/settings/proxy \
   -H "Content-Type: application/json" \
   -d '{"level": "global", "proxy": {"type":"http","host":"proxy.example.com","port":8080}}'
 
 # Assign to a specific provider
-curl -X PUT http://localhost:20128/api/settings/proxy \
+curl -X PUT http://localhost:20133/api/settings/proxy \
   -H "Content-Type: application/json" \
   -d '{"level": "provider", "id": "openai", "proxy": {"type":"socks5","host":"socks.example.com","port":1080}}'
 
 # Assign to a specific connection/key
-curl -X PUT http://localhost:20128/api/settings/proxy \
+curl -X PUT http://localhost:20133/api/settings/proxy \
   -H "Content-Type: application/json" \
   -d '{"level": "key", "id": "connection-uuid", "proxy": {"type":"http","host":"key-proxy.com","port":3128}}'
 ```
@@ -220,7 +220,7 @@ curl -X PUT http://localhost:20128/api/settings/proxy \
 Sprawdź, które proxy zostałoby użyte dla danego połączenia:
 
 ```bash
-curl "http://localhost:20128/api/settings/proxy?resolve=connection-uuid"
+curl "http://localhost:20133/api/settings/proxy?resolve=connection-uuid"
 ```
 
 Zwraca rozwiązane proxy z poziomem (`account`, `provider` lub `global`) i źródłem.
@@ -230,7 +230,7 @@ Zwraca rozwiązane proxy z poziomem (`account`, `provider` lub `global`) i źró
 Przypisz jedno proxy do wielu dostawców lub połączeń naraz:
 
 ```bash
-curl -X POST http://localhost:20128/api/v1/management/proxies/bulk-assign \
+curl -X POST http://localhost:20133/api/v1/management/proxies/bulk-assign \
   -H "Content-Type: application/json" \
   -d '{
     "scope": "provider",
@@ -294,7 +294,7 @@ OmniRoute integruje się z platformą społecznościową **[1proxy](https://1pro
 
 ```bash
 # Trigger sync
-curl -X POST http://localhost:20128/api/settings/oneproxy \
+curl -X POST http://localhost:20133/api/settings/oneproxy \
   -H "Content-Type: application/json" \
   -d '{}'
 
@@ -306,16 +306,16 @@ curl -X POST http://localhost:20128/api/settings/oneproxy \
 
 ```bash
 # Filter by protocol
-curl "http://localhost:20128/api/settings/oneproxy?protocol=socks5"
+curl "http://localhost:20133/api/settings/oneproxy?protocol=socks5"
 
 # Filter by country
-curl "http://localhost:20128/api/settings/oneproxy?countryCode=US"
+curl "http://localhost:20133/api/settings/oneproxy?countryCode=US"
 
 # Filter by minimum quality score
-curl "http://localhost:20128/api/settings/oneproxy?minQuality=80"
+curl "http://localhost:20133/api/settings/oneproxy?minQuality=80"
 
 # Combine filters
-curl "http://localhost:20128/api/settings/oneproxy?protocol=http&countryCode=DE&minQuality=70"
+curl "http://localhost:20133/api/settings/oneproxy?protocol=http&countryCode=DE&minQuality=70"
 ```
 
 ### Quality scores proxy
@@ -341,16 +341,16 @@ Quality scores są dynamicznie korygowane:
 
 ```bash
 # Rotate by quality (best proxy first) — default
-curl -X POST http://localhost:20128/api/settings/oneproxy/rotate \
+curl -X POST http://localhost:20133/api/settings/oneproxy/rotate \
   -H "Content-Type: application/json" \
   -d '{"strategy": "quality"}'
 
 # Random rotation
-curl -X POST http://localhost:20128/api/settings/oneproxy/rotate \
+curl -X POST http://localhost:20133/api/settings/oneproxy/rotate \
   -d '{"strategy": "random"}'
 
 # Sequential (least recently validated first)
-curl -X POST http://localhost:20128/api/settings/oneproxy/rotate \
+curl -X POST http://localhost:20133/api/settings/oneproxy/rotate \
   -d '{"strategy": "sequential"}'
 ```
 
@@ -366,10 +366,10 @@ Sync 1proxy ma wbudowany circuit breaker:
 
 ```bash
 # Delete a single 1proxy proxy
-curl -X DELETE "http://localhost:20128/api/settings/oneproxy?id=proxy-uuid"
+curl -X DELETE "http://localhost:20133/api/settings/oneproxy?id=proxy-uuid"
 
 # Clear ALL 1proxy proxies (manual proxies are untouched)
-curl -X DELETE "http://localhost:20128/api/settings/oneproxy?clearAll=1"
+curl -X DELETE "http://localhost:20133/api/settings/oneproxy?clearAll=1"
 ```
 
 ---
@@ -421,7 +421,7 @@ Dla dostawców używających wzorca CLIProxyAPI OmniRoute obsługuje trzy tryby 
 Konfiguracja per-provider:
 
 ```bash
-curl -X PUT "http://localhost:20128/api/upstream-proxy/openai" \
+curl -X PUT "http://localhost:20133/api/upstream-proxy/openai" \
   -H "Content-Type: application/json" \
   -d '{"mode": "native", "enabled": true}'
 ```
@@ -548,7 +548,7 @@ Sprawdź kolejność rozwiązywania:
 Sprawdź status sync:
 
 ```bash
-curl "http://localhost:20128/api/settings/oneproxy?action=status"
+curl "http://localhost:20133/api/settings/oneproxy?action=status"
 ```
 
 Jeśli `consecutiveFailures >= 5`, circuit breaker się otworzył. Zrestartuj serwer, by zresetować, albo poczekaj na ręczny reset.
@@ -687,7 +687,7 @@ Dla każdego żądania przez skonfigurowane proxy OmniRoute zapisuje:
 ```bash
 # Recent proxy events
 curl -H "Authorization: Bearer $OMNIROUTE_KEY" \
-  "http://localhost:20128/api/usage/proxy-logs?limit=100"
+  "http://localhost:20133/api/usage/proxy-logs?limit=100"
 ```
 
 Prawdziwy endpoint to `/api/usage/proxy-logs` (zob. `src/app/api/usage/proxy-logs/route.ts`). Endpoint obsługuje:

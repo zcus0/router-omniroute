@@ -110,7 +110,7 @@ test("crush-settings POST: 400 when model is missing", async () => {
     new Request("http://localhost/api/cli-tools/crush-settings", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ baseUrl: "http://localhost:20128", apiKey: "sk-test" }),
+      body: JSON.stringify({ baseUrl: "http://localhost:20133", apiKey: "sk-test" }),
     })
   );
   assert.equal(res.status, 400, `Expected 400, got ${res.status}`);
@@ -127,7 +127,7 @@ test("crush-settings POST: writes crush.json with an openai-compat providers.omn
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          baseUrl: "http://localhost:20128",
+          baseUrl: "http://localhost:20133",
           apiKey: "sk-test-crush-key",
           model: "openai/gpt-5.4-mini",
         }),
@@ -143,7 +143,7 @@ test("crush-settings POST: writes crush.json with an openai-compat providers.omn
         const provider = written.providers?.omniroute;
         assert.ok(provider, "providers.omniroute must be written");
         assert.equal(provider.type, "openai-compat");
-        assert.ok(provider.base_url.includes("localhost:20128"));
+        assert.ok(provider.base_url.includes("localhost:20133"));
         assert.ok(provider.base_url.endsWith("/v1"));
         assert.ok(Array.isArray(provider.models) && provider.models.length === 1);
         assert.equal(provider.models[0].id, "openai/gpt-5.4-mini");
@@ -169,7 +169,7 @@ test("crush-settings DELETE: removes only the omniroute provider entry", async (
         providers: {
           omniroute: {
             type: "openai-compat",
-            base_url: "http://localhost:20128/v1",
+            base_url: "http://localhost:20133/v1",
             api_key: "sk-test",
             models: [
               { id: "openai/gpt-5", name: "OmniRoute: openai/gpt-5", context_window: 128000 },

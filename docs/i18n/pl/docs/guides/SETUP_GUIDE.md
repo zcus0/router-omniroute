@@ -29,7 +29,7 @@ npm install -g omniroute
 omniroute
 ```
 
-Dashboard otwiera się pod adresem `http://localhost:20128`, a bazowy URL API to `http://localhost:20128/v1`.
+Dashboard otwiera się pod adresem `http://localhost:20133`, a bazowy URL API to `http://localhost:20133/v1`.
 
 ### pnpm
 
@@ -53,7 +53,7 @@ systemctl --user enable --now omniroute.service
 
 ```bash
 npm install
-PORT=20128 DASHBOARD_PORT=20129 NEXT_PUBLIC_BASE_URL=http://localhost:20129 npm run dev
+PORT=20133 DASHBOARD_PORT=20133 NEXT_PUBLIC_BASE_URL=http://localhost:20133 npm run dev
 ```
 
 > **Uwaga:** `npm install` przy pierwszym uruchomieniu automatycznie generuje `.env` z `.env.example`. Kolejne instalacje nie nadpisują istniejącego `.env`, więc Twoje zmiany są zachowane. Aby ponownie zainicjować, usuń `.env` przed ponownym uruchomieniem.
@@ -92,7 +92,7 @@ W połączeniu ze zmiennymi środowiskowymi (`INITIAL_PASSWORD`, `OMNIROUTE_WS_B
 
 | Polecenie               | Opis                                                                 |
 | ----------------------- | -------------------------------------------------------------------- |
-| `omniroute`             | Uruchom serwer (`PORT=20128`, API i dashboard na tym samym porcie)   |
+| `omniroute`             | Uruchom serwer (`PORT=20133`, API i dashboard na tym samym porcie)   |
 | `omniroute setup`       | Prowadzony onboarding CLI: hasło i pierwszy provider                 |
 | `omniroute doctor`      | Lokalne testy zdrowia bez uruchamiania serwera                       |
 | `omniroute providers`   | Odkrywaj, listuj, waliduj i testuj providerów z CLI                  |
@@ -147,7 +147,7 @@ omniroute providers validate
 ### 2) Wskaż narzędzie do kodowania
 
 ```txt
-Base URL: http://localhost:20128/v1
+Base URL: http://localhost:20133/v1
 API Key:  [copy from Endpoint page]
 Model:    if/qwen3.8-max-preview (or any provider/model prefix)
 ```
@@ -155,10 +155,10 @@ Model:    if/qwen3.8-max-preview (or any provider/model prefix)
 Jeśli edytor nie może wysłać `Authorization: Bearer ...`, użyj zamiast tego stokenizowanej bazy zgodności:
 
 ```txt
-Base URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/
-Models URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/models
-Chat URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/chat/completions
-Ollama Tags URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/api/tags
+Base URL: http://localhost:20133/api/v1/vscode/YOUR_KEY/
+Models URL: http://localhost:20133/api/v1/vscode/YOUR_KEY/models
+Chat URL: http://localhost:20133/api/v1/vscode/YOUR_KEY/chat/completions
+Ollama Tags URL: http://localhost:20133/api/v1/vscode/YOUR_KEY/api/tags
 ```
 
 Działa z Claude Code, Codex CLI, Cursor, Cline, OpenClaw, OpenCode oraz SDK zgodnymi z OpenAI.
@@ -224,7 +224,7 @@ npm run test:protocols:e2e
 **Claude Code:**
 
 ```bash
-claude mcp add-server omniroute --type http --url http://localhost:20128/api/mcp/stream
+claude mcp add-server omniroute --type http --url http://localhost:20133/api/mcp/stream
 ```
 
 **Cursor / Cline:**
@@ -250,13 +250,13 @@ Dodaj do ustawień MCP:
 Zweryfikuj Agent Card:
 
 ```bash
-curl http://localhost:20128/.well-known/agent.json
+curl http://localhost:20133/.well-known/agent.json
 ```
 
 Wyślij zadanie:
 
 ```bash
-curl -X POST http://localhost:20128/a2a \
+curl -X POST http://localhost:20133/a2a \
   -H 'content-type: application/json' \
   -d '{"jsonrpc":"2.0","id":"quickstart","method":"message/send","params":{"skill":"quota-management","messages":[{"role":"user","content":"Give me a short quota summary."}]}}'
 ```
@@ -313,9 +313,9 @@ Jeśli uruchamiasz OmniRoute za Nginx, Caddy, Cloudflare lub innym reverse proxy
 Uruchom API i Dashboard na osobnych portach w zaawansowanych scenariuszach (reverse proxy, sieć kontenerów):
 
 ```bash
-PORT=20128 DASHBOARD_PORT=20129 omniroute
-# API:       http://localhost:20128/v1
-# Dashboard: http://localhost:20129
+PORT=20133 DASHBOARD_PORT=20133 omniroute
+# API:       http://localhost:20133/v1
+# Dashboard: http://localhost:20133
 ```
 
 ---
@@ -392,7 +392,7 @@ do_install() {
 
 	cat > "${WRKDIR}/omniroute" <<'EOF'
 #!/bin/sh
-export PORT="${PORT:-20128}"
+export PORT="${PORT:-20133}"
 export DATA_DIR="${DATA_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/omniroute}"
 export APP_LOG_TO_FILE="${APP_LOG_TO_FILE:-false}"
 mkdir -p "${DATA_DIR}"

@@ -83,9 +83,9 @@ OmniRoute/
 | **sonar-project.properties**                | Konfiguracja SonarQube/SonarCloud (jakość kodu)                                            |
 | **Dockerfile**                              | Wielostopniowy build Docker (builder → runner-base → runner-cli)                           |
 | **docker-compose.yml**                      | Compose deweloperski z 4 profilami (base, cli, host, cliproxyapi) + sidecar redis          |
-| **docker-compose.prod.yml**                 | Compose produkcyjny (port 20130, redis, nazwane wolumeny)                                  |
+| **docker-compose.prod.yml**                 | Compose produkcyjny (port 20133, redis, nazwane wolumeny)                                  |
 | **.dockerignore**                           | Pliki wykluczone z kontekstu Docker                                                        |
-| **fly.toml**                                | Konfiguracja wdrożenia Fly.io (region `sin`, port 20128, wolumen /data)                    |
+| **fly.toml**                                | Konfiguracja wdrożenia Fly.io (region `sin`, port 20133, wolumen /data)                    |
 | **.env.example**                            | Szablon pliku env (auto-kopiowany do `.env` przy pierwszej instalacji)                     |
 | **.gitignore**                              | Wzorce .gitignore                                                                          |
 | **.npmignore**                              | Lista wykluczeń publikacji npm                                                             |

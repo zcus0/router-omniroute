@@ -71,7 +71,7 @@ test("POST writes the shared V4 contract and preserves unrelated credentials", a
 
   const response = await route.POST(
     await request("POST", {
-      baseUrl: "http://localhost:20128",
+      baseUrl: "http://localhost:20133",
       apiKey: "sk-route-secret",
       model: "qwen/qwen3.8-max-preview",
     })
@@ -85,7 +85,7 @@ test("POST writes the shared V4 contract and preserves unrelated credentials", a
     id: "qwen/qwen3.8-max-preview",
     name: "qwen/qwen3.8-max-preview (OmniRoute)",
     envKey: "OMNIROUTE_API_KEY",
-    baseUrl: "http://localhost:20128/v1",
+    baseUrl: "http://localhost:20133/v1",
   });
   assert.equal(JSON.stringify(settings).includes("sk-route-secret"), false);
 
@@ -99,7 +99,7 @@ test("DELETE removes only OmniRoute-owned settings and env lines", async () => {
   const configured = {
     ui: { theme: "dark" },
     security: { auth: { selectedType: "openai" } },
-    model: { name: "managed", baseUrl: "http://localhost:20128/v1" },
+    model: { name: "managed", baseUrl: "http://localhost:20133/v1" },
     modelProviders: {
       openai: [
         {
@@ -111,7 +111,7 @@ test("DELETE removes only OmniRoute-owned settings and env lines", async () => {
           id: "managed",
           name: "managed (OmniRoute)",
           envKey: "OMNIROUTE_API_KEY",
-          baseUrl: "http://localhost:20128/v1",
+          baseUrl: "http://localhost:20133/v1",
         },
       ],
     },

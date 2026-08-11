@@ -36,7 +36,7 @@ test("setup-qwen writes current V4 settings and only its dedicated env key", asy
 
   try {
     const code = await runSetupQwenCommand({
-      remote: "http://router:20128",
+      remote: "http://router:20133",
       apiKey: "sk-qwen-dedicated",
       model: "qwen/qwen3.8-max-preview",
       configPath: settingsPath,
@@ -53,7 +53,7 @@ test("setup-qwen writes current V4 settings and only its dedicated env key", asy
       id: "qwen/qwen3.8-max-preview",
       name: "qwen/qwen3.8-max-preview (OmniRoute)",
       envKey: "OMNIROUTE_API_KEY",
-      baseUrl: "http://router:20128/v1",
+      baseUrl: "http://router:20133/v1",
     });
     assert.equal(JSON.stringify(settings).includes("sk-qwen-dedicated"), false);
 
@@ -72,7 +72,7 @@ test("setup-qwen does not overwrite an invalid settings file", async () => {
 
   try {
     const code = await runSetupQwenCommand({
-      remote: "http://router:20128",
+      remote: "http://router:20133",
       model: "model-id",
       configPath: settingsPath,
       yes: true,

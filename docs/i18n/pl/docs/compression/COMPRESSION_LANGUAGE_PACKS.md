@@ -81,13 +81,13 @@ silnika runtime używana, gdy Caveman kompresuje tekst wiadomości.
 Dostępne paczki można odpytać przez:
 
 ```bash
-curl http://localhost:20128/api/compression/language-packs
+curl http://localhost:20133/api/compression/language-packs
 ```
 
 Endpoint podglądu akceptuje nadpisania konfiguracji języka:
 
 ```bash
-curl -X POST http://localhost:20128/api/compression/preview \
+curl -X POST http://localhost:20133/api/compression/preview \
   -H "Content-Type: application/json" \
   -d '{
     "mode": "standard",

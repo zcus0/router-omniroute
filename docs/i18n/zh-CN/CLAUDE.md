@@ -10,7 +10,7 @@
 
 ```bash
 npm install                    # 安装依赖（自动从 .env.example 生成 .env）
-npm run dev                    # 开发服务器，地址为 http://localhost:20128
+npm run dev                    # 开发服务器，地址为 http://localhost:20133
 npm run build                  # 生产构建（Next.js 16 standalone）
 npm run lint                   # ESLint（预期 0 错误；警告为已有）
 npm run typecheck:core         # TypeScript 检查（应无错误）
@@ -441,7 +441,7 @@ git push -u origin feat/your-feature
 - **运行时**：Node.js ≥22.0.0 <23 || ≥24.0.0 <27，ES Modules
 - **TypeScript**：6.0+，目标 ES2022，模块 esnext，解析策略 bundler
 - **路径别名**：`@/*` → `src/`，`@omniroute/open-sse` → `open-sse/`，`@omniroute/open-sse/*` → `open-sse/*`
-- **默认端口**：20128（API + 仪表盘在同一端口）
+- **默认端口**：20133（API + 仪表盘在同一端口）
 - **数据目录**：`DATA_DIR` 环境变量，默认 `~/.omniroute/`
 - **关键环境变量**：`PORT`、`JWT_SECRET`、`API_KEY_SECRET`、`INITIAL_PASSWORD`、`REQUIRE_API_KEY`、`APP_LOG_LEVEL`
 - 设置：`cp .env.example .env`，然后生成 `JWT_SECRET`（`openssl rand -base64 48`）和 `API_KEY_SECRET`（`openssl rand -hex 32`）

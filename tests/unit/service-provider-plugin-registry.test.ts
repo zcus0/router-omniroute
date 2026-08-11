@@ -14,7 +14,7 @@ import { isLocalOnlyPath } from "../../src/server/authz/routeGuard";
 test("getServiceProviderPlugin('9router') matches the pre-migration bootstrap.ts literal", () => {
   const plugin = getServiceProviderPlugin("9router");
   assert.ok(plugin, "expected a registered 9router plugin");
-  assert.equal(plugin?.port.default, 20130);
+  assert.equal(plugin?.port.default, 20133);
   assert.equal(plugin?.port.envVar, "NINEROUTER_PORT");
   assert.equal(plugin?.healthPath, "/api/health");
   assert.equal(plugin?.healthIntervalMs, 2_000);
@@ -37,7 +37,7 @@ test("backward-compat: 9router plugin spawnArgs resolve to the same shape as the
   const plugin = getServiceProviderPlugin("9router");
   assert.ok(plugin);
   const apiKey = "test-api-key";
-  const port = 20130;
+  const port = 20133;
   const viaPlugin = plugin!.spawnArgs(apiKey, port);
   const direct = nineRouterSpawnArgs(apiKey, port);
   assert.deepStrictEqual(viaPlugin, direct);

@@ -39,8 +39,8 @@ Key variables for development:
 
 | Variable               | Development Default      | Description           |
 | ---------------------- | ------------------------ | --------------------- |
-| `PORT`                 | `20128`                  | Server port           |
-| `NEXT_PUBLIC_BASE_URL` | `http://localhost:20128` | Base URL for frontend |
+| `PORT`                 | `20133`                  | Server port           |
+| `NEXT_PUBLIC_BASE_URL` | `http://localhost:20133` | Base URL for frontend |
 | `JWT_SECRET`           | (generate above)         | JWT signing secret    |
 | `INITIAL_PASSWORD`     | `CHANGEME`               | First login password  |
 | `APP_LOG_LEVEL`        | `info`                   | Log verbosity level   |
@@ -67,13 +67,13 @@ npm run build
 npm run start
 
 # Common port configuration
-PORT=20128 NEXT_PUBLIC_BASE_URL=http://localhost:20128 npm run dev
+PORT=20133 NEXT_PUBLIC_BASE_URL=http://localhost:20133 npm run dev
 ```
 
 Default URLs:
 
-- **Dashboard**: `http://localhost:20128/dashboard`
-- **API**: `http://localhost:20128/v1`
+- **Dashboard**: `http://localhost:20133/dashboard`
+- **API**: `http://localhost:20133/v1`
 
 ---
 

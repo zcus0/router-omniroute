@@ -108,7 +108,7 @@ MACHINE_ID_SALT=CHANGE-TO-A-UNIQUE-SALT
 OMNIROUTE_WS_BRIDGE_SECRET=REPLACE-WITH-WS-BRIDGE-SECRET  # REQUIRED em produção: usado pelo Codex Responses WS bridge
 
 # === App ===
-PORT=20128
+PORT=20133
 NODE_ENV=production
 HOSTNAME=0.0.0.0
 DATA_DIR=/app/data
@@ -118,7 +118,7 @@ REQUIRE_API_KEY=false
 
 # === URLs (change to your domain) ===
 # Internal server-to-server base URL for scheduled jobs / self-fetches.
-BASE_URL=http://127.0.0.1:20128
+BASE_URL=http://127.0.0.1:20133
 # Browser-facing URL used for OAuth callbacks, dashboard links, and generated public URLs.
 NEXT_PUBLIC_BASE_URL=https://llms.seudominio.com
 # Optional explicit public origin override for generated public asset URLs.
@@ -141,7 +141,7 @@ docker run -d \
   --name omniroute \
   --restart unless-stopped \
   --env-file /opt/omniroute/.env \
-  -p 20128:20128 \
+  -p 20133:20133 \
   -v omniroute-data:/app/data \
   diegosouzapw/omniroute:latest
 ```
@@ -153,7 +153,7 @@ docker ps | grep omniroute
 docker logs omniroute --tail 20
 ```
 
-Powinno pojawić się: `[DB] SQLite database ready` oraz `listening on port 20128`.
+Powinno pojawić się: `[DB] SQLite database ready` oraz `listening on port 20133`.
 
 ---
 
@@ -209,7 +209,7 @@ server {
     client_max_body_size 100M;
 
     location / {
-        proxy_pass http://127.0.0.1:20128;
+        proxy_pass http://127.0.0.1:20133;
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-Host $host;
         proxy_set_header X-Real-IP $remote_addr;
@@ -306,7 +306,7 @@ docker pull diegosouzapw/omniroute:latest
 docker stop omniroute && docker rm omniroute
 docker run -d --name omniroute --restart unless-stopped \
   --env-file /opt/omniroute/.env \
-  -p 20128:20128 \
+  -p 20133:20133 \
   -v omniroute-data:/app/data \
   diegosouzapw/omniroute:latest
 ```
@@ -387,9 +387,9 @@ fail2ban-client status sshd
 ### Zablokuj bezpośredni dostęp do portu Dockera
 
 ```bash
-# Prevent direct external access to port 20128
-iptables -I DOCKER-USER -p tcp --dport 20128 -j DROP
-iptables -I DOCKER-USER -i lo -p tcp --dport 20128 -j ACCEPT
+# Prevent direct external access to port 20133
+iptables -I DOCKER-USER -p tcp --dport 20133 -j DROP
+iptables -I DOCKER-USER -i lo -p tcp --dport 20133 -j ACCEPT
 
 # Persist the rules
 apt install -y iptables-persistent
@@ -421,4 +421,4 @@ Zobacz też [TUNNELS_GUIDE.md](./TUNNELS_GUIDE.md) — przewodnik po Cloudflare 
 | 22    | SSH         | Publiczny (z fail2ban)        |
 | 80    | nginx HTTP  | Przekierowanie → HTTPS        |
 | 443   | nginx HTTPS | Przez Cloudflare Proxy        |
-| 20128 | OmniRoute   | Tylko localhost (przez nginx) |
+| 20133 | OmniRoute   | Tylko localhost (przez nginx) |

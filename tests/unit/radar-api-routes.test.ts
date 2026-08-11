@@ -62,7 +62,7 @@ async function authHeaders(): Promise<Record<string, string>> {
 
 // Helper to create a mock NextRequest-like object
 function mockGetRequest(
-  url = "http://localhost:20128/api/radar/catalog",
+  url = "http://localhost:20133/api/radar/catalog",
   headers: Record<string, string> = {},
 ): Request {
   return new Request(url, { method: "GET", headers });
@@ -117,7 +117,7 @@ test("POST /api/radar/sync: flag off => 404", async () => {
   delete process.env.RADAR_ENABLED;
 
   const { POST } = await import("../../src/app/api/radar/sync/route.ts");
-  const response = await POST(mockPostRequest("http://localhost:20128/api/radar/sync"));
+  const response = await POST(mockPostRequest("http://localhost:20133/api/radar/sync"));
   const body = await response.json();
 
   assert.equal(response.status, 404);
@@ -131,7 +131,7 @@ test("POST /api/radar/settings: flag off => 404", async () => {
 
   const { POST } = await import("../../src/app/api/radar/settings/route.ts");
   const response = await POST(
-    mockPostRequest("http://localhost:20128/api/radar/settings", { optIn: true }),
+    mockPostRequest("http://localhost:20133/api/radar/settings", { optIn: true }),
   );
   const body = await response.json();
 
@@ -145,7 +145,7 @@ test("GET /api/radar/settings: flag off => 404", async () => {
   delete process.env.RADAR_ENABLED;
 
   const { GET } = await import("../../src/app/api/radar/settings/route.ts");
-  const response = await GET(mockGetRequest("http://localhost:20128/api/radar/settings"));
+  const response = await GET(mockGetRequest("http://localhost:20133/api/radar/settings"));
   const body = await response.json();
 
   assert.equal(response.status, 404);
@@ -177,7 +177,7 @@ test("POST /api/radar/sync: flag on, no auth => 401", async () => {
   process.env.RADAR_ENABLED = "true";
 
   const { POST } = await import("../../src/app/api/radar/sync/route.ts");
-  const response = await POST(mockPostRequest("http://localhost:20128/api/radar/sync"));
+  const response = await POST(mockPostRequest("http://localhost:20133/api/radar/sync"));
   const body = await response.json();
 
   assert.equal(response.status, 401);
@@ -190,7 +190,7 @@ test("POST /api/radar/settings: flag on, no auth => 401", async () => {
 
   const { POST } = await import("../../src/app/api/radar/settings/route.ts");
   const response = await POST(
-    mockPostRequest("http://localhost:20128/api/radar/settings", { optIn: true }),
+    mockPostRequest("http://localhost:20133/api/radar/settings", { optIn: true }),
   );
   const body = await response.json();
 
@@ -203,7 +203,7 @@ test("GET /api/radar/settings: flag on, no auth => 401", async () => {
   process.env.RADAR_ENABLED = "true";
 
   const { GET } = await import("../../src/app/api/radar/settings/route.ts");
-  const response = await GET(mockGetRequest("http://localhost:20128/api/radar/settings"));
+  const response = await GET(mockGetRequest("http://localhost:20133/api/radar/settings"));
   const body = await response.json();
 
   assert.equal(response.status, 401);
@@ -237,7 +237,7 @@ test("POST /api/radar/settings: flag on, authenticated, set opt-in => success, n
   const settingsRoute = await import("../../src/app/api/radar/settings/route.ts");
   const response = await settingsRoute.POST(
     mockPostRequest(
-      "http://localhost:20128/api/radar/settings",
+      "http://localhost:20133/api/radar/settings",
       {
         optIn: true,
         supporterKey: "omr_abcdef01234567890abcdef01234567890abcdef",
@@ -267,7 +267,7 @@ test("POST /api/radar/settings: authenticated, invalid body => 400", async () =>
   const settingsRoute = await import("../../src/app/api/radar/settings/route.ts");
   const response = await settingsRoute.POST(
     mockPostRequest(
-      "http://localhost:20128/api/radar/settings",
+      "http://localhost:20133/api/radar/settings",
       { supporterKey: "invalid-key-format" },
       await authHeaders(),
     ),
@@ -284,7 +284,7 @@ test("POST /api/radar/settings: authenticated, empty body => 400", async () => {
 
   const settingsRoute = await import("../../src/app/api/radar/settings/route.ts");
   const response = await settingsRoute.POST(
-    mockPostRequest("http://localhost:20128/api/radar/settings", {}, await authHeaders()),
+    mockPostRequest("http://localhost:20133/api/radar/settings", {}, await authHeaders()),
   );
 
   assert.equal(response.status, 400);
@@ -302,7 +302,7 @@ test("POST /api/radar/settings: authenticated, null key clears it", async () => 
   // First set a key
   await settingsRoute.POST(
     mockPostRequest(
-      "http://localhost:20128/api/radar/settings",
+      "http://localhost:20133/api/radar/settings",
       { supporterKey: "omr_abcdef01234567890abcdef01234567890abcdef" },
       headers,
     ),
@@ -311,7 +311,7 @@ test("POST /api/radar/settings: authenticated, null key clears it", async () => 
   // Then clear it
   const response = await settingsRoute.POST(
     mockPostRequest(
-      "http://localhost:20128/api/radar/settings",
+      "http://localhost:20133/api/radar/settings",
       { supporterKey: null },
       headers,
     ),
@@ -329,7 +329,7 @@ test("POST /api/radar/sync: flag on, authenticated, not opted in => status opt_o
 
   const syncRoute = await import("../../src/app/api/radar/sync/route.ts");
   const response = await syncRoute.POST(
-    mockPostRequest("http://localhost:20128/api/radar/sync", undefined, await authHeaders()),
+    mockPostRequest("http://localhost:20133/api/radar/sync", undefined, await authHeaders()),
   );
   const body = await response.json();
 
@@ -344,7 +344,7 @@ test("POST /api/radar/sync: authenticated, invalid body => 400", async () => {
   const syncRoute = await import("../../src/app/api/radar/sync/route.ts");
   const response = await syncRoute.POST(
     mockPostRequest(
-      "http://localhost:20128/api/radar/sync",
+      "http://localhost:20133/api/radar/sync",
       { unexpected: true },
       await authHeaders(),
     ),
@@ -364,7 +364,7 @@ test("GET /api/radar/settings: flag on, authenticated, default state => optIn fa
 
   const { GET } = await import("../../src/app/api/radar/settings/route.ts");
   const response = await GET(
-    mockGetRequest("http://localhost:20128/api/radar/settings", await authHeaders()),
+    mockGetRequest("http://localhost:20133/api/radar/settings", await authHeaders()),
   );
   const body = await response.json();
 
@@ -387,14 +387,14 @@ test("GET /api/radar/settings: flag on, authenticated, after opt-in + key => ref
 
   await settingsRoute.POST(
     mockPostRequest(
-      "http://localhost:20128/api/radar/settings",
+      "http://localhost:20133/api/radar/settings",
       { optIn: true, supporterKey: RAW_KEY },
       headers,
     ),
   );
 
   const response = await settingsRoute.GET(
-    mockGetRequest("http://localhost:20128/api/radar/settings", headers),
+    mockGetRequest("http://localhost:20133/api/radar/settings", headers),
   );
   const text = await response.text();
   const body = JSON.parse(text);
@@ -422,7 +422,7 @@ test("POST /api/radar/settings: opt-in+key submitted together => both persist, P
 
   const postResponse = await settingsRoute.POST(
     mockPostRequest(
-      "http://localhost:20128/api/radar/settings",
+      "http://localhost:20133/api/radar/settings",
       { optIn: true, supporterKey: RAW_KEY },
       headers,
     ),
@@ -445,7 +445,7 @@ test("POST /api/radar/settings: opt-in+key submitted together => both persist, P
 
   // Persistence check — a fresh GET must reflect BOTH fields set by the single POST.
   const getResponse = await settingsRoute.GET(
-    mockGetRequest("http://localhost:20128/api/radar/settings", headers),
+    mockGetRequest("http://localhost:20133/api/radar/settings", headers),
   );
   const getText = await getResponse.text();
   const getBody = JSON.parse(getText);
@@ -466,7 +466,7 @@ test("GET /api/radar/settings: F4/T7 claim/plans links honor env overrides (fork
   try {
     const { GET } = await import("../../src/app/api/radar/settings/route.ts");
     const response = await GET(
-      mockGetRequest("http://localhost:20128/api/radar/settings", await authHeaders()),
+      mockGetRequest("http://localhost:20133/api/radar/settings", await authHeaders()),
     );
     const body = await response.json();
 
@@ -499,7 +499,7 @@ test("all radar routes: 404 error responses (flag off) do NOT leak stack traces"
       response = await (route as { GET: (r: Request) => Promise<Response> }).GET(mockGetRequest());
     } else {
       response = await (route as { POST: (r: Request) => Promise<Response> }).POST(
-        mockPostRequest(`http://localhost:20128/api/radar/${route.name}`, {}),
+        mockPostRequest(`http://localhost:20133/api/radar/${route.name}`, {}),
       );
     }
     const text = await response.text();
@@ -531,7 +531,7 @@ test("all radar routes: 401 error responses (flag on, no auth) do NOT leak stack
       response = await (route as { GET: (r: Request) => Promise<Response> }).GET(mockGetRequest());
     } else {
       response = await (route as { POST: (r: Request) => Promise<Response> }).POST(
-        mockPostRequest(`http://localhost:20128/api/radar/${route.name.replace("-post", "")}`, {}),
+        mockPostRequest(`http://localhost:20133/api/radar/${route.name.replace("-post", "")}`, {}),
       );
     }
     assert.equal(response.status, 401, `${route.name}: expected 401 without auth`);

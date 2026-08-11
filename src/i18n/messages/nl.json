@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "Versie",
     "versionHint": "Voer “latest” of een specifieke versie in (bijvoorbeeld 1.2.3).",
     "servicePort": "Poort",
-    "servicePortHint": "OmniRoute en 9Router moeten verschillende poorten gebruiken. De standaardpoort voor 9Router is 20130.",
+    "servicePortHint": "OmniRoute en 9Router moeten verschillende poorten gebruiken. De standaardpoort voor 9Router is 20133.",
     "installationFailed": "Installatie mislukt (HTTP {status})",
     "installationSucceeded": "9Router succesvol geïnstalleerd. Opstarten…",
     "networkInstallFailed": "Netwerkfout — kon het installatie-eindpunt niet bereiken",

@@ -141,16 +141,16 @@ describe("embedWsProxy", () => {
   });
 
   it("service registered as stopped is detectable via getStatus", () => {
-    registerFake("stopped", 20130);
+    registerFake("stopped", 20133);
     const sup = getSupervisor("9router");
     assert.ok(sup !== null);
     const status = sup.getStatus();
     assert.equal(status.state, "stopped");
-    assert.equal(status.port, 20130);
+    assert.equal(status.port, 20133);
   });
 
   it("service registered as running is detectable via getStatus", () => {
-    registerFake("running", 20130);
+    registerFake("running", 20133);
     const sup = getSupervisor("9router");
     assert.ok(sup !== null);
     assert.equal(sup.getStatus().state, "running");
@@ -206,7 +206,7 @@ describe("embedWsProxy", () => {
       "13",
     ];
 
-    const headers = buildUpstreamHeaders(rawHeaders, 20130, "nr_injectedkey");
+    const headers = buildUpstreamHeaders(rawHeaders, 20133, "nr_injectedkey");
     const headerStr = headers.join("\r\n").toLowerCase();
 
     assert.ok(!headerStr.includes("cookie:"), "cookie must be stripped");
@@ -232,7 +232,7 @@ describe("embedWsProxy", () => {
       "websocket",
     ];
 
-    const headers = buildUpstreamHeaders(rawHeaders, 20130, apiKey);
+    const headers = buildUpstreamHeaders(rawHeaders, 20133, apiKey);
     const authHeaders = headers.filter((h) => h.toLowerCase().startsWith("authorization:"));
 
     // Must have exactly one Authorization header

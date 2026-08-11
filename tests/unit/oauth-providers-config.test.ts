@@ -79,7 +79,7 @@ const EXPECTED_PROVIDER_KEYS = [
   "zed-hosted",
 ];
 
-const browserUrl = "http://localhost:20128/callback";
+const browserUrl = "http://localhost:20133/callback";
 const publicBaseEnv = {
   NEXT_PUBLIC_BASE_URL: "https://omniroute.example.com",
   ANTIGRAVITY_OAUTH_CLIENT_ID: "custom-antigravity.apps.googleusercontent.com",
@@ -358,16 +358,16 @@ test("generateAuthData honors an object-returning buildAuthUrl (zed-hosted) with
   const oauthHelpers = await import("../../src/lib/oauth/providers.ts");
   const zedAuthData = oauthHelpers.generateAuthData(
     "zed-hosted",
-    "http://localhost:20128/callback"
+    "http://localhost:20133/callback"
   );
   assert.equal(zedAuthData.flowType, "authorization_code");
   assert.ok(zedAuthData.authUrl.startsWith("https://zed.dev/native_app_signin?"));
   assert.ok(zedAuthData.codeVerifier.startsWith("zed-rsa-pkcs1:"));
   assert.ok(zedAuthData.redirectUri.startsWith("http://127.0.0.1:"));
 
-  const clineAuthData = oauthHelpers.generateAuthData("cline", "http://localhost:20128/callback");
+  const clineAuthData = oauthHelpers.generateAuthData("cline", "http://localhost:20133/callback");
   assert.equal(typeof clineAuthData.authUrl, "string");
-  assert.equal(clineAuthData.redirectUri, "http://localhost:20128/callback");
+  assert.equal(clineAuthData.redirectUri, "http://localhost:20133/callback");
   assert.ok(clineAuthData.codeVerifier);
   assert.ok(!clineAuthData.codeVerifier.startsWith("zed-rsa-pkcs1:"));
 });
@@ -398,7 +398,7 @@ test("custom Google OAuth credentials switch Antigravity remote callbacks to NEX
 test("custom Google OAuth callbacks preserve the requested callback path and query", () => {
   const redirectUri = resolveBrowserOAuthRedirectUri(
     "antigravity",
-    "http://127.0.0.1:20128/auth/callback?source=popup",
+    "http://127.0.0.1:20133/auth/callback?source=popup",
     { ...publicBaseEnv, NEXT_PUBLIC_BASE_URL: "https://omniroute.example.com/base" }
   );
 
@@ -408,7 +408,7 @@ test("custom Google OAuth callbacks preserve the requested callback path and que
 test("custom Google OAuth credentials switch IPv6 loopback callbacks to public base URL", () => {
   const redirectUri = resolveBrowserOAuthRedirectUri(
     "antigravity",
-    "http://[::1]:20128/callback",
+    "http://[::1]:20133/callback",
     publicBaseEnv
   );
 
@@ -418,7 +418,7 @@ test("custom Google OAuth credentials switch IPv6 loopback callbacks to public b
 test("custom Google OAuth callbacks default root loopback paths to callback path", () => {
   const redirectUri = resolveBrowserOAuthRedirectUri(
     "antigravity",
-    "http://127.0.0.1:20128",
+    "http://127.0.0.1:20133",
     publicBaseEnv
   );
 
@@ -428,26 +428,26 @@ test("custom Google OAuth callbacks default root loopback paths to callback path
 test("Google OAuth callbacks stay on loopback when custom credentials are incomplete", () => {
   const redirectUri = resolveBrowserOAuthRedirectUri(
     "antigravity",
-    "http://127.0.0.1:20128/callback",
+    "http://127.0.0.1:20133/callback",
     {
       NEXT_PUBLIC_BASE_URL: "https://omniroute.example.com",
       ANTIGRAVITY_OAUTH_CLIENT_ID: "custom-antigravity.apps.googleusercontent.com",
     }
   );
 
-  assert.equal(redirectUri, "http://127.0.0.1:20128/callback");
+  assert.equal(redirectUri, "http://127.0.0.1:20133/callback");
 });
 
 test("Google OAuth callbacks stay on localhost when no custom credentials are configured", () => {
   const redirectUri = resolveBrowserOAuthRedirectUri(
     "antigravity",
-    "http://localhost:20128/callback",
+    "http://localhost:20133/callback",
     {
       NEXT_PUBLIC_BASE_URL: "https://omniroute.example.com",
     }
   );
 
-  assert.equal(redirectUri, "http://localhost:20128/callback");
+  assert.equal(redirectUri, "http://localhost:20133/callback");
 });
 
 test("device and import-token providers expose the flow-specific fields expected by their configs", () => {

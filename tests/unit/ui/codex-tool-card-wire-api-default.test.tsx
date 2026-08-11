@@ -83,7 +83,7 @@ describe("CodexToolCard wire API default", () => {
             runnable: true,
             config:
               statusRequests === 1
-                ? 'model = "gpt-5.6-sol"\nbase_url = "http://localhost:20128/v1"\nwire_api = "chat"\n'
+                ? 'model = "gpt-5.6-sol"\nbase_url = "http://localhost:20133/v1"\nwire_api = "chat"\n'
                 : 'model = "gpt-5.6-sol"\n',
           });
         }
@@ -104,7 +104,7 @@ describe("CodexToolCard wire API default", () => {
         <CodexToolCard
           tool={{ name: "Codex" }}
           isExpanded
-          baseUrl="http://localhost:20128"
+          baseUrl="http://localhost:20133"
           apiKeys={[]}
           activeProviders={[]}
           cloudEnabled={false}

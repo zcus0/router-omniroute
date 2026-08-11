@@ -65,14 +65,14 @@ describe("embed proxy route", () => {
   });
 
   it("returns 503 when service exists but is not running", async () => {
-    registerFake("stopped", 20130);
+    registerFake("stopped", 20133);
     const req = new Request("http://localhost/dashboard/providers/services/9router/embed/");
     const resp = await GET(req, makeFakeParams("9router", []));
     assert.equal(resp.status, 503);
   });
 
   it("proxies GET to the upstream service", async () => {
-    registerFake("running", 20130);
+    registerFake("running", 20133);
     let capturedUrl = "";
     globalThis.fetch = async (input: string | URL | Request) => {
       capturedUrl = String(input);
@@ -88,12 +88,12 @@ describe("embed proxy route", () => {
     const resp = await GET(req, makeFakeParams("9router", ["ui", "index.html"]));
 
     assert.equal(resp.status, 200);
-    assert.ok(capturedUrl.startsWith("http://127.0.0.1:20130/ui/index.html"));
+    assert.ok(capturedUrl.startsWith("http://127.0.0.1:20133/ui/index.html"));
     assert.ok((await resp.text()).includes("9router UI"));
   });
 
   it("forwards query string to upstream", async () => {
-    registerFake("running", 20130);
+    registerFake("running", 20133);
     let capturedUrl = "";
     globalThis.fetch = async (input: string | URL | Request) => {
       capturedUrl = String(input);
@@ -108,7 +108,7 @@ describe("embed proxy route", () => {
   });
 
   it("proxies POST and forwards body", async () => {
-    registerFake("running", 20130);
+    registerFake("running", 20133);
     let capturedMethod = "";
     globalThis.fetch = async (_input: string | URL | Request, init?: RequestInit) => {
       capturedMethod = init?.method ?? "UNKNOWN";
@@ -126,7 +126,7 @@ describe("embed proxy route", () => {
   });
 
   it("strips hop-by-hop headers from the upstream response", async () => {
-    registerFake("running", 20130);
+    registerFake("running", 20133);
     globalThis.fetch = async () =>
       new Response("body", {
         status: 200,
@@ -146,7 +146,7 @@ describe("embed proxy route", () => {
   });
 
   it("returns 502 on upstream network error", async () => {
-    registerFake("running", 20130);
+    registerFake("running", 20133);
     globalThis.fetch = async () => {
       throw new Error("ECONNREFUSED");
     };
@@ -157,7 +157,7 @@ describe("embed proxy route", () => {
   });
 
   it("PUT, PATCH, DELETE are handled", async () => {
-    registerFake("running", 20130);
+    registerFake("running", 20133);
     globalThis.fetch = async (_input: string | URL | Request, init?: RequestInit) =>
       new Response(null, { status: 204 });
 
@@ -172,7 +172,7 @@ describe("embed proxy route", () => {
   // ─── G-05: cookie/auth strip + response header strip + HTML rewrite ──────────
 
   it("G-05: strips cookie header before forwarding to upstream", async () => {
-    registerFake("running", 20130);
+    registerFake("running", 20133);
     let capturedHeaders: Record<string, string> = {};
     globalThis.fetch = async (_input: string | URL | Request, init?: RequestInit) => {
       for (const [k, v] of new Headers(init?.headers as HeadersInit).entries()) {
@@ -189,7 +189,7 @@ describe("embed proxy route", () => {
   });
 
   it("G-05: sets Authorization: Bearer on upstream request", async () => {
-    registerFake("running", 20130);
+    registerFake("running", 20133);
     let capturedAuth: string | undefined;
     globalThis.fetch = async (_input: string | URL | Request, init?: RequestInit) => {
       capturedAuth = new Headers(init?.headers as HeadersInit).get("authorization") ?? undefined;
@@ -203,7 +203,7 @@ describe("embed proxy route", () => {
   });
 
   it("G-05: strips client Authorization before forwarding, injects service key instead", async () => {
-    registerFake("running", 20130);
+    registerFake("running", 20133);
     let capturedAuth: string | undefined;
     globalThis.fetch = async (_input: string | URL | Request, init?: RequestInit) => {
       capturedAuth = new Headers(init?.headers as HeadersInit).get("authorization") ?? undefined;
@@ -223,7 +223,7 @@ describe("embed proxy route", () => {
   });
 
   it("G-05: strips set-cookie from upstream response", async () => {
-    registerFake("running", 20130);
+    registerFake("running", 20133);
     globalThis.fetch = async () =>
       new Response("ok", {
         status: 200,
@@ -238,7 +238,7 @@ describe("embed proxy route", () => {
   });
 
   it("G-05: strips x-frame-options from upstream response", async () => {
-    registerFake("running", 20130);
+    registerFake("running", 20133);
     globalThis.fetch = async () =>
       new Response("ok", {
         status: 200,
@@ -253,7 +253,7 @@ describe("embed proxy route", () => {
   });
 
   it("G-05: strips content-security-policy from upstream response", async () => {
-    registerFake("running", 20130);
+    registerFake("running", 20133);
     globalThis.fetch = async () =>
       new Response("ok", {
         status: 200,
@@ -275,7 +275,7 @@ describe("embed proxy route", () => {
   });
 
   it("G-05: strips cross-origin-* headers from upstream response", async () => {
-    registerFake("running", 20130);
+    registerFake("running", 20133);
     globalThis.fetch = async () =>
       new Response("ok", {
         status: 200,
@@ -309,7 +309,7 @@ describe("embed proxy route", () => {
   });
 
   it("G-05: HTML response is rewritten — contains injected <base href>", async () => {
-    registerFake("running", 20130);
+    registerFake("running", 20133);
     globalThis.fetch = async () =>
       new Response('<html><head></head><body><a href="/dashboard">link</a></body></html>', {
         status: 200,
@@ -328,7 +328,7 @@ describe("embed proxy route", () => {
   });
 
   it("G-05: HTML response rewrites path-absolute links to go through proxy", async () => {
-    registerFake("running", 20130);
+    registerFake("running", 20133);
     globalThis.fetch = async () =>
       new Response('<html><head></head><body><a href="/ui/page">x</a></body></html>', {
         status: 200,
@@ -347,7 +347,7 @@ describe("embed proxy route", () => {
   });
 
   it("G-05: JSON response is NOT rewritten (streaming pass-through)", async () => {
-    registerFake("running", 20130);
+    registerFake("running", 20133);
     const jsonPayload = '{"models":["gpt-4","claude-3"]}';
     globalThis.fetch = async () =>
       new Response(jsonPayload, {
@@ -364,7 +364,7 @@ describe("embed proxy route", () => {
   });
 
   it("G-05: HEAD method is handled", async () => {
-    registerFake("running", 20130);
+    registerFake("running", 20133);
     globalThis.fetch = async () =>
       new Response(null, { status: 200, headers: { "content-type": "text/html" } });
 
@@ -376,7 +376,7 @@ describe("embed proxy route", () => {
   });
 
   it("G-05: OPTIONS method is handled", async () => {
-    registerFake("running", 20130);
+    registerFake("running", 20133);
     globalThis.fetch = async () =>
       new Response(null, {
         status: 204,

@@ -26,7 +26,7 @@ export const UPSTREAM_PROXY_PROVIDERS = {
     color: "#0EA5E9",
     textIcon: "9R",
     website: "https://www.npmjs.com/package/9router",
-    defaultPort: 20130,
+    defaultPort: 20133,
     healthEndpoint: "/api/health",
     npmPackage: "9router",
     embedded: true,

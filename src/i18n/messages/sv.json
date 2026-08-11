@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "Version",
     "versionHint": "Ange ”latest” eller en specifik version (till exempel 1.2.3).",
     "servicePort": "Port",
-    "servicePortHint": "OmniRoute och 9Router måste använda olika portar. Standardporten för 9Router är 20130.",
+    "servicePortHint": "OmniRoute och 9Router måste använda olika portar. Standardporten för 9Router är 20133.",
     "installationFailed": "Installationen misslyckades (HTTP {status})",
     "installationSucceeded": "9Router har installerats. Startar…",
     "networkInstallFailed": "Nätverksfel — kunde inte nå installationsslutpunkten",

@@ -116,7 +116,7 @@ Dane cenowe są automatycznie synchronizowane z LiteLLM przez endpoint `/api/pri
 
 ```bash
 # Manual trigger
-curl -X POST http://localhost:20128/api/pricing/sync
+curl -X POST http://localhost:20133/api/pricing/sync
 ```
 
 Dla modeli bez danych cenowych OmniRoute przechodzi na **szacowanie kosztu** wewnętrznymi średnimi stawkami (źródło: dane cenowe LiteLLM).

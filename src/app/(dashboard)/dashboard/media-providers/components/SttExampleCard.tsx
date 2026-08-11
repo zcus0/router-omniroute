@@ -69,7 +69,7 @@ export function SttExampleCard({ providerId }: Props) {
   // cURL is multipart — show a representative snippet
   const curlSnippet = buildCurl({
     endpoint:
-      (typeof window !== "undefined" ? window.location.origin : "http://localhost:20128") +
+      (typeof window !== "undefined" ? window.location.origin : "http://localhost:20133") +
       ENDPOINT_PATH,
     headers: {
       Authorization: `Bearer ${apiKey || "<your-api-key>"}`,

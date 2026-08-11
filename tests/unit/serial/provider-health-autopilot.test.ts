@@ -242,7 +242,7 @@ test("provider health autopilot action accepts LAN dashboard requests (#6277)", 
     "http://localhost/api/providers/health-autopilot/actions",
     {
       method: "POST",
-      headers: { origin: "http://192.168.1.50:20128", "sec-fetch-site": "same-origin" },
+      headers: { origin: "http://192.168.1.50:20133", "sec-fetch-site": "same-origin" },
       body: {
         type: action.type,
         target: action.target,

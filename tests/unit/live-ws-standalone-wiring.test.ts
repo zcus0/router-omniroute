@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
-// Regression guard for: "live-dashboard WebSocket daemon (port 20129) never
+// Regression guard for: "live-dashboard WebSocket daemon (port 20133) never
 // starts in the packaged standalone bin." liveServer.ts auto-starts the daemon
 // on import, but nothing imported it in the standalone/PM2 runtime — so the port
 // never bound and every live dashboard showed "Live disabled — WebSocket
@@ -20,7 +20,7 @@ describe("standalone runtime wires the live-dashboard WebSocket daemon", () => {
     assert.match(
       source,
       /import\(\s*["']@\/server\/ws\/liveServer["']\s*\)/,
-      "instrumentation-node.ts must import @/server/ws/liveServer so the port-20129 daemon starts in the standalone bin"
+      "instrumentation-node.ts must import @/server/ws/liveServer so the port-20133 daemon starts in the standalone bin"
     );
   });
 

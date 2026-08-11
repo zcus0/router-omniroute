@@ -87,14 +87,14 @@ test("Radar inertia — flag off means zero behavioral delta", async (t) => {
     const { POST: syncPost } = await import("../../src/app/api/radar/sync/route.ts");
     const { POST: settingsPost } = await import("../../src/app/api/radar/settings/route.ts");
 
-    const catalogRes = await catalogGet(mockGetRequest("http://localhost:20128/api/radar/catalog"));
+    const catalogRes = await catalogGet(mockGetRequest("http://localhost:20133/api/radar/catalog"));
     assert.equal(catalogRes.status, 404, "GET /api/radar/catalog must 404 when disabled");
 
-    const syncRes = await syncPost(mockPostRequest("http://localhost:20128/api/radar/sync"));
+    const syncRes = await syncPost(mockPostRequest("http://localhost:20133/api/radar/sync"));
     assert.equal(syncRes.status, 404, "POST /api/radar/sync must 404 when disabled");
 
     const settingsRes = await settingsPost(
-      mockPostRequest("http://localhost:20128/api/radar/settings", { optIn: true }),
+      mockPostRequest("http://localhost:20133/api/radar/settings", { optIn: true }),
     );
     assert.equal(settingsRes.status, 404, "POST /api/radar/settings must 404 when disabled");
 
@@ -103,7 +103,7 @@ test("Radar inertia — flag off means zero behavioral delta", async (t) => {
     // that combined shape — pasting a key with the flag off must be a no-op,
     // never touching the DB or the Zod body validation.
     const settingsWithKeyRes = await settingsPost(
-      mockPostRequest("http://localhost:20128/api/radar/settings", {
+      mockPostRequest("http://localhost:20133/api/radar/settings", {
         optIn: true,
         supporterKey: "omr_abcdef01234567890abcdef01234567890abcdef",
       }),

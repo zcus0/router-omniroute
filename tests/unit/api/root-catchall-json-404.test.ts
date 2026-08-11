@@ -16,7 +16,7 @@ const catchAll = await import(
 );
 
 function makeReq(pathname: string, method = "GET"): Request {
-  return new Request(`http://localhost:20128${pathname}`, { method });
+  return new Request(`http://localhost:20133${pathname}`, { method });
 }
 
 test("api catchall returns JSON 404 for rewritten /anthropic/v1/messages POST", async () => {

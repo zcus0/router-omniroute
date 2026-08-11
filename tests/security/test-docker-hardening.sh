@@ -3,7 +3,7 @@ set -euo pipefail
 
 IMAGE_NAME="${1:-omniroute-local-hardened}"
 CONTAINER_NAME="${2:-omniroute-hardening-test}"
-HOST_PORT="${3:-20129}"
+HOST_PORT="${3:-20133}"
 
 WORKDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 ENV_FILE="${WORKDIR}/.env"
@@ -26,7 +26,7 @@ echo "[2/6] Starting test container: ${CONTAINER_NAME} on :${HOST_PORT}"
 docker rm -f "${CONTAINER_NAME}" >/dev/null 2>&1 || true
 docker run -d \
   --name "${CONTAINER_NAME}" \
-  -p "${HOST_PORT}:20128" \
+  -p "${HOST_PORT}:20133" \
   --env-file "${ENV_FILE}" \
   -e REQUIRE_API_KEY=true \
   -e AUTH_COOKIE_SECURE=true \

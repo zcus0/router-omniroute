@@ -55,7 +55,7 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
   "mcp": {
     "servers": {
       "omniroute": {
-        "url": "http://localhost:20128/api/mcp/sse",
+        "url": "http://localhost:20133/api/mcp/sse",
         "headers": { "Authorization": "Bearer sk-..." }
       }
     }

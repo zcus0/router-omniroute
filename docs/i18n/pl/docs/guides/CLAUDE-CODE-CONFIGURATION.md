@@ -18,7 +18,7 @@ z profilami per model, na wzór konfiguracji Codex.
 omniroute launch
 
 # Against a remote OmniRoute (after `omniroute connect <host>`, this is automatic)
-omniroute launch --remote http://192.168.0.15:20128 --api-key oma_live_xxx
+omniroute launch --remote http://192.168.0.15:20133 --api-key oma_live_xxx
 
 # Generate per-model profiles, then launch one
 omniroute setup-claude            # writes ~/.claude/profiles/<name>/settings.json
@@ -103,7 +103,7 @@ dla tej instancji, obok przycisku info o aliasach discovery, z przyciskiem kopio
 ```jsonc
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "http://<your OmniRoute>:20128",
+    "ANTHROPIC_BASE_URL": "http://<your OmniRoute>:20133",
     "ANTHROPIC_AUTH_TOKEN": "<your OmniRoute API key>",
     "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "1",
   },
@@ -142,7 +142,7 @@ profil na model w `~/.claude/profiles/<name>/settings.json`, używając
   "model": "glm/glm-5.2",
   "effortLevel": "xhigh",
   "env": {
-    "ANTHROPIC_BASE_URL": "http://192.168.0.15:20128",
+    "ANTHROPIC_BASE_URL": "http://192.168.0.15:20133",
     "ANTHROPIC_MODEL": "glm/glm-5.2",
     "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "1",
     "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "190000",
@@ -170,7 +170,7 @@ nie zmienia aktywnej/domyślnej konfiguracji Claude, auth ani `~/.claude/setting
 omniroute setup-claude
 
 # Remote VPS (bakes the VPS URL into every profile)
-omniroute setup-claude --remote http://192.168.0.15:20128 --api-key oma_live_xxx
+omniroute setup-claude --remote http://192.168.0.15:20133 --api-key oma_live_xxx
 
 # Only some providers
 omniroute setup-claude --only glm,kimi

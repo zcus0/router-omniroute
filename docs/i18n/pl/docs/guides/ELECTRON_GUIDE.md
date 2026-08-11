@@ -53,7 +53,7 @@ Potwierdzone w `electron/package.json`:
 
 | Skrypt                            | Cel                                                                                        |
 | --------------------------------- | ------------------------------------------------------------------------------------------ |
-| `npm run electron:dev`            | Uruchamia `npm run dev` + czeka na `localhost:20128` + startuje Electron                   |
+| `npm run electron:dev`            | Uruchamia `npm run dev` + czeka na `localhost:20133` + startuje Electron                   |
 | `npm run electron:build`          | Buduje Next.js, potem uruchamia `electron-builder` dla bieżącego OS                        |
 | `npm run electron:build:win`      | Buduje instalator NSIS Windows + wersję portable (x64)                                     |
 | `npm run electron:build:mac`      | Buduje DMG macOS (Intel + Apple Silicon)                                                   |
@@ -145,7 +145,7 @@ Najważniejsze:
 - `waitForServer()` odpytuje URL do 30 s przed pokazaniem okna (brak pustego ekranu przy zimnym starcie).
 - `stdio: "pipe"` przechwytuje stdout/stderr; frazy gotowości (`Ready` / `listening`) emitują `server-status: running` przez IPC.
 - `before-quit` czeka do 5 s na graceful SIGTERM (checkpoint WAL), potem wysyła SIGKILL.
-- Przełącznik portu w trayu (`20128`, `3000`, `8080`) zatrzymuje i restartuje serwer, a następnie przeładowuje BrowserWindow.
+- Przełącznik portu w trayu (`20133`, `3000`, `8080`) zatrzymuje i restartuje serwer, a następnie przeładowuje BrowserWindow.
 
 ## Bootstrap sekretów bez konfiguracji
 
@@ -214,7 +214,7 @@ npm run electron:smoke:packaged
 
 - Automatycznie znajduje spakowany binarny w `electron/dist-electron/` dla bieżącej platformy.
 - Uruchamia z izolowanymi katalogami `HOME`/`APPDATA`/`XDG_*`, żeby nie ruszać danych dewelopera.
-- Odpytuje `http://127.0.0.1:20128/login` o HTTP 200 w ciągu 45 s.
+- Odpytuje `http://127.0.0.1:20133/login` o HTTP 200 w ciągu 45 s.
 - Obserwuje stderr/stdout pod kątem wzorców fatalnych (`Cannot find module`, `MODULE_NOT_FOUND`, `ERR_DLOPEN_FAILED`, `Failed to start server` itd.).
 - Czeka 2 s stabilnego działania po gotowości, potem wysyła SIGTERM i czeka na zwolnienie portu.
 - W CI automatycznie przekazuje `--no-sandbox --disable-gpu` (oraz `--disable-dev-shm-usage` na Linuxie).
@@ -267,7 +267,7 @@ Wydania są publikowane w GitHub Releases (`diegosouzapw/OmniRoute`), skąd `ele
 | Okno jest puste na Linuxie                                    | Potwierdź, że serwer Next.js faktycznie zbindował PORT (logi `[Server]`)     |
 | Notaryzacja macOS się zawiesza                                | Upewnij się, że zmienne `APPLE_*` są wyeksportowane, a nie tylko w `.env`    |
 | Ostrzeżenie Windows SmartScreen                               | Podpisz certyfikatem EV albo użytkownicy: prawy przycisk → „Uruchom mimo to” |
-| Smoke test pada z port-in-use                                 | Zatrzymaj lokalny serwer dev na 20128 przed `electron:smoke:packaged`        |
+| Smoke test pada z port-in-use                                 | Zatrzymaj lokalny serwer dev na 20133 przed `electron:smoke:packaged`        |
 
 ## Zobacz też
 

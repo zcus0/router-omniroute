@@ -60,10 +60,10 @@ test.before(async () => {
   const pcapPath = `/tmp/omniroute-live-wire-capture-${process.pid}.pcap`;
   // Capture happens INSIDE the container's own netns (podman unshare
   // nsenter --net=<SandboxKey>), so packets there are addressed to the
-  // container's internal listening port (20128), not the dynamically
+  // container's internal listening port (20133), not the dynamically
   // assigned host port used to reach it from outside — filtering on
   // hostPort here would silently match nothing.
-  capture = await startWireCapture(container.netnsPath, pcapPath, "tcp port 20128");
+  capture = await startWireCapture(container.netnsPath, pcapPath, "tcp port 20133");
 });
 
 test.after(async () => {

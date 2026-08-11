@@ -71,30 +71,30 @@ describe("#6205 A — embed panel root no longer 404s", () => {
 
 describe("#6205 B — pre-spawn port probe avoids raw EADDRINUSE", () => {
   it("adopts a healthy existing instance (no spawn)", () => {
-    const decision = decidePreSpawn({ healthy: true, portInUse: true }, 20130);
+    const decision = decidePreSpawn({ healthy: true, portInUse: true }, 20133);
     assert.equal(decision.action, "adopt");
   });
 
   it("returns a clear error object (not a throw) when the port is held but unhealthy", () => {
     let decision;
     assert.doesNotThrow(() => {
-      decision = decidePreSpawn({ healthy: false, portInUse: true }, 20130);
+      decision = decidePreSpawn({ healthy: false, portInUse: true }, 20133);
     }, "decision must be returned, never thrown");
     assert.equal(decision.action, "error");
     assert.match(decision.message, /already in use/i);
-    assert.match(decision.message, /20130/, "error should name the port");
+    assert.match(decision.message, /20133/, "error should name the port");
     // The clear message must not be a raw EADDRINUSE stack trace.
     assert.ok(!decision.message.includes("at /"), "must not leak a stack trace");
   });
 
   it("spawns when the port is free", () => {
-    const decision = decidePreSpawn({ healthy: false, portInUse: false }, 20130);
+    const decision = decidePreSpawn({ healthy: false, portInUse: false }, 20133);
     assert.equal(decision.action, "spawn");
   });
 
   it("adopts a healthy instance even if the TCP probe missed it", () => {
     // Health is authoritative: a 2xx means a real instance is serving.
-    const decision = decidePreSpawn({ healthy: true, portInUse: false }, 20130);
+    const decision = decidePreSpawn({ healthy: true, portInUse: false }, 20133);
     assert.equal(decision.action, "adopt");
   });
 });

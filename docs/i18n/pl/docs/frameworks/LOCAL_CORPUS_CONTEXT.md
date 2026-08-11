@@ -31,15 +31,15 @@ ustawień. Przesłana ścieżka musi już istnieć i musi być bezwzględną śc
 
 ```bash
 # Connect an approved directory
-curl -X POST http://localhost:20128/api/settings/local-corpus \
+curl -X POST http://localhost:20133/api/settings/local-corpus \
   -H "Content-Type: application/json" \
   -d '{"rootPath":"/absolute/path/to/approved-text"}'
 
 # Check configuration and index status
-curl http://localhost:20128/api/settings/local-corpus
+curl http://localhost:20133/api/settings/local-corpus
 
 # Disconnect without changing source files
-curl -X DELETE http://localhost:20128/api/settings/local-corpus
+curl -X DELETE http://localhost:20133/api/settings/local-corpus
 ```
 
 ## Narzędzia MCP

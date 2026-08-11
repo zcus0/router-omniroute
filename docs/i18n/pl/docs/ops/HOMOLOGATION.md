@@ -7,7 +7,7 @@ lastUpdated: 2026-07-14
 # Pakiet homologacji (`npm run homolog`)
 
 Walidacja E2E w rzeczywistym środowisku wdrożenia OmniRoute działającego na VPS homologacji
-(`HOMOLOG_BASE_URL`, np. `http://192.168.0.15:20128`). Jedno polecenie zastępuje ręczną
+(`HOMOLOG_BASE_URL`, np. `http://192.168.0.15:20133`). Jedno polecenie zastępuje ręczną
 check-listę release STOP #2 zautomatyzowanym przebiegiem generującym dowody.
 
 ## Co obejmuje
@@ -30,7 +30,7 @@ nie ewaluacja. AI wkracza dopiero w przyszłych pracach utrzymaniowych (zob. Roa
 ## Wymagania wstępne
 
 1. Skopiuj `.env.homolog.example` do `.env.homolog` (gitignored — nigdy go nie commituj) i uzupełnij:
-   - `HOMOLOG_BASE_URL` — docelowe wdrożenie, np. `http://192.168.0.15:20128`.
+   - `HOMOLOG_BASE_URL` — docelowe wdrożenie, np. `http://192.168.0.15:20133`.
    - `HOMOLOG_ADMIN_PASSWORD` — hasło zarządzania dashboardem dla tego wdrożenia.
    - `HOMOLOG_CRITICAL_PROVIDERS` — prefiksy providerów oddzielone przecinkami, które dostają prawdziwy
      smoke chat request (np. `openai,anthropic,gemini,codex,grok,glm,deepseek,openrouter`).

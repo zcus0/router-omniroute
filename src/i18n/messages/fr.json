@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "Version",
     "versionHint": "Saisissez “latest” ou une version spécifique (par exemple, 1.2.3).",
     "servicePort": "Port",
-    "servicePortHint": "OmniRoute et 9Router doivent utiliser des ports différents. Le port par défaut de 9Router est 20130.",
+    "servicePortHint": "OmniRoute et 9Router doivent utiliser des ports différents. Le port par défaut de 9Router est 20133.",
     "installationFailed": "L'installation a échoué (HTTP {status})",
     "installationSucceeded": "9Router installé avec succès. Démarrage en cours…",
     "networkInstallFailed": "Erreur réseau — impossible de joindre le point de terminaison d'installation",

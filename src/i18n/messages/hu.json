@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "Verzió",
     "versionHint": "Adja meg a “latest” értéket vagy egy konkrét verziót (például: 1.2.3).",
     "servicePort": "Port",
-    "servicePortHint": "Az OmniRoute és a 9Router portjainak különbözniük kell. A 9Router alapértelmezett portja a 20130.",
+    "servicePortHint": "Az OmniRoute és a 9Router portjainak különbözniük kell. A 9Router alapértelmezett portja a 20133.",
     "installationFailed": "A telepítés sikertelen (HTTP {status})",
     "installationSucceeded": "A 9Router sikeresen telepítve. Indítás…",
     "networkInstallFailed": "Hálózati hiba — a telepítési végpont nem érhető el",

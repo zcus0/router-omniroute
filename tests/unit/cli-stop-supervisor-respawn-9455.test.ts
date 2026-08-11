@@ -160,7 +160,7 @@ test("Defect 2: killByPort on win32 must actually kill the port listener via net
     execFileAsync: async (cmd: string, args: string[]) => {
       if (cmd.endsWith("netstat")) {
         return {
-          stdout: `  TCP    0.0.0.0:20128    0.0.0.0:0    LISTENING    ${FAKE_WIN_PID}\r\n`,
+          stdout: `  TCP    0.0.0.0:20133    0.0.0.0:0    LISTENING    ${FAKE_WIN_PID}\r\n`,
           stderr: "",
         };
       }
@@ -175,7 +175,7 @@ test("Defect 2: killByPort on win32 must actually kill the port listener via net
   };
 
   const { killByPort } = await import("../../bin/cli/commands/stop.mjs");
-  const freed = await (killByPort as unknown as KillByPortFn)(20128, deps);
+  const freed = await (killByPort as unknown as KillByPortFn)(20133, deps);
   assert.equal(freed, true, "port must be reported free after killing the listener");
   assert.ok(
     kills.some((k) => k.pid === FAKE_WIN_PID),
@@ -197,17 +197,17 @@ test("Defect 2b: killByPort on win32 with no listener returns true and signals n
   };
 
   const { killByPort } = await import("../../bin/cli/commands/stop.mjs");
-  const freed = await (killByPort as unknown as KillByPortFn)(20128, deps);
+  const freed = await (killByPort as unknown as KillByPortFn)(20133, deps);
   assert.equal(freed, true);
   assert.equal(kills.length, 0, "no PIDs should be signalled when none are listening");
 });
 
 test("netstat parsing: only LISTENING lines matching the exact port are selected (#9455)", async () => {
   const stdout = [
-    "  TCP    0.0.0.0:20128    0.0.0.0:0    LISTENING    111",
-    "  TCP    127.0.0.1:20128    0.0.0.0:0    LISTENING    222",
-    "  TCP    0.0.0.0:120128    0.0.0.0:0    LISTENING    333", // different port (prefix)
-    "  TCP    0.0.0.0:20128    0.0.0.0:0    TIME_WAIT    444", // not listening
+    "  TCP    0.0.0.0:20133    0.0.0.0:0    LISTENING    111",
+    "  TCP    127.0.0.1:20133    0.0.0.0:0    LISTENING    222",
+    "  TCP    0.0.0.0:120133    0.0.0.0:0    LISTENING    333", // different port (prefix)
+    "  TCP    0.0.0.0:20133    0.0.0.0:0    TIME_WAIT    444", // not listening
   ].join("\r\n");
   const kills: Array<{ pid: number; signal: string | number }> = [];
   const deps = {
@@ -222,7 +222,7 @@ test("netstat parsing: only LISTENING lines matching the exact port are selected
   };
 
   const { killByPort } = await import("../../bin/cli/commands/stop.mjs");
-  await (killByPort as unknown as KillByPortFn)(20128, deps);
+  await (killByPort as unknown as KillByPortFn)(20133, deps);
   const signalled = kills.map((k) => k.pid).sort();
   assert.deepEqual(signalled, [111, 222], "only exact-port LISTENING PIDs must be killed");
   void ORIGINAL_PLATFORM;

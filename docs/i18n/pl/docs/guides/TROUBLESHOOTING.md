@@ -43,14 +43,14 @@ Typowe problemy i rozwiązania dla OmniRoute.
 | Problem                                                    | Rozwiązanie                                                                                                                                                                |
 | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Pierwsze logowanie nie działa                              | Ustaw `INITIAL_PASSWORD` w `.env` (brak wbudowanego domyślnego hasła)                                                                                                      |
-| Dashboard otwiera się na złym porcie                       | Ustaw `PORT=20128` i `NEXT_PUBLIC_BASE_URL=http://localhost:20128`                                                                                                         |
+| Dashboard otwiera się na złym porcie                       | Ustaw `PORT=20133` i `NEXT_PUBLIC_BASE_URL=http://localhost:20133`                                                                                                         |
 | Brak logów na dysku                                        | Ustaw `APP_LOG_TO_FILE=true` i sprawdź, czy przechwytywanie call logów jest włączone                                                                                       |
 | EACCES: permission denied                                  | Ustaw `DATA_DIR=/path/to/writable/dir`, by nadpisać `~/.omniroute`                                                                                                         |
 | Strategia routingu się nie zapisuje                        | Zaktualizuj do najnowszej wersji v3.x (poprawka schematu Zod dla trwałości ustawień była w wcześniejszych wersjach)                                                        |
 | Crash logowania / pusta strona                             | Sprawdź wersję Node.js — zobacz [Kompatybilność Node.js](#nodejs-compatibility) poniżej                                                                                    |
 | `dlopen` / `slice is not valid mach-o file` (macOS)        | Uruchom `cd $(npm root -g)/omniroute/app && npm rebuild better-sqlite3 && omniroute` — zobacz [przebudowa natywnego modułu na macOS](#macos-native-module-rebuild) poniżej |
 | Proxy "fetch failed"                                       | Upewnij się, że konfiguracja proxy jest na właściwym poziomie — zobacz [Problemy z proxy](#proxy-issues) poniżej                                                           |
-| Docker `curl: (56) Recv failure: Connection reset by peer` | Bindowanie portu Dockera może lądować na IPv6. Użyj `-p 127.0.0.1:20128:20128`, by wymusić IPv4, albo przetestuj `curl -4`. Zobacz [Docker IPv6](#docker-ipv6) poniżej     |
+| Docker `curl: (56) Recv failure: Connection reset by peer` | Bindowanie portu Dockera może lądować na IPv6. Użyj `-p 127.0.0.1:20133:20133`, by wymusić IPv4, albo przetestuj `curl -4`. Zobacz [Docker IPv6](#docker-ipv6) poniżej     |
 | Antywirus kwarantannuje `README.md`                        | Fałszywy alarm — zobacz [Fałszywe alarmy antywirusa](#antivirus-false-positives) poniżej                                                                                   |
 | Kaspersky oznacza aplikację Desktop jako Trojan            | Behawioralny fałszywy alarm na niepodpisanym instalatorze — zobacz [Fałszywe alarmy antywirusa](#antivirus-false-positives) poniżej                                        |
 
@@ -67,7 +67,7 @@ Typowe problemy i rozwiązania dla OmniRoute.
 Avast i AVG używają heurystyki, która oznacza pliki plain-text/Markdown zawierające wiele
 linków wyglądających jak żądania HTTP. `README.md` OmniRoute jest w paczce npm (jest
 wymieniony w `package.json` → `files`), więc ląduje w `node_modules/omniroute/README.md` przy
-instalacji globalnej — i zawiera ok. 15 przykładów `http://localhost:20128/...` (endpointy MCP
+instalacji globalnej — i zawiera ok. 15 przykładów `http://localhost:20133/...` (endpointy MCP
 HTTP/SSE, URL A2A `.well-known` oraz snippety `curl`). Taka gęstość linków wystarcza,
 by uruchomić heurystykę.
 
@@ -275,7 +275,7 @@ Pełne szczegóły i instrukcja krok po kroku dodawania dwóch kont Kiro obok si
 
 ### Błędy Cloud Sync
 
-1. Sprawdź, czy `BASE_URL` wskazuje na działającą instancję (np. `http://localhost:20128`)
+1. Sprawdź, czy `BASE_URL` wskazuje na działającą instancję (np. `http://localhost:20133`)
 2. Sprawdź, czy `CLOUD_URL` wskazuje na endpoint chmury (np. `https://omniroute.dev`)
 3. Utrzymuj wartości `NEXT_PUBLIC_*` zgodne z wartościami po stronie serwera
 
@@ -301,17 +301,17 @@ Pełne szczegóły i instrukcja krok po kroku dodawania dwóch kont Kiro obok si
 
 <a name="docker-ipv6"></a>
 
-**Objawy:** `curl http://localhost:20128/v1/models` zwraca `curl: (56) Recv failure: Connection reset by peer`. Dashboard i endpointy bez auth działają, ale endpointy z auth padają — wygląda to jak problem z auth, ale nim nie jest.
+**Objawy:** `curl http://localhost:20133/v1/models` zwraca `curl: (56) Recv failure: Connection reset by peer`. Dashboard i endpointy bez auth działają, ale endpointy z auth padają — wygląda to jak problem z auth, ale nim nie jest.
 
-**Przyczyna:** `docker run -p 20128:20128` publikuje zarówno na `0.0.0.0` (IPv4), jak i `::` (IPv6), ale proces w kontenerze nasłuchuje tylko na IPv4. Na hostach, gdzie `localhost` najpierw rozwiązuje się do `::1`, połączenie ląduje na opublikowanym porcie IPv6 bez listenera → connection reset.
+**Przyczyna:** `docker run -p 20133:20133` publikuje zarówno na `0.0.0.0` (IPv4), jak i `::` (IPv6), ale proces w kontenerze nasłuchuje tylko na IPv4. Na hostach, gdzie `localhost` najpierw rozwiązuje się do `::1`, połączenie ląduje na opublikowanym porcie IPv6 bez listenera → connection reset.
 
 **Naprawa:**
 
-1. **Szybka diagnostyka:** Uruchom `curl -4 http://localhost:20128/v1/models`. Jeśli działa z `-4`, a bez niego nie — masz niedopasowanie bindu IPv6.
-2. **Trwała poprawka:** Wymuś IPv4 przez `-p 127.0.0.1:20128:20128` w `docker run`:
+1. **Szybka diagnostyka:** Uruchom `curl -4 http://localhost:20133/v1/models`. Jeśli działa z `-4`, a bez niego nie — masz niedopasowanie bindu IPv6.
+2. **Trwała poprawka:** Wymuś IPv4 przez `-p 127.0.0.1:20133:20133` w `docker run`:
    ```bash
    docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
-     -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data diegosouzapw/omniroute:latest
+     -p 127.0.0.1:20133:20133 -v omniroute-data:/app/data diegosouzapw/omniroute:latest
    ```
    To wymusza bind IPv4 i dodatkowo nie eksponuje proxy na wszystkich interfejsach hosta.
 
@@ -319,7 +319,7 @@ Pełne szczegóły i instrukcja krok po kroku dodawania dwóch kont Kiro obok si
 
 ### Narzędzie CLI pokazuje Not Installed
 
-1. Sprawdź pola runtime: `curl http://localhost:20128/api/cli-tools/runtime/codex | jq`
+1. Sprawdź pola runtime: `curl http://localhost:20133/api/cli-tools/runtime/codex | jq`
 2. Tryb portable: użyj image target `runner-cli` (bundlowane CLI)
 3. Tryb host mount: ustaw `CLI_EXTRA_PATHS` i zamontuj katalog bin hosta jako read-only
 4. Jeśli `installed=true` i `runnable=false`: binarium znaleziono, ale healthcheck nie przeszedł
@@ -327,9 +327,9 @@ Pełne szczegóły i instrukcja krok po kroku dodawania dwóch kont Kiro obok si
 ### Szybka walidacja runtime
 
 ```bash
-curl -s http://localhost:20128/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
-curl -s http://localhost:20128/api/cli-tools/claude-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
-curl -s http://localhost:20128/api/cli-tools/openclaw-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
+curl -s http://localhost:20133/api/cli-tools/codex-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
+curl -s http://localhost:20133/api/cli-tools/claude-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
+curl -s http://localhost:20133/api/cli-tools/openclaw-settings | jq '{installed,runnable,commandPath,runtimeMode,reason}'
 ```
 
 ---
@@ -359,10 +359,10 @@ payloady chunków streamu, albo dostroić `CALL_LOG_PIPELINE_MAX_SIZE_KB`, by zm
 
 ```bash
 # Health dashboard
-http://localhost:20128/dashboard/health
+http://localhost:20133/dashboard/health
 
 # API health check
-curl http://localhost:20128/api/monitoring/health
+curl http://localhost:20133/api/monitoring/health
 ```
 
 ### Przechowywanie runtime

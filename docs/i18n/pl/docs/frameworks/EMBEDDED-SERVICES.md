@@ -36,7 +36,7 @@ Od v3.8.44 wbudowane są cztery usługi:
 
 | Usługa          | Pakiet npm                                     | Port domyślny | Cel                                                                                                                        |
 | --------------- | ---------------------------------------------- | :-----------: | -------------------------------------------------------------------------------------------------------------------------- |
-| **9Router**     | `9router`                                      |     20130     | Router AI, którego OmniRoute może używać jako sub-providera. Modele jako `9router/{sub}/{model}`                           |
+| **9Router**     | `9router`                                      |     20133     | Router AI, którego OmniRoute może używać jako sub-providera. Modele jako `9router/{sub}/{model}`                           |
 | **CLIProxyAPI** | `@anthropic/cli-proxy` (via `cliproxy` binary) |     auto      | Lokalny adapter proxy dla przepływów auth Anthropic CLI. Zapewnia routing fallback, gdy wygasają tokeny OAuth              |
 | **Mux**         | `mux` (headless `mux server`)                  |     8322      | Lokalny daemon orkiestracji agentów (coder/mux). Tylko zarządzanie cyklem życia — nie jest celem routingu (bez proxy LLM). |
 | **Bifrost**     | `@maximhq/bifrost`                             |     8080      | Backend relay bramy AI w Go. Gdy działa, automatycznie wybierany przez trasę relay (`/v1/relay/`)                          |
@@ -100,7 +100,7 @@ Wszystkie cztery podlegają temu samemu modelowi nadzoru:
 │    ├── install:    execFile('npm', ['install', pkg, '--prefix'])    │
 │    ├── start:      spawn(node, [entrypoint], {env, cwd})           │
 │    ├── api_key:    crypto.randomBytes(32) → env NINEROUTER_API_KEY  │
-│    ├── port:       20130 for 9Router (configurable)                │
+│    ├── port:       20133 for 9Router (configurable)                │
 │    ├── logs:       stdio ring buffer 5 MB → SSE events             │
 │    ├── health:     HTTP GET /health every 2–5 s, lazy recovery     │
 │    └── lifecycle:  SIGTERM 15 s → SIGKILL                          │
@@ -264,7 +264,7 @@ Uruchamia 9Router. Rejestruje supervisor, jeśli jeszcze nie zarejestrowany, pot
   "tool": "9router",
   "state": "running",
   "pid": 12345,
-  "port": 20130,
+  "port": 20133,
   "health": "healthy",
   "startedAt": "2026-05-25T10:00:00.000Z",
   "lastError": null
@@ -359,7 +359,7 @@ Zwraca połączony status live + DB, w tym metadane wersji i podgląd klucza API
   "tool": "9router",
   "state": "running",
   "pid": 12345,
-  "port": 20130,
+  "port": 20133,
   "health": "healthy",
   "startedAt": "2026-05-25T10:00:00.000Z",
   "lastError": null,
@@ -416,7 +416,7 @@ Strumień SSE żywych logów z ring buffera stdout/stderr 9Router.
 **Schemat LogLine:**
 
 ```json
-{ "ts": 1716633600000, "stream": "stdout", "line": "[9router] Listening on :20130" }
+{ "ts": 1716633600000, "stream": "stdout", "line": "[9router] Listening on :20133" }
 ```
 
 **Odpowiedzi:**
@@ -745,21 +745,21 @@ czasem startu zwiększ `healthIntervalMs` do 5000 i `stopTimeoutMs` do 30 000.
 
 ### Kolizja portu (`EADDRINUSE`)
 
-**Objawy:** Logi pokazują `address already in use :::20130`.
+**Objawy:** Logi pokazują `address already in use :::20133`.
 
 **Przyczyny:**
 
-- Inny proces już używa portu 20130.
+- Inny proces już używa portu 20133.
 - Poprzedni proces 9Router nie został w pełni zatrzymany (zombie PID).
 
 **Naprawa:**
 
 1. Zmień domyślny port przez zmienną środowiskową `NINEROUTER_PORT` w `.env`.
-2. Znajdź i zabij kolidujący proces: `lsof -ti :20130 | xargs kill -9`.
+2. Znajdź i zabij kolidujący proces: `lsof -ti :20133 | xargs kill -9`.
 3. Port jest konfigurowalny per usługa w `bootstrap.ts` przez pole `port`.
 
-**Uwaga:** 9Router domyślnie używa portu 20130 właśnie po to, by nie kolidować z
-domyślnym portem OmniRoute 20128.
+**Uwaga:** 9Router domyślnie używa portu 20133 właśnie po to, by nie kolidować z
+domyślnym portem OmniRoute 20133.
 
 ---
 
@@ -831,7 +831,7 @@ lub lokalny serwer, na którym wdrożono OmniRoute, a nie zdalnego providera chm
 
 **Q: Jak debugować supervisor?**
 
-1. Tail strumienia logów SSE: `curl -N http://localhost:20128/api/services/9router/logs`.
+1. Tail strumienia logów SSE: `curl -N http://localhost:20133/api/services/9router/logs`.
 2. Sprawdź strukturalne logi w output pino OmniRoute filtrowane po
    namespace `service:supervisor`.
 3. Podejrzyj wiersz DB: `sqlite3 ~/.omniroute/omniroute.db "SELECT * FROM version_manager WHERE tool='9router'"`.

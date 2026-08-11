@@ -37,8 +37,8 @@ echo "API_KEY_SECRET=$(openssl rand -hex 32)" >> .env
 
 | 變數                   | 開發環境預設值           | 說明           |
 | ---------------------- | ------------------------ | -------------- |
-| `PORT`                 | `20128`                  | 伺服器埠號     |
-| `NEXT_PUBLIC_BASE_URL` | `http://localhost:20128` | 前端的基礎 URL |
+| `PORT`                 | `20133`                  | 伺服器埠號     |
+| `NEXT_PUBLIC_BASE_URL` | `http://localhost:20133` | 前端的基礎 URL |
 | `JWT_SECRET`           | （上方產生）             | JWT 簽章密鑰   |
 | `INITIAL_PASSWORD`     | `CHANGEME`               | 首次登入密碼   |
 | `APP_LOG_LEVEL`        | `info`                   | 日誌詳細程度   |
@@ -68,7 +68,7 @@ npm run start
 npm run build:release   # rm -rf .build dist && 建置 + 寫入 dist/BUILD_SHA
 
 # 常見埠號配置
-PORT=20128 NEXT_PUBLIC_BASE_URL=http://localhost:20128 npm run dev
+PORT=20133 NEXT_PUBLIC_BASE_URL=http://localhost:20133 npm run dev
 ```
 
 ### 建置輸出結構
@@ -94,8 +94,8 @@ npm run build
 
 預設 URL：
 
-- **儀表板**：`http://localhost:20128/dashboard`
-- **API**：`http://localhost:20128/v1`
+- **儀表板**：`http://localhost:20133/dashboard`
+- **API**：`http://localhost:20133/v1`
 
 ---
 

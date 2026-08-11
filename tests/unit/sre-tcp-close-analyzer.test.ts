@@ -118,7 +118,7 @@ function buildSyntheticCapture(): Buffer {
         srcIp: CLIENT_IP,
         dstIp: SERVER_IP,
         srcPort: 43368,
-        dstPort: 20128,
+        dstPort: 20133,
         seq: 1,
         ack: 0,
         flags: TCP_SYN,
@@ -130,7 +130,7 @@ function buildSyntheticCapture(): Buffer {
       data: buildTcpPacket({
         srcIp: SERVER_IP,
         dstIp: CLIENT_IP,
-        srcPort: 20128,
+        srcPort: 20133,
         dstPort: 43368,
         seq: 100,
         ack: 2,
@@ -144,7 +144,7 @@ function buildSyntheticCapture(): Buffer {
         srcIp: CLIENT_IP,
         dstIp: SERVER_IP,
         srcPort: 43368,
-        dstPort: 20128,
+        dstPort: 20133,
         seq: 2,
         ack: 101,
         flags: TCP_ACK,
@@ -157,7 +157,7 @@ function buildSyntheticCapture(): Buffer {
         srcIp: CLIENT_IP,
         dstIp: SERVER_IP,
         srcPort: 43368,
-        dstPort: 20128,
+        dstPort: 20133,
         seq: 2,
         ack: 101,
         flags: TCP_ACK,
@@ -170,7 +170,7 @@ function buildSyntheticCapture(): Buffer {
       data: buildTcpPacket({
         srcIp: SERVER_IP,
         dstIp: CLIENT_IP,
-        srcPort: 20128,
+        srcPort: 20133,
         dstPort: 43368,
         seq: 101,
         ack: 2 + httpBody.length,
@@ -184,7 +184,7 @@ function buildSyntheticCapture(): Buffer {
       data: buildTcpPacket({
         srcIp: SERVER_IP,
         dstIp: CLIENT_IP,
-        srcPort: 20128,
+        srcPort: 20133,
         dstPort: 43368,
         seq: 101,
         ack: 2 + httpBody.length,
@@ -198,7 +198,7 @@ function buildSyntheticCapture(): Buffer {
         srcIp: CLIENT_IP,
         dstIp: SERVER_IP,
         srcPort: 43368,
-        dstPort: 20128,
+        dstPort: 20133,
         seq: 2 + httpBody.length,
         ack: 102,
         flags: TCP_ACK,
@@ -211,7 +211,7 @@ function buildSyntheticCapture(): Buffer {
         srcIp: CLIENT_IP,
         dstIp: SERVER_IP,
         srcPort: 43368,
-        dstPort: 20128,
+        dstPort: 20133,
         seq: 2 + httpBody.length,
         ack: 102,
         flags: TCP_FIN | TCP_ACK,
@@ -261,7 +261,7 @@ test(
       const stream = JSON.parse(lines[0]);
 
       assert.equal(stream.client, "10.89.2.17:43368");
-      assert.equal(stream.server, "10.89.2.41:20128");
+      assert.equal(stream.server, "10.89.2.41:20133");
       assert.equal(stream.packetCount, 8);
       assert.equal(stream.verdict, "server_closed_first");
       assert.equal(stream.closes.length, 2);
@@ -282,7 +282,7 @@ test(
       });
       assert.equal(result.status, 0, result.stderr);
       assert.match(result.stdout, /FOUND in buf_a/);
-      assert.match(result.stdout, /10\.89\.2\.17:43368<->10\.89\.2\.41:20128/);
+      assert.match(result.stdout, /10\.89\.2\.17:43368<->10\.89\.2\.41:20133/);
       assert.match(result.stdout, new RegExp(MARKER));
     });
   }

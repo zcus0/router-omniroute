@@ -108,7 +108,7 @@ MACHINE_ID_SALT=CHANGE-TO-A-UNIQUE-SALT
 OMNIROUTE_WS_BRIDGE_SECRET=REPLACE-WITH-WS-BRIDGE-SECRET  # 生產環境必填：Codex Responses WS bridge 使用
 
 # === 應用程式 ===
-PORT=20128
+PORT=20133
 NODE_ENV=production
 HOSTNAME=0.0.0.0
 DATA_DIR=/app/data
@@ -118,7 +118,7 @@ REQUIRE_API_KEY=false
 
 # === URLs（請改為你的網域）===
 # 內部伺服器對伺服器的基礎 URL，用於排程任務／自我擷取
-BASE_URL=http://127.0.0.1:20128
+BASE_URL=http://127.0.0.1:20133
 # 瀏覽器端使用的 URL，用於 OAuth 回呼、儀表板連結和產生的公開 URL
 NEXT_PUBLIC_BASE_URL=https://llms.seudominio.com
 # 選擇性：產生的公開資源 URL 的明確公開來源覆寫
@@ -141,7 +141,7 @@ docker run -d \
   --name omniroute \
   --restart unless-stopped \
   --env-file /opt/omniroute/.env \
-  -p 20128:20128 \
+  -p 20133:20133 \
   -v omniroute-data:/app/data \
   diegosouzapw/omniroute:latest
 ```
@@ -153,7 +153,7 @@ docker ps | grep omniroute
 docker logs omniroute --tail 20
 ```
 
-應顯示：`[DB] SQLite database ready` 和 `listening on port 20128`。
+應顯示：`[DB] SQLite database ready` 和 `listening on port 20133`。
 
 ---
 
@@ -209,7 +209,7 @@ server {
     client_max_body_size 100M;
 
     location / {
-        proxy_pass http://127.0.0.1:20128;
+        proxy_pass http://127.0.0.1:20133;
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-Host $host;
         proxy_set_header X-Real-IP $remote_addr;
@@ -304,7 +304,7 @@ docker pull diegosouzapw/omniroute:latest
 docker stop omniroute && docker rm omniroute
 docker run -d --name omniroute --restart unless-stopped \
   --env-file /opt/omniroute/.env \
-  -p 20128:20128 \
+  -p 20133:20133 \
   -v omniroute-data:/app/data \
   diegosouzapw/omniroute:latest
 ```
@@ -385,9 +385,9 @@ fail2ban-client status sshd
 ### 封鎖對 Docker 連接埠的直接存取
 
 ```bash
-# 防止外部直接存取連接埠 20128
-iptables -I DOCKER-USER -p tcp --dport 20128 -j DROP
-iptables -I DOCKER-USER -i lo -p tcp --dport 20128 -j ACCEPT
+# 防止外部直接存取連接埠 20133
+iptables -I DOCKER-USER -p tcp --dport 20133 -j DROP
+iptables -I DOCKER-USER -i lo -p tcp --dport 20133 -j ACCEPT
 
 # 持續保存規則
 apt install -y iptables-persistent
@@ -419,4 +419,4 @@ npx wrangler deploy
 | 22     | SSH         | 公開（搭配 fail2ban）  |
 | 80     | nginx HTTP  | 重新導向 → HTTPS       |
 | 443    | nginx HTTPS | 經由 Cloudflare Proxy  |
-| 20128  | OmniRoute   | 僅限本機（經由 nginx） |
+| 20133  | OmniRoute   | 僅限本機（經由 nginx） |

@@ -49,7 +49,7 @@ OpenRouter 風格的後綴將**路由種類**（類別）與**最佳化方式**�
 
 ```bash
 # 任何支援 OpenAI 格式的 IDE 或 CLI 工具
-Base URL: http://localhost:20128/v1
+Base URL: http://localhost:20133/v1
 API Key:  <your-endpoint-key>
 
 # 在程式碼/設定中，將 model 設為：
@@ -172,7 +172,7 @@ handleComboChat（與持久化組合使用相同引擎）
 
 ```bash
 # 強制使用最快設定檔，將此請求上限設為 $0.05，超支時直接封鎖而非降級
-curl -sS http://localhost:20128/v1/chat/completions \
+curl -sS http://localhost:20133/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "X-OmniRoute-Mode: fast" \
   -H "X-OmniRoute-Budget: 0.05" \
@@ -239,7 +239,7 @@ OmniRoute 的組合引擎支援 **18 種路由策略**（宣告於 `src/shared/c
 ### 範例
 
 ```bash
-curl -X POST http://localhost:20128/api/combos \
+curl -X POST http://localhost:20133/api/combos \
   -H "Authorization: Bearer ***" \
   -H "Content-Type: application/json" \
   -d '{
@@ -296,13 +296,13 @@ curl -X POST http://localhost:20128/api/combos \
 
 ```bash
 # 零設定使用（無需建立組合）
-curl -X POST http://localhost:20128/v1/chat/completions \
+curl -X POST http://localhost:20133/v1/chat/completions \
   -H "Authorization: Bearer ***" \
   -H "Content-Type: application/json" \
   -d '{"model":"auto/coding","messages":[{"role":"user","content":"Hello"}]}'
 
 # 透過一般組合端點建立持久化自動組合
-curl -X POST http://localhost:20128/api/combos \
+curl -X POST http://localhost:20133/api/combos \
   -H "Content-Type: application/json" \
   -d '{"id":"my-auto","name":"Auto Coder","strategy":"auto","config":{"auto":{"candidatePool":["anthropic","google","openai"],"weights":{"quota":0.15,"health":0.3,"costInv":0.05,"latencyInv":0.35,"taskFit":0.1,"stability":0,"tierPriority":0.05}}}}'
 ```

@@ -17,7 +17,7 @@ omniroute --mcp
 Atau melalui transport open-sse:
 
 ```bash
-# HTTP streamable transport (port 20130)
+# HTTP streamable transport (port 20133)
 omniroute --dev  # MCP auto-starts on /mcp endpoint
 ```
 

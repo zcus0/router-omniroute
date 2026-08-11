@@ -6,7 +6,7 @@ x-isolated-environment: &isolated-environment
   DEVIN_AGENTIC_HOME: /home/bridge
   DATA_DIR: /home/bridge/.omniroute-isolated
   SQLITE_FILE: /home/bridge/.omniroute-isolated/storage.sqlite
-  ANTHROPIC_BASE_URL: http://omniroute:20128
+  ANTHROPIC_BASE_URL: http://omniroute:20133
   ANTHROPIC_AUTH_TOKEN: sk-local-devin-gateway
   CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
   DISABLE_TELEMETRY: "1"
@@ -56,7 +56,7 @@ services:
           "CMD",
           "node",
           "-e",
-          "fetch('http://127.0.0.1:20128/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+          "fetch('http://127.0.0.1:20133/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
         ]
       interval: 2s
       timeout: 2s
@@ -173,7 +173,7 @@ services:
           "CMD",
           "node",
           "-e",
-          "fetch('http://127.0.0.1:20128/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+          "fetch('http://127.0.0.1:20133/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
         ]
       interval: 2s
       timeout: 2s

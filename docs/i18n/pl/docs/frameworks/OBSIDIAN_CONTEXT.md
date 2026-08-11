@@ -61,15 +61,15 @@ fallbackiem kompatybilności wstecznej dla plaintext). Konfiguruj z zakładki
 
 ```bash
 # Save + validate the Local REST API token (POST validates via a status check)
-curl -X POST http://localhost:20128/api/settings/obsidian \
+curl -X POST http://localhost:20133/api/settings/obsidian \
   -H "Content-Type: application/json" \
   -d '{"token":"<obsidian-rest-api-key>","baseUrl":"http://127.0.0.1:27123"}'
 
 # Check connection status (returns connected, hasToken, baseUrl, vaultPath)
-curl http://localhost:20128/api/settings/obsidian
+curl http://localhost:20133/api/settings/obsidian
 
 # Disconnect (clears the stored token)
-curl -X DELETE http://localhost:20128/api/settings/obsidian
+curl -X DELETE http://localhost:20133/api/settings/obsidian
 ```
 
 Wszystkie metody wymagają uwierzytelnienia dashboardu. `POST` odrzuca każdy URL na porcie `27124`
@@ -83,15 +83,15 @@ wskazuje OmniRoute na lokalny katalog vaultu i generuje losową parę username/p
 
 ```bash
 # Enable WebDAV sync for a vault directory (mints username/password)
-curl -X POST http://localhost:20128/api/settings/obsidian/webdav \
+curl -X POST http://localhost:20133/api/settings/obsidian/webdav \
   -H "Content-Type: application/json" \
   -d '{"vaultPath":"/home/me/MyVault"}'
 
 # Get WebDAV sync status (credentials returned only while enabled)
-curl http://localhost:20128/api/settings/obsidian/webdav
+curl http://localhost:20133/api/settings/obsidian/webdav
 
 # Disable WebDAV sync (clears credentials + managed .stignore)
-curl -X DELETE http://localhost:20128/api/settings/obsidian/webdav
+curl -X DELETE http://localhost:20133/api/settings/obsidian/webdav
 ```
 
 ### Źródło kontekstu per klucz API (opcjonalne)

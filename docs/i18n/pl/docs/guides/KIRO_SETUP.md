@@ -108,7 +108,7 @@ Użytkownicy enterprise pracujący w innym niż domyślny regionie AWS mogą pod
 przy imporcie przez Import Token API:
 
 ```bash
-curl -X POST http://localhost:20128/api/oauth/kiro/import \
+curl -X POST http://localhost:20133/api/oauth/kiro/import \
   -H "Content-Type: application/json" \
   -d '{"refreshToken": "aorAAAAAG...", "region": "eu-west-1"}'
 ```
@@ -133,7 +133,7 @@ współdzielonych sesji OIDC.
 ### API
 
 ```bash
-curl -X POST http://localhost:20128/api/oauth/kiro/api-key \
+curl -X POST http://localhost:20133/api/oauth/kiro/api-key \
   -H "Content-Type: application/json" \
   -d '{"apiKey": "kiro_or_codewhisperer_key", "region": "us-east-1"}'
 ```

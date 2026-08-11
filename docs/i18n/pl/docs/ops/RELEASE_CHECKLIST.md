@@ -284,7 +284,7 @@ Przed wypuszczeniem dowolnego wydania zawierającego zmiany embedded services zw
 ### Boot na świeżej DB (łapie kolizje migracji — dodane po hotfixie v3.8.4)
 
 - [ ] `DATA_DIR=$(mktemp -d) npm start &` — poczekaj 10 s na boot
-- [ ] `curl -s http://127.0.0.1:20128/api/services/9router/status | jq '.tool'` zwraca `"9router"` (NIE 404, NIE 500). Potwierdza, że migracja `071_services.sql` się zastosowała + wiersz zaseedowany.
+- [ ] `curl -s http://127.0.0.1:20133/api/services/9router/status | jq '.tool'` zwraca `"9router"` (NIE 404, NIE 500). Potwierdza, że migracja `071_services.sql` się zastosowała + wiersz zaseedowany.
 - [ ] `sqlite3 $DATA_DIR/storage.sqlite "PRAGMA table_info(version_manager);" | grep -E "provider_expose|logs_buffer_path|last_sync_at"` zwraca 3 wiersze.
 - [ ] `sqlite3 $DATA_DIR/storage.sqlite "PRAGMA table_info(webhooks);" | grep -E "kind|metadata_encrypted"` zwraca 2 wiersze (waliduje zastosowanie `070_webhooks_kind_metadata.sql`).
 - [ ] `node --import tsx/esm --test tests/unit/db/no-migration-collisions.test.ts` przechodzi — strzeże przed przyszłymi kolizjami.
@@ -311,8 +311,8 @@ Przed wypuszczeniem dowolnego wydania zawierającego zmiany embedded services zw
 
 ### Regresja bezpieczeństwa
 
-- [ ] `curl -H "X-Forwarded-For: 1.2.3.4" http://localhost:20128/api/services/9router/start` zwraca `403 LOCAL_ONLY`
-- [ ] `curl -H "X-Forwarded-For: 1.2.3.4" http://localhost:20128/api/services/cliproxy/start` zwraca `403 LOCAL_ONLY`
+- [ ] `curl -H "X-Forwarded-For: 1.2.3.4" http://localhost:20133/api/services/9router/start` zwraca `403 LOCAL_ONLY`
+- [ ] `curl -H "X-Forwarded-For: 1.2.3.4" http://localhost:20133/api/services/cliproxy/start` zwraca `403 LOCAL_ONLY`
 - [ ] Odpowiedzi błędów z `/api/services/*` nie zawierają `err.stack` ani bezwzględnych ścieżek plików
 
 ## Kontrole v3.8.0+
@@ -337,8 +337,8 @@ Przed wypuszczeniem dowolnego wydania v3.8.x zweryfikuj te dodatkowe pozycje:
       optionals, więc bez tego worker załadowałby llmlingua-2 przeciw transformers z roota
       i tier SLM cicho fail-openowałby.
 - [ ] `omniroute status` działa bez `.env` (ścieżka tokenu CLI, tylko loopback)
-- [ ] `curl http://localhost:20128/api/shutdown` zwraca 401 (trasa zawsze chroniona)
-- [ ] `curl -H "host: evil.com" http://localhost:20128/api/mcp/sse` zwraca 401 (strażnik loopback)
+- [ ] `curl http://localhost:20133/api/shutdown` zwraca 401 (trasa zawsze chroniona)
+- [ ] `curl -H "host: evil.com" http://localhost:20133/api/mcp/sse` zwraca 401 (strażnik loopback)
 - [ ] Runtime SQLite resolvuje do `bundled` przy pierwszym uruchomieniu (bundlowana binarka poprawna dla platformy)
 - [ ] Runtime SQLite spada na `runtime`, gdy `node_modules/better-sqlite3` jest usunięte
 - [ ] Smart MCP filter kompresuje realny output `playwright-mcp browser_snapshot` (redukcja ≥50%)

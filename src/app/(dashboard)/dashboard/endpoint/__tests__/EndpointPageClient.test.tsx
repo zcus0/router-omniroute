@@ -191,7 +191,7 @@ describe("EndpointPageClient", () => {
   });
 
   it("shows the public browser endpoint before the runtime local endpoint", async () => {
-    vi.stubEnv("NEXT_PUBLIC_BASE_URL", "http://localhost:20128");
+    vi.stubEnv("NEXT_PUBLIC_BASE_URL", "http://localhost:20133");
     vi.stubGlobal("location", { origin: "https://api.example.com" });
 
     fetchMock.mockImplementation((input: RequestInfo | URL) => {

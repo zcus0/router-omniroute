@@ -104,10 +104,10 @@ Every CLI command that talks to the server reads two values:
 | Base URL | `OMNIROUTE_BASE_URL` or `--base-url` |
 | API key  | `OMNIROUTE_API_KEY` or `--api-key`   |
 
-Default base URL: `http://localhost:20128`
+Default base URL: `http://localhost:20133`
 
 ```bash
-export OMNIROUTE_BASE_URL="http://localhost:20128"
+export OMNIROUTE_BASE_URL="http://localhost:20133"
 export OMNIROUTE_API_KEY="sk-..."          # from Dashboard → API Manager
 ```
 
@@ -127,7 +127,7 @@ export OMNIROUTE_BASE_URL="https://your-server.com"
 | `--json`            | Shorthand for `--output json`                            |
 | `--non-interactive` | Disable prompts — for CI / shell scripts                 |
 | `--no-open`         | Don't auto-open the browser on start                     |
-| `--port <n>`        | Override default port 20128                              |
+| `--port <n>`        | Override default port 20133                              |
 | `--help`, `-h`      | Show help for the current command                        |
 | `--version`, `-v`   | Print the installed version                              |
 
@@ -178,7 +178,7 @@ Requires the `omniroute` CLI. See [CLI entry-point skill](https://raw.githubuser
 ### Server lifecycle
 
 ```bash
-omniroute                              # Start server (default port 20128)
+omniroute                              # Start server (default port 20133)
 omniroute serve                        # Explicit alias
 omniroute --port 3000                  # Override port
 omniroute --no-open                    # Don't auto-open browser

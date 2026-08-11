@@ -55,23 +55,23 @@ test("POST resolves the Codex wire API before URL normalization and TOML generat
   const cases = [
     {
       name: "omitted wireApi defaults to responses",
-      body: { baseUrl: "http://localhost:20128/api/v1/responses" },
-      expectedBaseUrl: "http://localhost:20128/v1",
+      body: { baseUrl: "http://localhost:20133/api/v1/responses" },
+      expectedBaseUrl: "http://localhost:20133/v1",
       expectedWireApi: "responses",
     },
     {
       name: "explicit responses remains responses",
       body: {
-        baseUrl: "http://localhost:20128/api/v1/responses",
+        baseUrl: "http://localhost:20133/api/v1/responses",
         wireApi: "responses",
       },
-      expectedBaseUrl: "http://localhost:20128/v1",
+      expectedBaseUrl: "http://localhost:20133/v1",
       expectedWireApi: "responses",
     },
     {
       name: "explicit chat remains chat",
-      body: { baseUrl: "http://localhost:20128/api/v1", wireApi: "chat" },
-      expectedBaseUrl: "http://localhost:20128/v1",
+      body: { baseUrl: "http://localhost:20133/api/v1", wireApi: "chat" },
+      expectedBaseUrl: "http://localhost:20133/v1",
       expectedWireApi: "chat",
     },
   ] as const;

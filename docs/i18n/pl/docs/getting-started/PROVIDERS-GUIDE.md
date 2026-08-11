@@ -26,7 +26,7 @@ Zobacz **[WEB-COOKIE-GUIDE.md](./WEB-COOKIE-GUIDE.md)** — ogólna konfiguracja
 
 ### Opcja A: darmowy provider (bez karty kredytowej)
 
-1. Otwórz dashboard pod adresem `http://localhost:20128`
+1. Otwórz dashboard pod adresem `http://localhost:20133`
 2. Przejdź do **Providers** → **Add Provider**
 3. Wybierz jednego z darmowych providerów:
    - **Kiro AI** — darmowe modele Claude (bez auth)
@@ -45,7 +45,7 @@ Zobacz **[WEB-COOKIE-GUIDE.md](./WEB-COOKIE-GUIDE.md)** — ogólna konfiguracja
    - **Google**: https://aistudio.google.com/apikey
    - **DeepSeek**: https://platform.deepseek.com/
    - **Groq**: https://console.groq.com/
-2. Otwórz dashboard pod adresem `http://localhost:20128`
+2. Otwórz dashboard pod adresem `http://localhost:20133`
 3. Przejdź do **Providers** → **Add Provider**
 4. Wybierz providera
 5. Wklej klucz API
@@ -54,7 +54,7 @@ Zobacz **[WEB-COOKIE-GUIDE.md](./WEB-COOKIE-GUIDE.md)** — ogólna konfiguracja
 
 ### Opcja C: provider OAuth (subskrypcja)
 
-1. Otwórz dashboard pod adresem `http://localhost:20128`
+1. Otwórz dashboard pod adresem `http://localhost:20133`
 2. Przejdź do **Providers** → **Add Provider**
 3. Wybierz providera (np. Claude Code, GitHub Copilot)
 4. Kliknij **Connect with OAuth**
@@ -102,7 +102,7 @@ Te providery oferują **modele wysokiej jakości** z kluczami API:
 
 ### Krok 1: Otwórz dashboard
 
-Wejdź na `http://localhost:20128` w przeglądarce.
+Wejdź na `http://localhost:20133` w przeglądarce.
 
 ### Krok 2: Przejdź do Providers
 

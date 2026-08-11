@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import net from "node:net";
 
 // #6324 regression: startLiveDashboardServer must REJECT on a bind failure
-// (e.g. EADDRINUSE when the API bridge already holds 20129) rather than let the
+// (e.g. EADDRINUSE when the API bridge already holds 20133) rather than let the
 // error surface as an unhandled 'error' event that crashes the process. The
 // 3.8.45 standalone bin auto-imports liveServer.ts, whose module-level start
 // already has a `.catch`; before this fix the listen error never reached it.

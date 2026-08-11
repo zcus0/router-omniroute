@@ -24,7 +24,7 @@ const db = core.getDbInstance();
 // Seed service rows
 db.prepare(
   `INSERT OR IGNORE INTO version_manager (tool, status, port, auto_start, auto_update, provider_expose)
-   VALUES ('9router', 'stopped', 20130, 0, 1, 1)`
+   VALUES ('9router', 'stopped', 20133, 0, 1, 1)`
 ).run();
 
 const { updateVersionManagerTool, getVersionManagerTool } =
@@ -40,14 +40,14 @@ const { registerSupervisor, getSupervisor } = await import("../../../src/lib/ser
 function makeFakeSup(tool: string) {
   return new ServiceSupervisor({
     tool,
-    port: 20130,
+    port: 20133,
     spawnArgs: () => ({
       command: process.execPath,
       args: ["-e", "setTimeout(() => {}, 60000)"],
       env: process.env,
       cwd: process.cwd(),
     }),
-    healthUrl: () => `http://127.0.0.1:20130/api/health`,
+    healthUrl: () => `http://127.0.0.1:20133/api/health`,
     healthIntervalMs: 500,
     stopTimeoutMs: 500,
     logsBufferBytes: 1_048_576,
@@ -110,7 +110,7 @@ test("POST /start returns 200 when already running", async () => {
     tool: "9router",
     state: "running" as const,
     pid: 12345,
-    port: 20130,
+    port: 20133,
     health: "healthy" as const,
     startedAt: new Date().toISOString(),
     lastError: null,

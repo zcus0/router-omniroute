@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "Versi",
     "versionHint": "Masukkan “latest” atau versi tertentu (misalnya, 1.2.3).",
     "servicePort": "Port",
-    "servicePortHint": "OmniRoute dan 9Router harus menggunakan port yang berbeda. Port default 9Router adalah 20130.",
+    "servicePortHint": "OmniRoute dan 9Router harus menggunakan port yang berbeda. Port default 9Router adalah 20133.",
     "installationFailed": "Instalasi gagal (HTTP {status})",
     "installationSucceeded": "9Router berhasil diinstal. Memulai…",
     "networkInstallFailed": "Kesalahan jaringan — tidak dapat menjangkau endpoint instalasi",

@@ -2872,7 +2872,7 @@
           },
           "3": {
             "title": "Base URL",
-            "desc": "http://127.0.0.1:20128/v1"
+            "desc": "http://127.0.0.1:20133/v1"
           },
           "4": {
             "title": "API Key",
@@ -8230,7 +8230,7 @@
     "version": "Versiya",
     "versionHint": "“latest” və ya xüsusi bir versiya daxil edin (məsələn, 1.2.3).",
     "servicePort": "Port",
-    "servicePortHint": "OmniRoute və 9Router fərqli portlardan istifadə etməlidir. Standart 9Router portu 20130-dur.",
+    "servicePortHint": "OmniRoute və 9Router fərqli portlardan istifadə etməlidir. Standart 9Router portu 20133-dur.",
     "installationFailed": "Quraşdırma uğursuz oldu (HTTP {status})",
     "installationSucceeded": "9Router uğurla quraşdırıldı. Başladılır…",
     "networkInstallFailed": "Şəbəkə xətası — quraşdırma nöqtəsinə qoşulmaq mümkün olmadı",

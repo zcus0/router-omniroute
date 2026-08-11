@@ -12,7 +12,7 @@ import {
 test("writes the upstream V4 bare-array modelProviders contract without a secret", () => {
   const settings = mergeQwenCodeSettings(
     {},
-    { baseUrl: "http://localhost:20128", model: "qwen/qwen3.8-max-preview" }
+    { baseUrl: "http://localhost:20133", model: "qwen/qwen3.8-max-preview" }
   );
 
   assert.deepEqual(settings.modelProviders, {
@@ -21,14 +21,14 @@ test("writes the upstream V4 bare-array modelProviders contract without a secret
         id: "qwen/qwen3.8-max-preview",
         name: "qwen/qwen3.8-max-preview (OmniRoute)",
         envKey: "OMNIROUTE_API_KEY",
-        baseUrl: "http://localhost:20128/v1",
+        baseUrl: "http://localhost:20133/v1",
       },
     ],
   });
   assert.deepEqual(settings.security, { auth: { selectedType: "openai" } });
   assert.deepEqual(settings.model, {
     name: "qwen/qwen3.8-max-preview",
-    baseUrl: "http://localhost:20128/v1",
+    baseUrl: "http://localhost:20133/v1",
   });
   assert.equal(JSON.stringify(settings).includes("sk-secret"), false);
 });

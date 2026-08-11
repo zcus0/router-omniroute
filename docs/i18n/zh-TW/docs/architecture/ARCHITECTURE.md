@@ -790,7 +790,7 @@ flowchart LR
     end
 
     subgraph ContainerOrProcess[OmniRoute 執行時期]
-        Next[Next.js 伺服器\nPORT=20128]
+        Next[Next.js 伺服器\nPORT=20133]
         Core[SSE 核心 + 執行器]
         MainDB[(storage.sqlite)]
         UsageDB[(用量表格 + 記錄工件)]
@@ -1138,4 +1138,4 @@ flowchart LR
 - 啟動服務並驗證：
 - `GET /api/settings`
 - `GET /api/v1/models`
-- CLI 目標基礎 URL 應為 `http://<host>:20128/v1`（當 `PORT=20128` 時）
+- CLI 目標基礎 URL 應為 `http://<host>:20133/v1`（當 `PORT=20133` 時）

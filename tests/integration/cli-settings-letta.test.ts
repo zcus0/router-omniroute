@@ -112,7 +112,7 @@ test("letta-settings POST: writes the lmstudio provider entry for a fresh instal
     req({
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ baseUrl: "http://localhost:20128", apiKey: "sk-test-letta" }),
+      body: JSON.stringify({ baseUrl: "http://localhost:20133", apiKey: "sk-test-letta" }),
     })
   );
   assert.equal(res.status, 200, `Expected 200, got ${res.status}`);
@@ -122,7 +122,7 @@ test("letta-settings POST: writes the lmstudio provider entry for a fresh instal
   const authPath = getAuthPath();
   assert.ok(fs.existsSync(authPath), "auth.json must be written");
   const authFile = JSON.parse(fs.readFileSync(authPath, "utf-8"));
-  assert.equal(authFile.providers.lmstudio.base_url, "http://localhost:20128/v1");
+  assert.equal(authFile.providers.lmstudio.base_url, "http://localhost:20133/v1");
   assert.equal(authFile.providers.lmstudio.auth.key, "sk-test-letta");
 });
 
@@ -143,7 +143,7 @@ test("letta-settings POST: 409 when lmstudio is already configured for real LM S
     req({
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ baseUrl: "http://localhost:20128", apiKey: "sk-test-letta" }),
+      body: JSON.stringify({ baseUrl: "http://localhost:20133", apiKey: "sk-test-letta" }),
     })
   );
   assert.equal(res.status, 409, `Expected 409, got ${res.status}`);
@@ -158,7 +158,7 @@ test("letta-settings DELETE: removes the lmstudio provider written by POST", asy
     req({
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ baseUrl: "http://localhost:20128", apiKey: "sk-test-letta" }),
+      body: JSON.stringify({ baseUrl: "http://localhost:20133", apiKey: "sk-test-letta" }),
     })
   );
 

@@ -8,7 +8,7 @@ Start OmniRoute locally first:
 
 ```bash
 npx omniroute
-# Server is now live at http://localhost:20128/v1
+# Server is now live at http://localhost:20133/v1
 ```
 
 ## Examples
@@ -35,5 +35,5 @@ All examples use **`felo/auto`** — a keyless, zero-configuration model that wo
 To use a different model, replace `felo/auto` with any model ID from:
 
 ```bash
-curl http://localhost:20128/v1/models
+curl http://localhost:20133/v1/models
 ```

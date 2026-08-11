@@ -26,16 +26,16 @@ import {
 } from "../src/index.ts";
 
 test("normalizeBaseURL preserves a bare host:port", () => {
-  assert.equal(normalizeBaseURL("http://localhost:20128"), "http://localhost:20128/v1");
+  assert.equal(normalizeBaseURL("http://localhost:20133"), "http://localhost:20133/v1");
 });
 
 test("normalizeBaseURL strips trailing slashes", () => {
-  assert.equal(normalizeBaseURL("http://localhost:20128////"), "http://localhost:20128/v1");
+  assert.equal(normalizeBaseURL("http://localhost:20133////"), "http://localhost:20133/v1");
 });
 
 test("normalizeBaseURL deduplicates an existing /v1 suffix", () => {
-  assert.equal(normalizeBaseURL("http://localhost:20128/v1"), "http://localhost:20128/v1");
-  assert.equal(normalizeBaseURL("http://localhost:20128/v1/"), "http://localhost:20128/v1");
+  assert.equal(normalizeBaseURL("http://localhost:20133/v1"), "http://localhost:20133/v1");
+  assert.equal(normalizeBaseURL("http://localhost:20133/v1/"), "http://localhost:20133/v1");
 });
 
 test("normalizeBaseURL rejects empty input", () => {
@@ -59,20 +59,20 @@ test("createOmniRouteProvider validates required fields", () => {
 
 test("createOmniRouteProvider produces the OpenCode-compatible shape", () => {
   const provider = createOmniRouteProvider({
-    baseURL: "http://localhost:20128",
+    baseURL: "http://localhost:20133",
     apiKey: "sk_omniroute",
   });
 
   assert.equal(provider.npm, OMNIROUTE_PROVIDER_NPM);
   assert.equal(provider.name, "OmniRoute");
-  assert.equal(provider.options.baseURL, "http://localhost:20128/v1");
+  assert.equal(provider.options.baseURL, "http://localhost:20133/v1");
   assert.equal(provider.options.apiKey, "sk_omniroute");
   assert.equal(typeof provider.models, "object");
 });
 
 test("createOmniRouteProvider seeds the default model catalog", () => {
   const provider = createOmniRouteProvider({
-    baseURL: "http://localhost:20128",
+    baseURL: "http://localhost:20133",
     apiKey: "sk_omniroute",
   });
 
@@ -87,7 +87,7 @@ test("createOmniRouteProvider seeds the default model catalog", () => {
 
 test("createOmniRouteProvider honours a custom models list and labels", () => {
   const provider = createOmniRouteProvider({
-    baseURL: "http://localhost:20128",
+    baseURL: "http://localhost:20133",
     apiKey: "sk_omniroute",
     models: ["auto", "claude-opus-4-7"],
     modelLabels: { auto: "Auto-Combo", "claude-opus-4-7": "Opus 4.7" },
@@ -100,7 +100,7 @@ test("createOmniRouteProvider honours a custom models list and labels", () => {
 
 test("createOmniRouteProvider deduplicates and trims model ids", () => {
   const provider = createOmniRouteProvider({
-    baseURL: "http://localhost:20128",
+    baseURL: "http://localhost:20133",
     apiKey: "sk_omniroute",
     models: ["  auto  ", "auto", "", "claude-opus-4-7"],
   });
@@ -109,7 +109,7 @@ test("createOmniRouteProvider deduplicates and trims model ids", () => {
 
 test("createOmniRouteProvider honours displayName override", () => {
   const provider = createOmniRouteProvider({
-    baseURL: "http://localhost:20128",
+    baseURL: "http://localhost:20133",
     apiKey: "sk_omniroute",
     displayName: "Local OmniRoute",
   });
@@ -118,18 +118,18 @@ test("createOmniRouteProvider honours displayName override", () => {
 
 test("buildOmniRouteOpenCodeConfig wraps the provider with the OpenCode schema", () => {
   const doc = buildOmniRouteOpenCodeConfig({
-    baseURL: "http://localhost:20128/v1",
+    baseURL: "http://localhost:20133/v1",
     apiKey: "sk_omniroute",
   });
 
   assert.equal(doc.$schema, OPENCODE_CONFIG_SCHEMA);
   assert.equal(typeof doc.provider.omniroute, "object");
-  assert.equal(doc.provider.omniroute.options.baseURL, "http://localhost:20128/v1");
+  assert.equal(doc.provider.omniroute.options.baseURL, "http://localhost:20133/v1");
 });
 
 test("config document is JSON-serialisable", () => {
   const doc = buildOmniRouteOpenCodeConfig({
-    baseURL: "http://localhost:20128",
+    baseURL: "http://localhost:20133",
     apiKey: "sk_omniroute",
   });
   const round = JSON.parse(JSON.stringify(doc));
@@ -138,7 +138,7 @@ test("config document is JSON-serialisable", () => {
 
 test("buildOmniRouteOpenCodeConfig emits model and small_model prefixed with provider key", () => {
   const doc = buildOmniRouteOpenCodeConfig({
-    baseURL: "http://localhost:20128",
+    baseURL: "http://localhost:20133",
     apiKey: "sk_omniroute",
     model: "claude-sonnet-4-5-thinking",
     smallModel: "gemini-3-flash",
@@ -149,7 +149,7 @@ test("buildOmniRouteOpenCodeConfig emits model and small_model prefixed with pro
 
 test("buildOmniRouteOpenCodeConfig omits model and small_model when not supplied", () => {
   const doc = buildOmniRouteOpenCodeConfig({
-    baseURL: "http://localhost:20128",
+    baseURL: "http://localhost:20133",
     apiKey: "sk_omniroute",
   });
   assert.equal(doc.model, undefined);
@@ -160,7 +160,7 @@ test("buildOmniRouteOpenCodeConfig omits model and small_model when not supplied
 
 test("buildOmniRouteOpenCodeConfig ignores blank model strings", () => {
   const doc = buildOmniRouteOpenCodeConfig({
-    baseURL: "http://localhost:20128",
+    baseURL: "http://localhost:20133",
     apiKey: "sk_omniroute",
     model: "   ",
     smallModel: "",
@@ -178,7 +178,7 @@ test("mergeIntoExistingConfig preserves existing provider entries", () => {
     keybinds: { submit: "enter" },
   };
   const result = mergeIntoExistingConfig(existing, {
-    baseURL: "http://localhost:20128",
+    baseURL: "http://localhost:20133",
     apiKey: "sk_omniroute",
   });
   assert.ok("anthropic" in (result.provider as Record<string, unknown>));
@@ -210,7 +210,7 @@ test("mergeIntoExistingConfig writes model and small_model when supplied", () =>
   const result = mergeIntoExistingConfig(
     {},
     {
-      baseURL: "http://localhost:20128",
+      baseURL: "http://localhost:20133",
       apiKey: "sk_omniroute",
       model: "claude-sonnet-4-5-thinking",
       smallModel: "gemini-3-flash",
@@ -223,7 +223,7 @@ test("mergeIntoExistingConfig writes model and small_model when supplied", () =>
 test("mergeIntoExistingConfig does not add model keys when not supplied", () => {
   const result = mergeIntoExistingConfig(
     {},
-    { baseURL: "http://localhost:20128", apiKey: "sk_omniroute" }
+    { baseURL: "http://localhost:20133", apiKey: "sk_omniroute" }
   );
   assert.ok(!("model" in result));
   assert.ok(!("small_model" in result));
@@ -414,7 +414,7 @@ test("OMNIROUTE_DEFAULT_MODEL_CONTEXT_LENGTHS covers every default model id", ()
 
 test("createOmniRouteProvider emits limit.context on default model entries", () => {
   const provider = createOmniRouteProvider({
-    baseURL: "http://localhost:20128",
+    baseURL: "http://localhost:20133",
     apiKey: "sk_omniroute",
   });
   const entry = provider.models["cc/claude-opus-4-8"];
@@ -425,7 +425,7 @@ test("createOmniRouteProvider emits limit.context on default model entries", () 
 
 test("createOmniRouteProvider omits limit.context for unknown model ids", () => {
   const provider = createOmniRouteProvider({
-    baseURL: "http://localhost:20128",
+    baseURL: "http://localhost:20133",
     apiKey: "sk_omniroute",
     models: ["completely-unknown-model"],
   });
@@ -440,7 +440,7 @@ test("createOmniRouteProvider reads contextLength from a live model entry for id
   // OpenCode silently fell back to its 128K internal default. A live model
   // entry carrying `contextLength` must now surface as `limit.context`.
   const provider = createOmniRouteProvider({
-    baseURL: "http://localhost:20128",
+    baseURL: "http://localhost:20133",
     apiKey: "sk_omniroute",
     models: [{ id: "completely-unknown-model", contextLength: 262_144 }],
   });
@@ -454,7 +454,7 @@ test("createOmniRouteProvider: a live model contextLength wins over the static d
   // a different contextLength must take precedence (live > modelContextLengths >
   // static defaults).
   const provider = createOmniRouteProvider({
-    baseURL: "http://localhost:20128",
+    baseURL: "http://localhost:20133",
     apiKey: "sk_omniroute",
     models: [{ id: "cc/claude-opus-4-8", contextLength: 524_288 }],
   });
@@ -463,7 +463,7 @@ test("createOmniRouteProvider: a live model contextLength wins over the static d
 
 test("createOmniRouteProvider serialises limit.context to JSON", () => {
   const provider = createOmniRouteProvider({
-    baseURL: "http://localhost:20128",
+    baseURL: "http://localhost:20133",
     apiKey: "sk_omniroute",
   });
   const round = JSON.parse(JSON.stringify(provider));
@@ -510,7 +510,7 @@ test("OMNIROUTE_DEFAULT_MODEL_CAPABILITIES covers every default model id", () =>
 
 test("createOmniRouteProvider emits default capability flags inline with the model entry", () => {
   const provider = createOmniRouteProvider({
-    baseURL: "http://localhost:20128",
+    baseURL: "http://localhost:20133",
     apiKey: "sk_omniroute",
   });
   const entry = provider.models["cc/claude-opus-4-8"];
@@ -523,7 +523,7 @@ test("createOmniRouteProvider emits default capability flags inline with the mod
 
 test("createOmniRouteProvider modelCapabilities overrides defaults and merges per id", () => {
   const provider = createOmniRouteProvider({
-    baseURL: "http://localhost:20128",
+    baseURL: "http://localhost:20133",
     apiKey: "sk_omniroute",
     modelCapabilities: {
       "cc/claude-opus-4-7": { reasoning: false, label: "Opus (no thinking)" },
@@ -538,7 +538,7 @@ test("createOmniRouteProvider modelCapabilities overrides defaults and merges pe
 
 test("createOmniRouteProvider applies capability overrides to non-default model ids", () => {
   const provider = createOmniRouteProvider({
-    baseURL: "http://localhost:20128",
+    baseURL: "http://localhost:20133",
     apiKey: "sk_omniroute",
     models: ["custom-model"],
     modelCapabilities: {
@@ -555,7 +555,7 @@ test("createOmniRouteProvider applies capability overrides to non-default model 
 
 test("createOmniRouteProvider modelLabels still works when modelCapabilities omits label", () => {
   const provider = createOmniRouteProvider({
-    baseURL: "http://localhost:20128",
+    baseURL: "http://localhost:20133",
     apiKey: "sk_omniroute",
     models: ["claude-opus-4-5-thinking"],
     modelLabels: { "claude-opus-4-5-thinking": "Opus 4.5 (legacy label)" },

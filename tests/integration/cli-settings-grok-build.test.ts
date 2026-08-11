@@ -86,7 +86,7 @@ test("grok-build-settings POST: 400 when model is missing", async () => {
     new Request("http://localhost/api/cli-tools/grok-build-settings", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ baseUrl: "http://localhost:20128", apiKey: "sk-test" }),
+      body: JSON.stringify({ baseUrl: "http://localhost:20133", apiKey: "sk-test" }),
     })
   );
   assert.equal(res.status, 400, `Expected 400 for missing model, got ${res.status}`);
@@ -120,7 +120,7 @@ test("grok-build-settings POST: writes [model.omniroute] section and preserves e
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          baseUrl: "http://localhost:20128",
+          baseUrl: "http://localhost:20133",
           apiKey: "sk-test-grok-build-key",
           model: "grok-4.5",
         }),
@@ -138,7 +138,7 @@ test("grok-build-settings POST: writes [model.omniroute] section and preserves e
       const content = fs.readFileSync(configPath, "utf-8");
 
       assert.ok(content.includes("[model.omniroute]"), "Config should have [model.omniroute]");
-      assert.ok(content.includes("http://localhost:20128/v1"), "Config should contain base URL");
+      assert.ok(content.includes("http://localhost:20133/v1"), "Config should contain base URL");
       assert.ok(content.includes('default = "omniroute"'), "Default should point at our slot");
       // The pre-existing unrelated model section must survive untouched.
       // Exact line membership (not URL substring) — stronger, and dodges CodeQL
@@ -178,7 +178,7 @@ test("grok-build-settings DELETE: removes our section, preserves the rest, resto
       "# omniroute-prev-default = \"grok-build\"",
       "[model.omniroute]",
       'model = "grok-4.5"',
-      'base_url = "http://localhost:20128/v1"',
+      'base_url = "http://localhost:20133/v1"',
       'name = "OmniRoute"',
       'api_backend = "chat_completions"',
       'api_key = "sk-test"',

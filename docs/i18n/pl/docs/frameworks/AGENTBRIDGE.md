@@ -64,7 +64,7 @@ src/mitm/server.cjs  (port 443, CJS child process)
     │  resolves target by Host header SNI
     │  generates per-SNI TLS cert signed by AgentBridge CA
     ├── Bypass list match? → TCP passthrough (no decrypt)
-    ├── Target match? → fetch → OmniRoute router (port 20128)
+    ├── Target match? → fetch → OmniRoute router (port 20133)
     │       └── handler.intercept() — TypeScript
     │               ├── maskSecrets() on request body/headers
     │               ├── TrafficBuffer.push() — publishes to Traffic Inspector
@@ -80,7 +80,7 @@ Rdzeniowy serwer MITM działa jako proces potomny Node.js CJS (aby uniknąć prz
 - Odbiera tunele CONNECT z systemu operacyjnego (przez przekierowanie DNS w `/etc/hosts`)
 - Generuje certyfikaty TLS per-SNI podpisane przez CA AgentBridge (`DATA_DIR/mitm/ca.crt`)
 - Rozwiązuje docelowego agenta po nagłówku Host przez rejestr `targets/index.ts`
-- Przekazuje do warstwy handlerów TypeScript przez HTTP na `http://127.0.0.1:20128`
+- Przekazuje do warstwy handlerów TypeScript przez HTTP na `http://127.0.0.1:20133`
 
 `TARGET_HOSTS` jest ładowany z `DATA_DIR/mitm/targets.json` (zapisywany przez `targets/index.ts` przy starcie), co umożliwia dynamiczne aktualizacje bez restartu serwera CJS.
 
@@ -486,7 +486,7 @@ Jeśli AgentBridge przechwytuje, ale wszystkie żądania failują:
 
 1. Sprawdź, czy co najmniej jeden provider jest podłączony pod `/dashboard/providers`
 2. Sprawdź logi serwera OmniRoute: `APP_LOG_LEVEL=debug` w `.env`
-3. Zweryfikuj, że `OMNIROUTE_BASE_URL` wskazuje na poprawny endpoint routera (domyślnie: `http://127.0.0.1:20128`)
+3. Zweryfikuj, że `OMNIROUTE_BASE_URL` wskazuje na poprawny endpoint routera (domyślnie: `http://127.0.0.1:20133`)
 
 ---
 

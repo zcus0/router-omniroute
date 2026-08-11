@@ -105,7 +105,7 @@ Kształt body dla POST (`customAgentBodySchema` w `src/app/api/acp/agents/route.
   "binary": "/usr/local/bin/cursor",
   "versionCommand": "--version",
   "providerAlias": "cursor",
-  "spawnArgs": ["--api-base", "http://localhost:20128"],
+  "spawnArgs": ["--api-base", "http://localhost:20133"],
   "protocol": "stdio"
 }
 ```
@@ -180,7 +180,7 @@ Oba mają „długotrwałe taski”, ale na różnych warstwach:
 ### Odkryj capabilities A2A OmniRoute
 
 ```bash
-curl http://localhost:20128/.well-known/agent.json
+curl http://localhost:20133/.well-known/agent.json
 ```
 
 Zwraca Agent Card ze wszystkimi 5 skills, transportami i wersją.
@@ -188,7 +188,7 @@ Zwraca Agent Card ze wszystkimi 5 skills, transportami i wersją.
 ### Wywołaj OmniRoute jako agenta A2A
 
 ```bash
-curl -X POST http://localhost:20128/a2a \
+curl -X POST http://localhost:20133/a2a \
   -H "Content-Type: application/json" \
   -d '{
     "jsonrpc": "2.0",
@@ -204,14 +204,14 @@ curl -X POST http://localhost:20128/a2a \
 ### Listuj zainstalowanych agentów CLI przez ACP
 
 ```bash
-curl http://localhost:20128/api/acp/agents \
+curl http://localhost:20133/api/acp/agents \
   -H "Authorization: Bearer <api-key>"
 ```
 
 ### Dodaj custom agenta CLI
 
 ```bash
-curl -X POST http://localhost:20128/api/acp/agents \
+curl -X POST http://localhost:20133/api/acp/agents \
   -H "Authorization: Bearer <api-key>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -227,7 +227,7 @@ curl -X POST http://localhost:20128/api/acp/agents \
 ### Prześlij task Cloud Agent
 
 ```bash
-curl -X POST http://localhost:20128/api/v1/agents/tasks \
+curl -X POST http://localhost:20133/api/v1/agents/tasks \
   -H "Cookie: auth_token=..." \
   -H "Content-Type: application/json" \
   -d '{
@@ -241,7 +241,7 @@ curl -X POST http://localhost:20128/api/v1/agents/tasks \
 ### Odpytuj status cloud taska
 
 ```bash
-curl http://localhost:20128/api/v1/agents/tasks/<task-id> \
+curl http://localhost:20133/api/v1/agents/tasks/<task-id> \
   -H "Cookie: auth_token=..."
 ```
 

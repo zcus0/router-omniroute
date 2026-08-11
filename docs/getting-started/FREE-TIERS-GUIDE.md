@@ -88,7 +88,7 @@ Then use `model: "auto"` and OmniRoute will:
 
 ### Step 1: Open the Dashboard
 
-Go to `http://localhost:20128` in your browser.
+Go to `http://localhost:20133` in your browser.
 
 ### Step 2: Go to Providers
 

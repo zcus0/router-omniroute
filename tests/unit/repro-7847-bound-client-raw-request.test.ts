@@ -20,7 +20,7 @@ const { cloneBoundedForLog, MAX_LOG_ARRAY_ITEMS } = await import(
 const MESSAGES = 800;
 
 function makeRequest(): Request {
-  return new Request("http://localhost:20128/v1/chat/completions", {
+  return new Request("http://localhost:20133/v1/chat/completions", {
     method: "POST",
     headers: { "content-type": "application/json" },
   });
@@ -89,7 +89,7 @@ test("bounding at the entry does not change what the request logger ultimately s
 });
 
 test("buildClientRawRequest still carries endpoint, headers and signal", () => {
-  const req = new Request("http://localhost:20128/v1/chat/completions?x=1", {
+  const req = new Request("http://localhost:20133/v1/chat/completions?x=1", {
     method: "POST",
     headers: { "content-type": "application/json", "x-omniroute-session-id": "sess-1" },
   });

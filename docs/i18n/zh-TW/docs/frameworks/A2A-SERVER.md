@@ -18,7 +18,7 @@ A2A 介面包含兩個面向：
 ## 代理探索
 
 ```bash
-curl http://localhost:20128/.well-known/agent.json
+curl http://localhost:20133/.well-known/agent.json
 ```
 
 回傳描述 OmniRoute 能力、技能及驗證需求的 Agent Card。
@@ -52,7 +52,7 @@ A2A 由 **Endpoints → A2A** 開關控制，預設為停用。停用時，
 發送訊息給技能並等待完整回應。
 
 ```bash
-curl -X POST http://localhost:20128/a2a \
+curl -X POST http://localhost:20133/a2a \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer ***" \
   -d '{
@@ -93,7 +93,7 @@ curl -X POST http://localhost:20128/a2a \
 與 `message/send` 相同，但回傳 Server-Sent Events 以實現即時串流。
 
 ```bash
-curl -N -X POST http://localhost:20128/a2a \
+curl -N -X POST http://localhost:20133/a2a \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer ***" \
   -d '{
@@ -120,7 +120,7 @@ data: {"jsonrpc":"2.0","method":"message/stream","params":{"task":{"id":"...","s
 ### `tasks/get` — 查詢任務狀態
 
 ```bash
-curl -X POST http://localhost:20128/a2a \
+curl -X POST http://localhost:20133/a2a \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer ***" \
   -d '{"jsonrpc":"2.0","id":"2","method":"tasks/get","params":{"taskId":"TASK_UUID"}}'
@@ -129,7 +129,7 @@ curl -X POST http://localhost:20128/a2a \
 ### `tasks/cancel` — 取消任務
 
 ```bash
-curl -X POST http://localhost:20128/a2a \
+curl -X POST http://localhost:20133/a2a \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer ***" \
   -d '{"jsonrpc":"2.0","id":"3","method":"tasks/cancel","params":{"taskId":"TASK_UUID"}}'
@@ -257,7 +257,7 @@ submitted → working → completed
 ```python
 import requests
 
-resp = requests.post("http://localhost:20128/a2a", json={
+resp = requests.post("http://localhost:20133/a2a", json={
     "jsonrpc": "2.0", "id": "1",
     "method": "message/send",
     "params": {
@@ -274,7 +274,7 @@ print(result["metadata"]["routing_explanation"])
 ### TypeScript（fetch）
 
 ```typescript
-const resp = await fetch("http://localhost:20128/a2a", {
+const resp = await fetch("http://localhost:20133/a2a", {
   method: "POST",
   headers: {
     "Content-Type": "application/json",

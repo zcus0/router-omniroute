@@ -420,13 +420,13 @@ test("ChatGptWebExecutor sets correct provider name", () => {
 test("Image URL base: OMNIROUTE_PUBLIC_BASE_URL wins and strips accidental /v1", async () => {
   await withEnv(
     {
-      OMNIROUTE_PUBLIC_BASE_URL: " http://192.168.107.55:20128/v1/ ",
-      NEXT_PUBLIC_BASE_URL: "http://localhost:20128",
+      OMNIROUTE_PUBLIC_BASE_URL: " http://192.168.107.55:20133/v1/ ",
+      NEXT_PUBLIC_BASE_URL: "http://localhost:20133",
     },
     async () => {
       assert.equal(
-        __derivePublicBaseUrlForTesting({ host: "localhost:20128" }),
-        "http://192.168.107.55:20128"
+        __derivePublicBaseUrlForTesting({ host: "localhost:20133" }),
+        "http://192.168.107.55:20133"
       );
     }
   );
@@ -435,13 +435,13 @@ test("Image URL base: OMNIROUTE_PUBLIC_BASE_URL wins and strips accidental /v1",
 test("Image URL base: local NEXT_PUBLIC_BASE_URL does not mask LAN Host header", async () => {
   await withEnv(
     {
-      NEXT_PUBLIC_BASE_URL: "http://localhost:20128",
-      BASE_URL: "http://localhost:20128",
+      NEXT_PUBLIC_BASE_URL: "http://localhost:20133",
+      BASE_URL: "http://localhost:20133",
     },
     async () => {
       assert.equal(
-        __derivePublicBaseUrlForTesting({ host: "192.168.107.55:20128" }),
-        "http://192.168.107.55:20128"
+        __derivePublicBaseUrlForTesting({ host: "192.168.107.55:20133" }),
+        "http://192.168.107.55:20133"
       );
     }
   );
@@ -451,7 +451,7 @@ test("Image URL base: forwarded headers override raw Host", async () => {
   await withEnv({}, async () => {
     assert.equal(
       __derivePublicBaseUrlForTesting({
-        host: "localhost:20128",
+        host: "localhost:20133",
         "x-forwarded-host": "omni.example.com",
         "x-forwarded-proto": "https",
       }),
@@ -467,8 +467,8 @@ test("Image URL base: non-local OMNIROUTE_BASE_URL remains a compatibility fallb
 });
 
 test("Image URL base: falls back to localhost with PORT", async () => {
-  await withEnv({ PORT: "20129" }, async () => {
-    assert.equal(__derivePublicBaseUrlForTesting(null), "http://localhost:20129");
+  await withEnv({ PORT: "20133" }, async () => {
+    assert.equal(__derivePublicBaseUrlForTesting(null), "http://localhost:20133");
   });
 });
 
@@ -2591,8 +2591,8 @@ test("Image gen: signed URL bytes are cached and exposed via /v1/chatgpt-web/ima
 
   await withEnv(
     {
-      OMNIROUTE_PUBLIC_BASE_URL: "http://192.168.107.55:20128/v1",
-      NEXT_PUBLIC_BASE_URL: "http://localhost:20128",
+      OMNIROUTE_PUBLIC_BASE_URL: "http://192.168.107.55:20133/v1",
+      NEXT_PUBLIC_BASE_URL: "http://localhost:20133",
     },
     async () => {
       try {
@@ -2613,7 +2613,7 @@ test("Image gen: signed URL bytes are cached and exposed via /v1/chatgpt-web/ima
         // see open-sse/services/chatgptImageCache.ts and the matching route
         // in src/app/api/v1/chatgpt-web/image/[id]/route.ts.
         const m = content.match(
-          /!\[image\]\((http:\/\/192\.168\.107\.55:20128\/v1\/chatgpt-web\/image\/([a-f0-9]+))\)/
+          /!\[image\]\((http:\/\/192\.168\.107\.55:20133\/v1\/chatgpt-web\/image\/([a-f0-9]+))\)/
         );
         assert.ok(m, `expected URL-style markdown, got: ${content.slice(0, 200)}`);
         assert.equal(calls.signed, 1, "fetched signed URL once");
@@ -2681,7 +2681,7 @@ test("Image edit: cached OmniRoute image URL continues the saved ChatGPT convers
     conversationId: "conv-image-1",
     parentMessageId: "msg-image-1",
   });
-  const imageUrl = `http://192.168.107.55:20128/v1/chatgpt-web/image/${imageId}`;
+  const imageUrl = `http://192.168.107.55:20133/v1/chatgpt-web/image/${imageId}`;
   const m = installMockFetch();
   try {
     const executor = new ChatGptWebExecutor();
@@ -2721,7 +2721,7 @@ test("Image edit: Open WebUI image context suppresses duplicate edit continuatio
     conversationId: "conv-image-2",
     parentMessageId: "msg-image-2",
   });
-  const imageUrl = `http://192.168.107.55:20128/v1/chatgpt-web/image/${imageId}`;
+  const imageUrl = `http://192.168.107.55:20133/v1/chatgpt-web/image/${imageId}`;
   const m = installMockFetch();
   try {
     const executor = new ChatGptWebExecutor();

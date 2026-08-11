@@ -27,7 +27,7 @@ CLI Code's / CLI Agents（消费流程）：
 Claude / Codex / OpenCode / Cline / KiloCode / Continue / Hermes Agent / Goose / ...
            │
            ▼  （全部指向 OmniRoute）
-    http://YOUR_SERVER:20128/v1
+    http://YOUR_SERVER:20133/v1
            │
            ▼  （OmniRoute 路由到合适的服务商）
     Anthropic / OpenAI / Gemini / DeepSeek / Groq / Mistral / ...
@@ -301,7 +301,7 @@ cargo install smelt  # Rust 编写
 
 ### 步骤 3 — 通过 Dashboard 配置
 
-1. 访问 `http://localhost:20128/dashboard/cli-code`
+1. 访问 `http://localhost:20133/dashboard/cli-code`
 2. 在网格中找到你的工具
 3. 点击卡片进入工具详情页
 4. 选择你的 API Key 和 base URL
@@ -313,16 +313,16 @@ cargo install smelt  # Rust 编写
 
 ```bash
 # OmniRoute 通用端点
-export OPENAI_BASE_URL="http://localhost:20128/v1"
+export OPENAI_BASE_URL="http://localhost:20133/v1"
 export OPENAI_API_KEY="sk-your-omniroute-key"
-export ANTHROPIC_BASE_URL="http://localhost:20128"
+export ANTHROPIC_BASE_URL="http://localhost:20133"
 export ANTHROPIC_AUTH_TOKEN="sk-your-omniroute-key"
-export GEMINI_BASE_URL="http://localhost:20128/v1"
+export GEMINI_BASE_URL="http://localhost:20133/v1"
 export GEMINI_API_KEY="sk-your-omniroute-key"
 ```
 
-> 对于**远程服务器**，将 `localhost:20128` 替换为服务器的 IP 或域名，
-> 例如 `http://<your-server-ip>:20128`。
+> 对于**远程服务器**，将 `localhost:20133` 替换为服务器的 IP 或域名，
+> 例如 `http://<your-server-ip>:20133`。
 
 ---
 
@@ -335,7 +335,7 @@ export GEMINI_API_KEY="sk-your-omniroute-key"
 mkdir -p ~/.claude && cat > ~/.claude/settings.json << EOF
 {
   "env": {
-    "ANTHROPIC_BASE_URL": "http://localhost:20128",
+    "ANTHROPIC_BASE_URL": "http://localhost:20133",
     "ANTHROPIC_AUTH_TOKEN": "sk-your-omniroute-key"
   }
 }
@@ -354,7 +354,7 @@ Claude Code 使用统一的 Anthropic 网关根路径。不要在这里添加 `/
 mkdir -p ~/.codex && cat > ~/.codex/config.yaml << EOF
 model: auto
 apiKey: sk-your-omniroute-key
-apiBaseUrl: http://localhost:20128/v1
+apiBaseUrl: http://localhost:20133/v1
 EOF
 ```
 
@@ -373,7 +373,7 @@ mkdir -p ~/.config/opencode && cat > ~/.config/opencode/opencode.json << EOF
       "npm": "@ai-sdk/openai-compatible",
       "name": "OmniRoute",
       "options": {
-        "baseURL": "http://localhost:20128/v1",
+        "baseURL": "http://localhost:20133/v1",
         "apiKey": "sk-your-omniroute-key"
       },
       "models": {
@@ -402,14 +402,14 @@ EOF
 mkdir -p ~/.cline/data && cat > ~/.cline/data/globalState.json << EOF
 {
   "apiProvider": "openai",
-  "openAiBaseUrl": "http://localhost:20128/v1",
+  "openAiBaseUrl": "http://localhost:20133/v1",
   "openAiApiKey": "sk-your-omniroute-key"
 }
 EOF
 ```
 
 **VS Code 模式：**
-Cline 扩展设置 → API Provider：`OpenAI Compatible` → Base URL：`http://localhost:20128/v1`
+Cline 扩展设置 → API Provider：`OpenAI Compatible` → Base URL：`http://localhost:20133/v1`
 
 或使用 OmniRoute dashboard → **CLI Tools → Cline → 应用配置**。
 
@@ -420,14 +420,14 @@ Cline 扩展设置 → API Provider：`OpenAI Compatible` → Base URL：`http:/
 **CLI 模式：**
 
 ```bash
-kilocode --api-base http://localhost:20128/v1 --api-key sk-your-omniroute-key
+kilocode --api-base http://localhost:20133/v1 --api-key sk-your-omniroute-key
 ```
 
 **VS Code 设置：**
 
 ```json
 {
-  "kilo-code.openAiBaseUrl": "http://localhost:20128/v1",
+  "kilo-code.openAiBaseUrl": "http://localhost:20133/v1",
   "kilo-code.apiKey": "sk-your-omniroute-key"
 }
 ```
@@ -445,7 +445,7 @@ models:
   - name: OmniRoute
     provider: openai
     model: auto
-    apiBase: http://localhost:20128/v1
+    apiBase: http://localhost:20133/v1
     apiKey: sk-your-omniroute-key
     default: true
 ```
@@ -473,8 +473,8 @@ models:
     "name": "OmniRoute Auto",
     "family": "gpt-4",
     "version": "1.0.0",
-    "url": "http://localhost:20128/api/v1/vscode/sk-your-omniroute-key/chat/completions",
-    "modelsUrl": "http://localhost:20128/api/v1/vscode/sk-your-omniroute-key/models",
+    "url": "http://localhost:20133/api/v1/vscode/sk-your-omniroute-key/chat/completions",
+    "modelsUrl": "http://localhost:20133/api/v1/vscode/sk-your-omniroute-key/models",
     "requestFormat": "openai-chat-completions",
     "contextWindow": 256000,
     "maxOutputTokens": 32768,
@@ -523,7 +523,7 @@ Qwen Code 通过环境变量或 `settings.json` 支持 OpenAI 兼容的 API 端�
 ```bash
 mkdir -p ~/.qwen && cat > ~/.qwen/.env << EOF
 OPENAI_API_KEY="sk-your-omniroute-key"
-OPENAI_BASE_URL="http://localhost:20128/v1"
+OPENAI_BASE_URL="http://localhost:20133/v1"
 OPENAI_MODEL="auto"
 EOF
 ```
@@ -537,7 +537,7 @@ EOF
     "auth": {
       "selectedType": "openai",
       "apiKey": "sk-your-omniroute-key",
-      "baseUrl": "http://localhost:20128/v1"
+      "baseUrl": "http://localhost:20133/v1"
     }
   },
   "model": {
@@ -549,13 +549,13 @@ EOF
 **选项 3：内联 CLI 标志**
 
 ```bash
-OPENAI_BASE_URL="http://localhost:20128/v1" \
+OPENAI_BASE_URL="http://localhost:20133/v1" \
 OPENAI_API_KEY="sk-your-omniroute-key" \
 OPENAI_MODEL="auto" \
 qwen
 ```
 
-> 对于**远程服务器**，将 `localhost:20128` 替换为服务器的 IP 或域名。
+> 对于**远程服务器**，将 `localhost:20133` 替换为服务器的 IP 或域名。
 
 ---
 
@@ -564,7 +564,7 @@ qwen
 `omniroute` 二进制文件提供服务端生命周期、设置、诊断和服务商管理的命令。入口点：`bin/omniroute.mjs`。
 
 ```bash
-omniroute                              # 启动服务器（默认端口 20128）
+omniroute                              # 启动服务器（默认端口 20133）
 omniroute setup                        # 交互式设置向导
 omniroute doctor                       # 检查配置、数据库、端口、运行时
 omniroute providers list               # 已配置的服务商连接
@@ -677,7 +677,7 @@ omniroute completion                   # 生成 shell 补全
 | 标志                | 说明                                                   |
 | ------------------- | ------------------------------------------------------ |
 | `--no-open`         | 启动时不自动打开浏览器                                  |
-| `--port <n>`        | 覆盖 API 端口（默认 20128）                             |
+| `--port <n>`        | 覆盖 API 端口（默认 20133）                             |
 | `--mcp`             | 以 MCP 服务器通过 stdio 运行（供 IDE 使用）             |
 | `--non-interactive` | CI 模式（无交互提示；从 env/flags 读取）                |
 | `--json`            | 机器可读的 JSON 输出（doctor、providers 等）            |
@@ -703,12 +703,12 @@ omniroute completion                   # 生成 shell 补全
 ```txt
 Token 示例：sk-a3ab3c080beaee3a-69f4a4-070d71af
 
-标准 OpenAI base：http://localhost:20128/v1
-VS Code 模型：http://localhost:20128/api/v1/vscode/sk-a3ab3c080beaee3a-69f4a4-070d71af/models
-VS Code 聊天：http://localhost:20128/api/v1/vscode/sk-a3ab3c080beaee3a-69f4a4-070d71af/chat/completions
-VS Code Responses：http://localhost:20128/api/v1/vscode/sk-a3ab3c080beaee3a-69f4a4-070d71af/responses
-Ollama 标签：http://localhost:20128/api/v1/vscode/sk-a3ab3c080beaee3a-69f4a4-070d71af/api/tags
-Ollama 聊天：http://localhost:20128/api/v1/vscode/sk-a3ab3c080beaee3a-69f4a4-070d71af/api/chat
+标准 OpenAI base：http://localhost:20133/v1
+VS Code 模型：http://localhost:20133/api/v1/vscode/sk-a3ab3c080beaee3a-69f4a4-070d71af/models
+VS Code 聊天：http://localhost:20133/api/v1/vscode/sk-a3ab3c080beaee3a-69f4a4-070d71af/chat/completions
+VS Code Responses：http://localhost:20133/api/v1/vscode/sk-a3ab3c080beaee3a-69f4a4-070d71af/responses
+Ollama 标签：http://localhost:20133/api/v1/vscode/sk-a3ab3c080beaee3a-69f4a4-070d71af/api/tags
+Ollama 聊天：http://localhost:20133/api/v1/vscode/sk-a3ab3c080beaee3a-69f4a4-070d71af/api/chat
 ```
 
 ---

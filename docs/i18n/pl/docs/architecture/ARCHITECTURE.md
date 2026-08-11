@@ -815,7 +815,7 @@ flowchart LR
     end
 
     subgraph ContainerOrProcess[OmniRoute Runtime]
-        Next[Next.js Server\nPORT=20128]
+        Next[Next.js Server\nPORT=20133]
         Core[SSE Core + Executors]
         MainDB[(storage.sqlite)]
         UsageDB[(usage tables + log artifacts)]
@@ -1163,4 +1163,4 @@ Zmienne środowiskowe aktywnie używane w kodzie:
 - Uruchom usługę i zweryfikuj:
 - `GET /api/settings`
 - `GET /api/v1/models`
-- Docelowy base URL CLI powinien być `http://<host>:20128/v1` gdy `PORT=20128`
+- Docelowy base URL CLI powinien być `http://<host>:20133/v1` gdy `PORT=20133`
