@@ -27,10 +27,6 @@ jobs:
       - name: Bump version
         run: npm version patch --no-git-tag-version
 
-      - name: Build package
-        run: npm run build:cli-api && npm run build:cli && npm run check:pack-artifact
-        timeout-minutes: 40
-
       - name: Publish package
         run: npm publish --ignore-scripts
         env:
