@@ -1,6 +1,7 @@
 {
-  "name": "omniroute",
+  "name": "@zcus0/router-omniroute",
   "version": "3.8.50",
+  "repository": "https://github.com/zcus0/router-omniroute",
   "description": "Unified AI router with 291 providers, RTK+Caveman compression, auto fallback, MCP/A2A, desktop, PWA, and OpenAI-compatible APIs.",
   "type": "module",
   "bin": {
